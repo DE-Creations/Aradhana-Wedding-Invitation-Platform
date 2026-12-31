@@ -7,16 +7,19 @@ import "../invitation-v4.css";
 interface PearlCoverProps {
   brideName?: string;
   groomName?: string;
+  /** Fires synchronously inside the tap (starts the music). */
+  onOpen?: () => void;
   onReveal: () => void;
 }
 
 /** Frosted-glass cover card with an "Open Invitation" button; replaces the envelope for Silver Pearl. */
-export function PearlCover({ brideName, groomName, onReveal }: PearlCoverProps) {
+export function PearlCover({ brideName, groomName, onOpen, onReveal }: PearlCoverProps) {
   const [leaving, setLeaving] = useState(false);
 
   const open = () => {
     if (leaving) return;
     setLeaving(true);
+    onOpen?.();
     window.setTimeout(onReveal, 650);
   };
 

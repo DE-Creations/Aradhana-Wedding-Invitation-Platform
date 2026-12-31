@@ -391,34 +391,4 @@ export function SolidInvitation({
   );
 }
 
-/** Compact hero used by the design picker thumbnails and large preview. */
-export function SolidHeroPreview({
-  theme,
-  typography,
-  coupleMainImage,
-  brideName,
-  groomName,
-}: {
-  theme: SolidTheme;
-  typography: TypographyOption;
-  coupleMainImage?: string | null;
-  brideName: string;
-  groomName: string;
-}) {
-  return (
-    <div className={`relative flex h-full w-full items-end justify-center overflow-hidden ${theme.pageClassName}`}>
-      {coupleMainImage && <img src={coupleMainImage} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-      <div className="absolute inset-0" style={{ background: theme.heroScrim }} />
-      <div className="relative z-10 mb-5 px-3 text-center">
-        <p className="text-[7px] uppercase tracking-[0.35em] text-white/70">Together with their families</p>
-        <p className={`mt-1 text-lg leading-tight text-white ${typography.headingFont}`}>
-          {brideName}
-          <span className={`mx-1 ${theme.accentToneClassName}`}>&amp;</span>
-          {groomName}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default SolidInvitation;

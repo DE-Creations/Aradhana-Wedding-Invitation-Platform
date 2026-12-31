@@ -55,9 +55,12 @@ export function RsvpSection({
   const [attending, setAttending] = useState<boolean | null>(null);
   const [count, setCount] = useState(1);
   const [note, setNote] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const maxAttendees = guest?.max_attendees ?? 10;
 
   const openModal = () => {
+    setError(null);
     setOpen(true);
     if (guest?.guest_token && eventToken) {
       axios
@@ -66,18 +69,28 @@ export function RsvpSection({
     }
   };
 
+  // Only thank the guest once the reply is really saved, otherwise the couple
+  // would silently miss it.
   const submit = async () => {
-    if (guest?.guest_token && eventToken) {
-      try {
-        await axios.post(`/invitation/${eventToken}/rsvp`, {
-          guest_token: guest.guest_token,
-          attending,
-          attending_count: count,
-          note,
-        });
-      } catch {
-        /* still show success UI */
-      }
+    if (sending) return;
+    if (!guest?.guest_token || !eventToken) {
+      setError("Please open your personal invitation link to respond.");
+      return;
+    }
+    setSending(true);
+    setError(null);
+    try {
+      await axios.post(`/invitation/${eventToken}/rsvp`, {
+        guest_token: guest.guest_token,
+        attending,
+        attending_count: attending ? count : null,
+        note,
+      });
+    } catch {
+      setError("We couldn't send your reply. Please check your connection and try again.");
+      return;
+    } finally {
+      setSending(false);
     }
     setSubmitted(true);
     setTimeout(() => setOpen(false), 2200);
@@ -233,15 +246,20 @@ export function RsvpSection({
                         className="w-full resize-none rounded-lg border border-black/15 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400"
                       />
                     </div>
+                    {error && (
+                      <p role="alert" className={`rounded-lg bg-rose-600 px-3 py-2 text-sm text-white ${bodyFont}`}>
+                        {error}
+                      </p>
+                    )}
                     <motion.button
                       type="button"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={submit}
-                      disabled={attending === null}
+                      disabled={attending === null || sending}
                       className={`w-full rounded-lg py-2.5 text-sm font-medium uppercase tracking-wide shadow-md transition-shadow hover:shadow-lg disabled:opacity-50 disabled:shadow-none ${ctaClassName}`}
                     >
-                      Submit RSVP
+                      {sending ? "Sending..." : "Submit RSVP"}
                     </motion.button>
                   </div>
                 </>

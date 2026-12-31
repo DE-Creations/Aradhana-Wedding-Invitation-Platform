@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { getTypographyOption, CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
 import { typographyStyle, useTypographyFonts } from "@/lib/typography";
 import { getSolidTheme } from "@/data/invitationThemes";
-import { MusicControl } from "@/components/invitation/MusicControl";
+import { MusicControl, type MusicControlHandle } from "@/components/invitation/MusicControl";
 import { EnvelopeReveal } from "@/components/invitation/EnvelopeReveal";
+import { ApertureReveal } from "@/components/invitation/openings/ApertureReveal";
 import { FloatingPetals } from "@/components/invitation/FloatingPetals";
 import { SolidInvitation } from "@/components/invitation/SolidInvitation";
 import { useSmoothScroll } from "@/components/invitation/hooks/useSmoothScroll";
@@ -56,6 +57,9 @@ export const PublicInvitationPage = ({
       return false;
     }
   });
+  const [openedEarlier] = useState(revealed);
+  const musicRef = useRef<MusicControlHandle>(null);
+  const startMusic = () => musicRef.current?.start();
   const handleReveal = () => {
     try {
       sessionStorage.setItem(revealStorageKey, "1");
@@ -67,7 +71,7 @@ export const PublicInvitationPage = ({
 
   useSmoothScroll(revealed);
 
-  // ── Cinematic design: fully self-contained (its own envelope, petals, music) ──
+  // ── Cinematic design: fully self-contained (its own opening, petals, music) ──
   if (templateKey === CINEMATIC_TEMPLATE_KEY) {
     return (
       <WeddingInvitation
@@ -87,15 +91,19 @@ export const PublicInvitationPage = ({
   const isSilver = templateKey === SILVER_TEMPLATE_KEY;
 
   const envelopeOverlay = !revealed ? (isSilver ? (
-    <PearlCover brideName={w.bride_name} groomName={w.groom_name} onReveal={handleReveal} />
-  ) : (
+    <PearlCover brideName={w.bride_name} groomName={w.groom_name} onOpen={startMusic} onReveal={handleReveal} />
+  ) : isCrimson ? (
     <EnvelopeReveal
       brideName={w.bride_name}
       groomName={w.groom_name}
+      onOpen={startMusic}
       onReveal={handleReveal}
-      accent={isCrimson ? CRIMSON_ACCENT : solidTheme.accentHex}
-      {...(isCrimson ? { background: "#2A060C", sealColor: "#8C1D2F" } : {})}
+      accent={CRIMSON_ACCENT}
+      background="#2A060C"
+      sealColor="#8C1D2F"
     />
+  ) : (
+    <ApertureReveal brideName={w.bride_name} groomName={w.groom_name} onOpen={startMusic} onReveal={handleReveal} />
   )) : null;
 
   const backButton = onBack ? (
@@ -108,8 +116,14 @@ export const PublicInvitationPage = ({
   ) : null;
 
   const musicControl =
-    revealed && w.background_music_url ? (
-      <MusicControl src={w.background_music_url} label={w.background_music_label} autoPlay />
+    w.background_music_url ? (
+      <MusicControl
+        ref={musicRef}
+        src={w.background_music_url}
+        label={w.background_music_label}
+        showButton={revealed}
+        autoPlay={openedEarlier}
+      />
     ) : null;
 
   // ── Solid designs: borderless, full-bleed, scroll-animated ──────────────────

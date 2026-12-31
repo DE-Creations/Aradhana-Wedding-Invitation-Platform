@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import type { OpeningProps } from "./openings/types";
 
-interface EnvelopeRevealProps {
-  brideName?: string;
-  groomName?: string;
-  onReveal?: () => void;
+interface EnvelopeRevealProps extends OpeningProps {
   /** Accent (gold) colour for lines & seal ring. */
   accent?: string;
   /** Wax seal fill colour. */
@@ -23,6 +21,7 @@ interface EnvelopeRevealProps {
 export function EnvelopeReveal({
   brideName = "A",
   groomName = "B",
+  onOpen,
   onReveal,
   accent = "#C9A96E",
   sealColor = "#8B3A4A",
@@ -37,6 +36,7 @@ export function EnvelopeReveal({
   const handleOpen = () => {
     if (opening) return;
     setOpening(true);
+    onOpen?.();
     window.setTimeout(() => onReveal?.(), 1500);
   };
 
@@ -100,7 +100,9 @@ export function EnvelopeReveal({
 
         {/* Wax seal + monogram */}
         <motion.div
-          className="absolute left-1/2 top-[58%] z-[5] -translate-x-1/2 -translate-y-1/2"
+          className="absolute left-1/2 top-[58%] z-[5]"
+          // framer-motion owns the transform, so centring has to go through it.
+          style={{ x: "-50%", y: "-50%" }}
           animate={
             opening
               ? { scale: [1, 1.2, 0], opacity: [1, 1, 0] }

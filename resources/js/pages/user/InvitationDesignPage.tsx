@@ -5,16 +5,10 @@ import {
   typographyOptions,
   typographyCategories,
   getTypographyOption,
-  CINEMATIC_TEMPLATE_KEY,
-  CRIMSON_TEMPLATE_KEY,
-  SILVER_TEMPLATE_KEY,
-  type InvitationTemplate,
   type TypographyCategoryKey,
-  type TypographyOption,
 } from "@/data/invitationConstants";
 import { typographyStyle, useTypographyFonts } from "@/lib/typography";
-import { getSolidTheme } from "@/data/invitationThemes";
-import { SolidHeroPreview } from "@/components/invitation/SolidInvitation";
+import { DesignThumbnail } from "@/components/invitation/DesignThumbnail";
 import { router } from "@inertiajs/react";
 import { toast } from "@/components/ui/sonner";
 
@@ -48,78 +42,6 @@ interface InvitationDesignPageProps {
   backgroundMusicUrl?: string | null;
   backgroundMusicLabel?: string | null;
   onSaved?: () => void;
-}
-
-interface PreviewProps {
-  brideName: string;
-  groomName: string;
-  typography: TypographyOption;
-}
-
-/** Compact preview for the cinematic design (matches its envelope-reveal palette). */
-function CinematicHeroPreview({ brideName, groomName, typography }: PreviewProps) {
-  return (
-    <div
-      className="relative flex h-full w-full flex-col items-center justify-center gap-1 px-3 text-center"
-      style={{ background: "radial-gradient(circle at center, #2a1016 0%, #0d0d0d 75%)" }}
-    >
-      <span className="text-[7px] uppercase tracking-[0.35em]" style={{ color: "#C9A96E" }}>
-        Together Forever
-      </span>
-      <p className="mt-1 text-lg leading-tight" style={{ color: "#FAF7F2", fontFamily: typography.headingFamily }}>
-        {brideName}
-        <span style={{ color: "#C9A96E" }}> &amp; </span>
-        {groomName}
-      </p>
-    </div>
-  );
-}
-
-/** Compact preview for Crimson Unveil (crimson gradient, gold star motif). */
-function CrimsonHeroPreview({ brideName, groomName, typography }: PreviewProps) {
-  return (
-    <div
-      className="relative flex h-full w-full flex-col items-center justify-center gap-1 px-3 text-center"
-      style={{ background: "linear-gradient(135deg, #2a060c 0%, #4a0f18 40%, #681322 70%, #2c0710 100%)" }}
-    >
-      <span className="text-[7px] uppercase tracking-[0.35em]" style={{ color: "#C9A227" }}>
-        A Wedding Invitation
-      </span>
-      <span className="text-[9px]" style={{ color: "#F8E6A6" }}>&#10022;</span>
-      <p className="mt-1 text-lg leading-tight" style={{ color: "#F5E6C8", fontFamily: typography.headingFamily }}>
-        {brideName}
-        <span style={{ color: "#C9A227" }}> &amp; </span>
-        {groomName}
-      </p>
-    </div>
-  );
-}
-
-/** Compact preview for Silver Pearl (pearl white, silver-blue frosted card). */
-function PearlHeroPreview({ brideName, groomName, typography }: PreviewProps) {
-  return (
-    <div
-      className="relative flex h-full w-full items-center justify-center p-3"
-      style={{ background: "linear-gradient(160deg, #eef2f8 0%, #dfe7f3 55%, #cdd8ea 100%)" }}
-    >
-      <div
-        className="flex w-full flex-col items-center gap-1 rounded-xl px-2 py-4 text-center"
-        style={{ background: "rgba(255,255,255,0.72)", boxShadow: "0 8px 24px rgba(60,80,120,0.18)" }}
-      >
-        <span className="text-[6px] uppercase tracking-[0.3em]" style={{ color: "#5b7aa6" }}>
-          You are invited
-        </span>
-        <p className="text-lg leading-tight" style={{ color: "#1c2a44", fontFamily: typography.headingFamily }}>
-          {brideName}
-          <span style={{ color: "#5b7aa6" }}> &amp; </span>
-          {groomName}
-        </p>
-        <span className="mt-1 rounded-full px-2 py-0.5 text-[6px] uppercase tracking-[0.2em] text-white" style={{ background: "#1c2a44" }}>
-          Open
-        </span>
-      </div>
-    </div>
-  );
 }
 
 export const InvitationDesignPage = ({
@@ -199,22 +121,6 @@ export const InvitationDesignPage = ({
     }
   };
 
-  const renderCardThumb = (template: InvitationTemplate) => {
-    const preview = { brideName, groomName, typography: selectedTypographyConfig };
-    if (template.key === CINEMATIC_TEMPLATE_KEY) return <CinematicHeroPreview {...preview} />;
-    if (template.key === CRIMSON_TEMPLATE_KEY) return <CrimsonHeroPreview {...preview} />;
-    if (template.key === SILVER_TEMPLATE_KEY) return <PearlHeroPreview {...preview} />;
-    return (
-      <SolidHeroPreview
-        theme={getSolidTheme(template.key)}
-        typography={selectedTypographyConfig}
-        coupleMainImage={coupleMainImage}
-        brideName={brideName}
-        groomName={groomName}
-      />
-    );
-  };
-
   return (
     <div className="animate-fade-in space-y-6" style={typographyStyle(selectedTypographyConfig)}>
       {/* Sticky header: Save and Preview stay in reach while choosing */}
@@ -256,8 +162,16 @@ export const InvitationDesignPage = ({
                 onClick={() => onTemplateChange(template.key)}
                 className={`w-[9.25rem] shrink-0 snap-start overflow-hidden rounded-xl border-2 bg-card text-left transition-all md:w-auto ${isSelected ? "border-primary shadow-elevated ring-2 ring-primary/20" : "border-border shadow-card hover:border-primary/30"}`}
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-muted/20 p-1.5">
-                  <div className="h-full w-full overflow-hidden rounded-lg">{renderCardThumb(template)}</div>
+                <div className="relative aspect-[9/16] overflow-hidden bg-muted/20 p-1.5">
+                  <div className="h-full w-full overflow-hidden rounded-lg">
+                    <DesignThumbnail
+                      templateKey={template.key}
+                      brideName={brideName}
+                      groomName={groomName}
+                      photo={coupleMainImage}
+                      fontFamily={selectedTypographyConfig.headingFamily}
+                    />
+                  </div>
                   {isSelected && (
                     <div className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary">
                       <Check className="h-3.5 w-3.5 text-primary-foreground" />

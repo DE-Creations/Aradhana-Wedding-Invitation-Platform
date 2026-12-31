@@ -28,12 +28,14 @@ class PublicInvitationController extends Controller
                 ->first();
         }
 
-        // Track invitation opened — skip link-preview bots/crawlers (e.g. WhatsApp)
-        if ($guest && ! $this->isLinkPreviewBot($request)) {
+        // Track invitation opened — skip link-preview bots/crawlers (e.g. WhatsApp), and the
+        // copy loaded inside the desktop phone frame (its outer page was already counted).
+        if ($guest && ! $request->boolean('framed') && ! $this->isLinkPreviewBot($request)) {
             if (! $guest->invitation_opened_at) {
                 $guest->update([
                     'invitation_opened_at' => now(),
-                    'rsvp_status'          => 'viewed',
+                    // Never overwrite an answer the couple already recorded by hand.
+                    'rsvp_status'          => $guest->rsvp_status === 'pending' ? 'viewed' : $guest->rsvp_status,
                 ]);
             }
             InvitationView::create([
@@ -92,16 +94,17 @@ class PublicInvitationController extends Controller
     {
         $wedding = Wedding::where('event_token', $token)->firstOrFail();
 
-        $validated = $request->validate([
-            'guest_token'    => 'required|string',
-            'attending'      => 'required|boolean',
-            'attending_count' => 'nullable|integer|min:1|max:20',
-            'note'           => 'nullable|string|max:500',
-        ]);
+        $request->validate(['guest_token' => 'required|string']);
 
-        $guest = Guest::where('guest_token', $validated['guest_token'])
+        $guest = Guest::where('guest_token', $request->input('guest_token'))
             ->where('wedding_id', $wedding->id)
             ->firstOrFail();
+
+        $validated = $request->validate([
+            'attending'       => 'required|boolean',
+            'attending_count' => 'nullable|integer|min:1|max:' . $guest->max_attendees,
+            'note'            => 'nullable|string|max:500',
+        ]);
 
         $attending      = $validated['attending'];
         $attendingCount = $attending ? ($validated['attending_count'] ?? 1) : null;
