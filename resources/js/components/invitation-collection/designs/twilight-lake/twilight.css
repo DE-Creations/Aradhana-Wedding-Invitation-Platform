@@ -1,0 +1,48 @@
+/* Twilight Lake: navy evening, ivory silk, orchid white and soft lantern gold. */
+.tl-root {
+  --col-bg: #0f2045; --col-ink: #fff6e6; --col-soft: #c8d2ea; --col-accent: #f3cd8b; --col-line: #f3cd8b55;
+  --col-card: #17305f; --col-modal: #fffaf2; --col-btn: #f3cd8b; --col-btn-ink: #14264c;
+  background: linear-gradient(#2b2c40, #132750 13rem, #0f2045 30rem calc(100% - 45rem), #0d1f49);
+}
+.tl-light { --col-accent: #7d5a1c; --col-btn: #1b3568; --col-btn-ink: #fffaf2; }
+.tl-btn-line { border: 1px solid #f3cd8b; background: #14264cd9; color: #fff6e6; }
+.tl-root .film-screen .fb-names { margin-top: 0.8cqh; font-size: calc(min(12vw, 6.3cqh, 3.6rem) * var(--name-scale, 1)); line-height: 1.12; text-shadow: 0 2px 18px #0a1738; }
+
+.tl-sky { position: relative; display: grid; width: min(100%, 22.5rem); aspect-ratio: 360 / 330; margin: 1.6rem auto 2.25rem; place-items: center; overflow: hidden; border: 1px solid #f3cd8b77; border-radius: 1.4rem; background: radial-gradient(circle at 20% 18%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 78% 30%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 62% 12%, #ffe9c0 0 1px, #0000 1.6px), radial-gradient(circle at 34% 44%, #cfe0ff 0 1px, #0000 1.6px), linear-gradient(#081330, #14295a 78%, #3a3a5e); box-shadow: 0 16px 34px #060d2288; }
+/* Low hills at the foot of the sky */
+.tl-sky::after { content: ""; position: absolute; inset: auto -5% -1px; height: 17%; background: #060e26; clip-path: polygon(0 62%, 14% 34%, 27% 55%, 43% 18%, 58% 50%, 73% 26%, 88% 52%, 100% 36%, 100% 100%, 0 100%); }
+.tl-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tl-sky .fb-play { position: relative; padding-inline: 1.6rem; }
+.tl-sky__date { position: relative; display: grid; font-size: 1.25rem; animation: tl-shine 1.8s ease-out 0.35s both; }
+.tl-sky__date strong { font-size: 5.6rem; font-weight: 600; line-height: 1.08; color: #ffe0a3; text-shadow: 0 0 30px #ffcf7d99; font-variant-numeric: lining-nums; }
+.tl-sky__date .font-t-heading { font-variant-numeric: lining-nums; }
+@keyframes tl-shine { from { opacity: 0; filter: brightness(2.6) blur(6px); transform: scale(0.86); } }
+
+/* The couple's photo like a cinema picture, moving very slowly */
+.tl-cinema { padding-block: 1.5rem; overflow: hidden; }
+.tl-cinema img { display: block; width: 100%; max-width: 46rem; aspect-ratio: 4 / 5; margin: 0 auto; object-fit: cover; animation: tl-drift 16s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(transparent, #000 13% 78%, transparent); mask-image: linear-gradient(transparent, #000 13% 78%, transparent); }
+@keyframes tl-drift { to { transform: scale(1.09); } }
+.tl-cinema__line { position: relative; margin-top: -1.5rem; font-size: 1.4rem; color: #f3cd8b; font-variant-numeric: lining-nums; }
+
+.tl-root .fb-event { background: linear-gradient(#1b386e, #132a57); border-color: #f3cd8b77; }
+.tl-story { position: relative; width: min(100%, 21rem); aspect-ratio: 9 / 14.5; margin: 1.75rem auto 0; overflow: hidden; border-radius: 1.5rem; background: #081330; box-shadow: 0 0 0 1px #f3cd8b88, 0 18px 36px #060d2299; }
+.tl-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
+.tl-story img.is-on { opacity: 1; }
+.tl-story::after { content: ""; position: absolute; inset: 0 0 auto; height: 5.5rem; background: linear-gradient(#081330cc, #0000); pointer-events: none; }
+.tl-story__back, .tl-story__next { position: absolute; inset: 0 60% 0 0; z-index: 1; }
+.tl-story__next { inset: 0 0 0 40%; }
+.tl-story p { position: absolute; inset: 0.85rem 0.9rem auto; z-index: 2; display: flex; gap: 0.3rem; pointer-events: none; }
+.tl-story i { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: #ffffff55; }
+.tl-story b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.tl-story .is-done b { transform: none; }
+.tl-story .is-on b { animation: tl-fill 4.5s linear forwards paused; }
+.tl-story.is-playing .is-on b { animation-play-state: running; }
+@keyframes tl-fill { to { transform: none; } }
+.tl-story__pause { position: absolute; right: 0.8rem; top: 1.4rem; z-index: 3; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; color: #fff; }
+.tl-root .fb-footer__art { -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
+
+.tl-cover { background: #0d1c40; }
+.tl-cover .film-plate { border-radius: 1.4rem; background: linear-gradient(#17305ff2, #0e1f45f2); box-shadow: 0 0 34px #f3cd8b2e, inset 0 0 0 1px #f3cd8b, inset 0 0 0 5px #132a57, inset 0 0 0 6px #f3cd8b66; color: #fff6e6; }
+.tl-cover .film-plate__names { color: #ffe0a3; }
+.tl-cover .film-plate__hint { background: linear-gradient(135deg, #ffe3ae, #e5b364); color: #14264c; }
+@media (prefers-reduced-motion: reduce) { .tl-root *:not(.tl-story b) { animation: none !important; } }

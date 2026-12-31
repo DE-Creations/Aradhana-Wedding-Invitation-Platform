@@ -1,0 +1,57 @@
+/* Heritage Weave: cream cotton with the crimson and black of Dumbara cloth. */
+.hw-root {
+  --col-bg: #fbf0dc; --col-ink: #2b1711; --col-soft: #6b4536; --col-accent: #a81f2a; --col-line: #a81f2a40;
+  --col-card: #fffaf0; --col-modal: #fffaf0; --col-btn: #a81f2a; --col-btn-ink: #fff6e6;
+  /* A fine thread texture over the whole page */
+  background: repeating-linear-gradient(#0000 0 2px, #b98f5a12 2px 3px), repeating-linear-gradient(90deg, #0000 0 2px, #b98f5a14 2px 3px), var(--col-bg);
+}
+.hw-root .film-screen .col-btn-line { background: #fffaf0; }
+.hw-hero { --at: 0.655; }
+.hw-hero .fb-low { max-width: 17.5rem; }
+.hw-hero .fb-names { font-size: calc(min(8.6vw, 4.6cqh, 2.5rem) * var(--name-scale, 1)); }
+.hw-hero .fb-actions { padding-bottom: max(1.9cqh, 0.7rem); }
+.hw-hero .fb-low { margin-block: 0 auto; }
+.hw-photo { left: 26.4%; top: 22%; width: 46.9%; height: 32.6%; }
+/* Threads over the photo, so that it looks woven */
+.hw-photo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(#fff2 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, #4a1f1018 0 1px, #0000 1px 3px); box-shadow: inset 0 0 14px #2b171155; }
+
+.hw-band { height: 3.4rem; background: url(./art/band.webp) center / auto 100% repeat-x; }
+.hw-red { background: linear-gradient(#a81f2a, #8a1520); --col-ink: #fff2da; --col-soft: #ffdcc0; --col-accent: #ffd9a0; --col-line: #ffd9a066; --col-card: #6f0f1899; --col-btn: #fff2da; --col-btn-ink: #8a1520; color: var(--col-ink); }
+.hw-loom { position: relative; width: min(100%, 21rem); margin: 1.75rem auto; padding: 0.4rem 0; overflow: hidden; border-block: 0.7rem solid #3a2015; border-radius: 0.5rem; background: repeating-linear-gradient(90deg, #f7e8cb 0 3px, #dcc39b 3px 4px); box-shadow: 0 14px 28px #3a050a99; }
+.hw-loom p { display: grid; height: 4.6rem; place-items: center; border-bottom: 1px dashed #a81f2a66; font-size: 1.75rem; color: #8a1520; font-variant-numeric: lining-nums; }
+.hw-loom p:nth-of-type(2) { font-size: 2.3rem; }
+.hw-loom p:nth-of-type(3) { border: 0; }
+.hw-loom p span { display: grid; width: 100%; height: 100%; place-items: center; background: #fff6e2; animation: hw-weave 0.9s ease-in-out both; animation-delay: calc(var(--row) * 1.1s); }
+.hw-loom p:nth-of-type(2) span { animation-name: hw-weave-back; }
+@keyframes hw-weave { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes hw-weave-back { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.hw-loom img { position: absolute; left: 50%; top: 50%; width: 11rem; height: auto; margin: -1.4rem 0 0 -5.5rem; filter: drop-shadow(0 6px 6px #3a050a88); animation: hw-wait 2.4s ease-in-out infinite; }
+@keyframes hw-wait { 50% { transform: translateX(1.4rem); } }
+.hw-loom.is-weaving img { animation: hw-fly 3.4s ease-in-out forwards; }
+@keyframes hw-fly {
+  0% { transform: translate(-20rem, -4.6rem); } 26% { transform: translate(20rem, -4.6rem); }
+  32% { transform: translate(20rem, 0); } 58% { transform: translate(-20rem, 0); }
+  65% { transform: translate(-20rem, 4.6rem); } 92%, 100% { transform: translate(20rem, 4.6rem); }
+}
+.hw-woven { padding-block: 1.2rem 2.2rem; font-size: 1.15rem; animation: fb-appear 0.8s ease 3.2s both; }
+.hw-red .fb-play { margin-bottom: 2rem; }
+
+.hw-events .fb-event { border: 0; border-radius: 0.4rem; padding-top: 3.6rem; box-shadow: 0 10px 24px #5a1a1026; }
+.hw-events .fb-event::before { content: ""; position: absolute; inset: 0 0 auto; height: 2.1rem; border-radius: 0.4rem 0.4rem 0 0; background: url(./art/band.webp) center / auto 100% repeat-x; }
+
+.hw-mat { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 1.75rem; }
+.hw-mat > .is-wide, .hw-mat.is-single > * { grid-column: 1 / -1; }
+.hw-mat button { display: block; width: 100%; padding: 0.45rem; background: repeating-linear-gradient(90deg, #a81f2a 0 0.6rem, #1f1512 0.6rem 0.9rem, #fbf0dc 0.9rem 1.1rem); box-shadow: 0 6px 16px #5a1a1033; }
+.hw-mat > :nth-child(3n + 2) button { background: repeating-linear-gradient(#1f1512 0 0.6rem, #a81f2a 0.6rem 0.9rem, #fbf0dc 0.9rem 1.1rem); }
+.hw-mat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.hw-mat > .is-wide img { aspect-ratio: 5 / 4; }
+.hw-root .fb-card { border-radius: 0.5rem; }
+/* Loose threads at the end of the cloth */
+.hw-fringe { height: 1.6rem; background: repeating-linear-gradient(90deg, #a81f2a 0 2px, #0000 2px 5px, #1f1512 5px 6px, #0000 6px 9px); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.hw-root .fb-footer__art { margin-top: 2.5rem; }
+
+.hw-cover { background: #f5c17e; }
+.hw-cover .film-plate { bottom: 5%; border-radius: 0.5rem; background: linear-gradient(#fffaf0, #f8e7c8); box-shadow: 0 14px 30px #5a2a1066, inset 0 0 0 2px #a81f2a, inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #1f1512; color: #2b1711; }
+.hw-cover .film-plate__names { color: #a81f2a; }
+.hw-cover .film-plate__hint { background: #a81f2a; color: #fff6e6; }
+@media (prefers-reduced-motion: reduce) { .hw-root * { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }

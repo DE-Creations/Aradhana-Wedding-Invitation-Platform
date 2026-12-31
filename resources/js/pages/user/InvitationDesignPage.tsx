@@ -1,10 +1,12 @@
-import { useState, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Eye, Save, Check, Music, Upload, Trash2, Play, Pause } from "lucide-react";
 import {
   invitationTemplates,
+  templateCategories,
   typographyOptions,
   typographyCategories,
   getTypographyOption,
+  type TemplateCategoryKey,
   type TypographyCategoryKey,
 } from "@/data/invitationConstants";
 import { typographyStyle, useTypographyFonts } from "@/lib/typography";
@@ -44,6 +46,58 @@ interface InvitationDesignPageProps {
   onSaved?: () => void;
 }
 
+/** The list is kept in the order designs were made, so the picker shows it backwards. */
+const newestFirst = [...invitationTemplates].reverse();
+
+interface CategoryTabsProps<K extends string> {
+  label: string;
+  tabs: { key: K; name: string; count?: number }[];
+  active: K;
+  /** Tab holding the saved choice; it gets a small dot. */
+  chosen?: K;
+  onSelect: (key: K) => void;
+}
+
+/** One swipeable row of pills on phones, wrapped onto more lines on larger screens. */
+function CategoryTabs<K extends string>({ label, tabs, active, chosen, onSelect }: CategoryTabsProps<K>) {
+  const row = useRef<HTMLDivElement>(null);
+  const placed = useRef(false);
+  // Keep the active tab in the middle of the row on phones.
+  useLayoutEffect(() => {
+    const center = (behavior: ScrollBehavior) => {
+      const list = row.current;
+      const tab = list?.querySelector<HTMLElement>("[aria-selected=true]");
+      if (list && tab) list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior });
+    };
+    center(placed.current ? "smooth" : "auto");
+    // The tabs get a little wider once their font has loaded.
+    if (!placed.current) document.fonts.ready.then(() => center("auto"));
+    placed.current = true;
+  }, [active]);
+
+  return (
+    <div ref={row} role="tablist" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden">
+      {tabs.map(({ key, name, count }) => {
+        const isActive = key === active;
+        return (
+          <button
+            key={key}
+            role="tab"
+            aria-selected={isActive}
+            type="button"
+            onClick={() => onSelect(key)}
+            className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${isActive ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}
+          >
+            {name}
+            {count !== undefined && <span className="text-xs tabular-nums opacity-70">{count}</span>}
+            {key === chosen && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-label="Contains your current choice" />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export const InvitationDesignPage = ({
   onNavigate,
   selectedTemplate,
@@ -68,6 +122,15 @@ export const InvitationDesignPage = ({
   const [activeCategory, setActiveCategory] = useState<TypographyCategoryKey>(selectedTypographyConfig.category);
   const categoryOptions = typographyOptions.filter((t) => t.category === activeCategory);
   const activeCategoryInfo = typographyCategories.find((c) => c.key === activeCategory);
+
+  const selectedCategory = invitationTemplates.find((t) => t.key === selectedTemplate)?.categoryKey;
+  const [designCategory, setDesignCategory] = useState<TemplateCategoryKey | "all">("sinhala");
+  const shownTemplates = newestFirst.filter((t) => designCategory === "all" || t.categoryKey === designCategory);
+  const designRow = useRef<HTMLDivElement>(null);
+  // On phones the designs are one swipeable row: every tab starts at its newest design.
+  useLayoutEffect(() => {
+    if (designRow.current) designRow.current.scrollLeft = 0;
+  }, [designCategory]);
 
   const [isSaving, setIsSaving] = useState(false);
   const [musicUploading, setMusicUploading] = useState(false);
@@ -124,7 +187,7 @@ export const InvitationDesignPage = ({
   return (
     <div className="animate-fade-in space-y-6" style={typographyStyle(selectedTypographyConfig)}>
       {/* Sticky header: Save and Preview stay in reach while choosing */}
-      <div className="sticky top-0 z-20 -mx-4 -mt-4 flex items-center justify-between gap-3 border-b border-border bg-background/90 px-4 py-3 backdrop-blur md:-mx-6 md:-mt-6 md:px-6 lg:-mx-8 lg:-mt-8 lg:px-8">
+      <div className="sticky -top-4 z-20 md:-top-6 lg:-top-8 -mx-4 -mt-4 flex items-center justify-between gap-3 border-b border-border bg-background/90 px-4 py-3 backdrop-blur md:-mx-6 md:-mt-6 md:px-6 lg:-mx-8 lg:-mt-8 lg:px-8">
         <div className="min-w-0">
           <h1 className="truncate font-display text-xl font-bold text-foreground md:text-2xl">Invitation Design</h1>
           <p className="hidden text-xs text-muted-foreground sm:block">Choose your invitation style and typography</p>
@@ -151,14 +214,28 @@ export const InvitationDesignPage = ({
       {/* Template selection: one swipeable row on phones, a grid on larger screens */}
       <section>
         <h2 className="mb-3 font-display text-lg font-semibold text-foreground">Design</h2>
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-          {invitationTemplates.map((template) => {
+        <CategoryTabs<TemplateCategoryKey | "all">
+          label="Design styles"
+          tabs={[
+            { key: "all", name: "All", count: invitationTemplates.length },
+            ...templateCategories.map(({ key, name }) => ({ key, name, count: invitationTemplates.filter((t) => t.categoryKey === key).length })),
+          ]}
+          active={designCategory}
+          chosen={selectedCategory}
+          onSelect={setDesignCategory}
+        />
+        <p className="mb-3 mt-2 text-xs text-muted-foreground">
+          {templateCategories.find((c) => c.key === designCategory)?.description ?? "Every design in one place"}
+        </p>
+        <div ref={designRow} className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible lg:grid-cols-5 xl:grid-cols-6 md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+          {shownTemplates.map((template) => {
             const isSelected = selectedTemplate === template.key;
             return (
               <button
                 key={template.id}
                 type="button"
                 title={template.description}
+                aria-pressed={isSelected}
                 onClick={() => onTemplateChange(template.key)}
                 className={`w-[9.25rem] shrink-0 snap-start overflow-hidden rounded-xl border-2 bg-card text-left transition-all md:w-auto ${isSelected ? "border-primary shadow-elevated ring-2 ring-primary/20" : "border-border shadow-card hover:border-primary/30"}`}
               >
@@ -199,25 +276,13 @@ export const InvitationDesignPage = ({
       <section>
         <h2 className="font-display text-lg font-semibold text-foreground">Typography</h2>
         <p className="mb-3 text-xs text-muted-foreground">Every style also shows Sinhala and Tamil letters correctly.</p>
-        <div role="tablist" aria-label="Typography categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
-          {typographyCategories.map((category) => {
-            const isActive = category.key === activeCategory;
-            const holdsSelection = selectedTypographyConfig.category === category.key;
-            return (
-              <button
-                key={category.key}
-                role="tab"
-                aria-selected={isActive}
-                type="button"
-                onClick={() => setActiveCategory(category.key)}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${isActive ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}
-              >
-                {category.name}
-                {holdsSelection && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-label="Contains your current choice" />}
-              </button>
-            );
-          })}
-        </div>
+        <CategoryTabs<TypographyCategoryKey>
+          label="Typography categories"
+          tabs={typographyCategories}
+          active={activeCategory}
+          chosen={selectedTypographyConfig.category}
+          onSelect={setActiveCategory}
+        />
         {activeCategoryInfo && <p className="mt-2 text-xs text-muted-foreground">{activeCategoryInfo.description}</p>}
 
         <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">

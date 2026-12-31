@@ -1,0 +1,45 @@
+/* Moonstone Court: honey stone and terracotta earth in low sun. */
+.mc-root {
+  --col-bg: #f3d5a8; --col-ink: #45230f; --col-soft: #6d4527; --col-accent: #8a4a16; --col-line: #a8683a66;
+  --col-card: #fdf0d8; --col-modal: #fff7e8; --col-btn: #7c3f17; --col-btn-ink: #fff3dc;
+  background: linear-gradient(#ea994d, #f0bd83 14rem, #f3d5a8 32rem);
+}
+.mc-root .film-screen .col-btn-line { background: #fdf0d8; }
+.mc-hero .fb-names { font-size: calc(min(10vw, 5cqh, 3rem) * var(--name-scale, 1)); text-shadow: 0 0 14px #fde6bd, 0 0 6px #fde6bd; }
+.mc-hero .fb-actions { padding-bottom: max(1.6cqh, 0.7rem); }
+
+.mc-steps { display: block; width: 100%; max-width: 25rem; margin: 1.75rem auto 2.5rem; perspective: 800px; }
+.mc-steps__flight { position: relative; display: grid; justify-items: center; }
+.mc-steps__flight > span:not(.mc-steps__ask) { display: grid; width: calc(58% + var(--n) * 11%); height: 4.1rem; place-items: center; border-top: 0.75rem solid #dcb27c; border-radius: 0.35rem 0.35rem 0 0; background: linear-gradient(#a87343, #c2905c); box-shadow: inset 0 0.35rem 0.4rem #5a30134d; color: #fff1d6; font-size: 1.55rem; font-variant-numeric: lining-nums; }
+.mc-steps__flight > span:nth-child(2) { font-size: 2.4rem; }
+.mc-steps b { font-weight: 600; text-shadow: 0 2px 3px #45230fcc; animation: mc-carve 1s ease both; animation-delay: calc((3 - var(--n)) * 0.55s + 0.2s); }
+@keyframes mc-carve { from { opacity: 0; transform: translateY(1.4rem); } }
+.mc-steps.is-climbed .mc-steps__flight > span { animation: mc-step 0.7s ease both; animation-delay: calc((3 - var(--n)) * 0.55s); }
+@keyframes mc-step { 40% { filter: brightness(1.45); transform: translateY(-0.35rem); } }
+.mc-steps__ask { position: absolute; inset: 0; display: grid; place-items: center; }
+.mc-steps img { width: 104%; max-width: none; height: auto; margin: -0.2rem -2% 0; filter: drop-shadow(0 8px 10px #5a301355); }
+
+.mc-court { background: linear-gradient(#9b6a42, #7d4f2c); }
+/* Rounded top like the guardstones beside the steps */
+.mc-guardstone { width: min(100%, 21rem); margin: 0 auto; padding: 1rem; border-radius: 50vw 50vw 0.6rem 0.6rem; background: repeating-conic-gradient(from 0deg at 50% 42%, #e4bd88 0 4deg, #c8955f 4deg 8deg); box-shadow: 0 18px 30px #3a1c0a88, inset 0 0 0 0.3rem #e9c795, inset 0 0 0 0.4rem #a06c3e; }
+.mc-guardstone img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; border-radius: 50vw 50vw 0.2rem 0.2rem; box-shadow: 0 0 0 0.3rem #f0d2a4; }
+.mc-carved { margin-top: 1.5rem; font-size: 1.35rem; color: #ffe9c6; }
+
+.mc-path { margin-top: 1.75rem; }
+.mc-stop { position: relative; }
+.mc-stop:not(:last-child) { padding-bottom: 1.4rem; }
+.mc-stop button { position: relative; display: block; width: 66%; padding: 0.5rem; border-radius: 0.5rem 5rem 0.5rem 0.5rem; background: #fdf0d8; box-shadow: 0 10px 20px #6d452740; }
+.mc-stop:nth-child(even) button { margin-left: auto; border-radius: 5rem 0.5rem 0.5rem 0.5rem; }
+.mc-stop img { width: 100%; aspect-ratio: 5 / 5.6; object-fit: cover; border-radius: inherit; }
+.mc-stop svg { position: absolute; left: 50%; bottom: -2.4rem; width: 50%; height: 8rem; }
+.mc-stop:nth-child(even) svg { left: 0; transform: scaleX(-1); }
+.mc-root .fb-event { border: 0; border-top: 0.7rem solid #c8955f; border-radius: 0.4rem; box-shadow: 0 10px 22px #6d452733; }
+.mc-root .fb-count__box { border-radius: 0.3rem !important; }
+
+.mc-root .fb-footer__art .mc-last { width: min(96%, 40rem); margin: 0.5rem auto 0; translate: none; }
+
+.mc-cover { background: #c48244; }
+.mc-cover .film-plate { border-radius: 0.7rem; background: linear-gradient(#fdf0d8, #f5dcb2); box-shadow: 0 14px 30px #5a301366, inset 0 0 0 2px #a8683a, inset 0 0 0 6px #fdf0d8, inset 0 0 0 7px #a8683a77; color: #45230f; }
+.mc-cover .film-plate__names { color: #7c3f17; }
+.mc-cover .film-plate__hint { background: #7c3f17; color: #fff3dc; }
+@media (prefers-reduced-motion: reduce) { .mc-root * { animation: none !important; } }

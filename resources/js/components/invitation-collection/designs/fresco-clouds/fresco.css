@@ -1,0 +1,46 @@
+/* Fresco Clouds: sun-warmed ochre plaster, terracotta outlines and cream. */
+.fc-root {
+  --col-bg: #eda44e; --col-ink: #461a09; --col-soft: #642d14; --col-accent: #862f10; --col-line: #862f1055;
+  --col-card: #fbe8c2; --col-modal: #fff3da; --col-btn: #862f10; --col-btn-ink: #fff0d2;
+  background: radial-gradient(ellipse 60% 14rem at 15% 30%, #f8c98066, #0000), radial-gradient(ellipse 70% 18rem at 95% 62%, #d9853466, #0000), linear-gradient(#eb9936, #f0b263 22rem calc(100% - 50rem), #e48e33);
+}
+.fc-root .film-screen .col-btn-line { background: #fbe8c2; }
+.fc-hero { --at: 0.655; }
+.fc-hero .fb-low { max-width: 21rem; }
+/* The photo sinks into the plaster: a soft edge and warm old colours */
+.fc-photo { left: 20.3%; top: 13.7%; width: 58.4%; height: 43%; border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 90%, transparent); mask-image: radial-gradient(closest-side, #000 90%, transparent); }
+.film-box .fc-over { position: absolute; inset: auto; height: auto; left: 19.63%; top: 13.35%; width: 59.63%; }
+.fc-photo img { filter: sepia(0.28) contrast(0.95); }
+.fc-photo::after { content: ""; position: absolute; inset: 0; background: #ffd99a; mix-blend-mode: multiply; opacity: 0.35; }
+
+.fc-pieces { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+.fc-piece { flex: 1 1 42%; }
+.fc-piece:nth-child(3n + 1) { flex-basis: 100%; }
+.fc-piece button { display: block; width: 100%; filter: drop-shadow(0 8px 9px #5b241055); }
+.fc-piece span { display: block; padding: 0.35rem; background: #fbe8c2; }
+.fc-piece span, .fc-piece img { clip-path: polygon(3% 5%, 22% 1%, 47% 4%, 74% 0, 98% 6%, 95% 31%, 100% 57%, 96% 95%, 70% 99%, 43% 96%, 19% 100%, 1% 93%, 4% 62%, 0 34%); }
+.fc-piece:nth-child(3n + 2) span, .fc-piece:nth-child(3n + 2) img { clip-path: polygon(0 8%, 30% 0, 63% 5%, 100% 2%, 95% 38%, 99% 70%, 92% 100%, 52% 95%, 14% 99%, 4% 71%, 7% 40%); }
+.fc-piece:nth-child(3n) span, .fc-piece:nth-child(3n) img { clip-path: polygon(6% 0, 41% 5%, 78% 1%, 96% 10%, 100% 44%, 94% 74%, 98% 97%, 60% 100%, 28% 95%, 0 98%, 5% 60%, 1% 27%); }
+.fc-piece img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.fc-piece:nth-child(3n + 1) img { aspect-ratio: 6 / 5; }
+
+.fc-dust { position: relative; -webkit-user-select: none; user-select: none; max-width: 22rem; aspect-ratio: 640 / 420; margin: 1.6rem auto 2.2rem; overflow: hidden; border: 0.5rem solid #fbe8c2; border-radius: 1.6rem 0.8rem 1.9rem 0.9rem; box-shadow: 0 12px 26px #5b241055; }
+.fc-dust__date { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(#fff3d6, #f3cf94); font-size: 1.2rem; }
+.fc-dust__date strong { font-size: 4.6rem; font-weight: 600; line-height: 1.05; color: #862f10; font-variant-numeric: lining-nums; }
+.fc-dust canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; transition: opacity 1.1s ease; }
+.fc-dust canvas.is-clean { opacity: 0; pointer-events: none; }
+.fc-dust .fb-play { position: absolute; left: 50%; top: 50%; width: max-content; margin: -3.4rem 0 0 -7.2rem; width: 14.4rem; padding: 0.8rem 0.5rem; border-radius: 1.4rem; pointer-events: none; }
+.fc-dust .fb-play svg { margin: 0 auto 0.2rem; animation: fc-sweep 1.5s ease-in-out infinite; }
+.fc-dust__more { position: absolute; left: 50%; bottom: 0.6rem; translate: -50% 0; padding: 0.3rem 1.1rem; border-radius: 999px; background: #862f10; color: #fff0d2; white-space: nowrap; pointer-events: none; }
+@keyframes fc-sweep { 0%, 100% { transform: translateX(-1.4rem) rotate(-14deg); } 50% { transform: translateX(1.4rem) rotate(14deg); } }
+
+.fc-root .fb-event { border: 0; border-radius: 2.4rem 0.9rem 2.1rem 1.1rem; box-shadow: 0 10px 22px #5b241040; }
+.fc-root .fb-events > :nth-child(even) .fb-event { border-radius: 0.9rem 2.4rem 1.1rem 2.1rem; }
+.fc-root .fb-footer__art { margin-top: -1.5rem; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+.fc-root .fb-footer__credit { background: #e89535; }
+
+.fc-cover { background: #c98246; }
+.fc-cover .film-plate { border-radius: 1.8rem 0.9rem 1.7rem 1rem; background: linear-gradient(#fff3da, #fadfae); box-shadow: 0 14px 30px #5b241066, inset 0 0 0 1px #862f1088, inset 0 0 0 5px #fff3da, inset 0 0 0 6px #862f1055; color: #461a09; }
+.fc-cover .film-plate__names { color: #862f10; }
+.fc-cover .film-plate__hint { background: #862f10; color: #fff0d2; }
+@media (prefers-reduced-motion: reduce) { .fc-root * { animation: none !important; } }

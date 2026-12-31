@@ -11,6 +11,7 @@ use App\Models\TableAssignment;
 use App\Models\User;
 use App\Models\Wedding;
 use App\Models\WeddingType;
+use App\Support\ImageCompressor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -334,10 +335,10 @@ class UserManagementController extends Controller
 
     private function storeWeddingMainImage(UploadedFile $file): string
     {
-        $extension = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $fileName = Str::uuid()->toString() . '.' . $extension;
+        $path = $file->store('weddings/main-images', 'public');
+        ImageCompressor::shrink($path);
 
-        return Storage::disk('public')->putFileAs('weddings/main-images', $file, $fileName);
+        return $path;
     }
 
     private function deleteMainImagePath(string $path): void

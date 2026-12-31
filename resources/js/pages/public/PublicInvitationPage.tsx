@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { getTypographyOption, CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
 import { typographyStyle, useTypographyFonts } from "@/lib/typography";
 import { getSolidTheme } from "@/data/invitationThemes";
+import { useCoverStatus } from "@/components/invitation/PhoneFrame";
 import { MusicControl, type MusicControlHandle } from "@/components/invitation/MusicControl";
 import { EnvelopeReveal } from "@/components/invitation/EnvelopeReveal";
 import { ApertureReveal } from "@/components/invitation/openings/ApertureReveal";
@@ -14,6 +15,7 @@ import CrimsonInvitation from "@/components/invitation-v3/WeddingInvitation";
 import { CRIMSON_ACCENT, CRIMSON_PETAL_COLORS } from "@/components/invitation-v3/theme";
 import SilverInvitation from "@/components/invitation-v4/WeddingInvitation";
 import { PearlCover } from "@/components/invitation-v4/components/PearlCover";
+import { CollectionDesign, isCollectionDesign } from "@/components/invitation-collection/CollectionDesign";
 
 interface PublicInvitationPageProps {
   onBack?: () => void;
@@ -70,6 +72,7 @@ export const PublicInvitationPage = ({
   };
 
   useSmoothScroll(revealed);
+  useCoverStatus(!revealed && templateKey !== CINEMATIC_TEMPLATE_KEY);
 
   // ── Cinematic design: fully self-contained (its own opening, petals, music) ──
   if (templateKey === CINEMATIC_TEMPLATE_KEY) {
@@ -125,6 +128,29 @@ export const PublicInvitationPage = ({
         autoPlay={openedEarlier}
       />
     ) : null;
+
+  // ── Collection designs: shared sections, each with its own artwork and opening ──
+  if (isCollectionDesign(templateKey)) {
+    return (
+      <div className="contents" style={typographyStyle(selectedTypography)}>
+        {backButton}
+        {musicControl}
+        <CollectionDesign
+          designKey={templateKey}
+          revealed={revealed}
+          onOpen={startMusic}
+          onReveal={handleReveal}
+          wedding={w}
+          guest={guest}
+          eventToken={eventToken}
+          coupleMainImage={coupleMainImage}
+          coupleGalleryImages={coupleGalleryImages}
+          ceremonyEvents={ceremonyEvents}
+          tableInfo={tableInfo}
+        />
+      </div>
+    );
+  }
 
   // ── Solid designs: borderless, full-bleed, scroll-animated ──────────────────
   return (

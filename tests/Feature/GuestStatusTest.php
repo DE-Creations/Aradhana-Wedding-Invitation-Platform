@@ -103,3 +103,28 @@ it('holds an RSVP to the guest\'s own maximum', function (int $count, int $statu
         'guest_token' => $guest->guest_token, 'attending' => true, 'attending_count' => $count,
     ])->assertStatus($status);
 })->with([[4, 200], [5, 422]]);
+
+it('shows a returning guest the reply they already sent', function (array $answer, array $reply) {
+    $guest = ($this->makeGuest)();
+    $reload = fn () => $this->get("/invitation/test-event?guest={$guest->guest_token}");
+    $reload()->assertInertia(fn (AssertableInertia $page) => $page->where('guest.reply', null));
+
+    $this->postJson('/invitation/test-event/rsvp', ['guest_token' => $guest->guest_token] + $answer)->assertOk();
+
+    $reload()->assertInertia(fn (AssertableInertia $page) => $page->where('guest.reply', $reply));
+})->with([
+    'attending' => [['attending' => true, 'attending_count' => 3, 'note' => 'See you!'], ['attending' => true, 'count' => 3, 'note' => 'See you!']],
+    'declined'  => [['attending' => false], ['attending' => false, 'count' => null, 'note' => '']],
+]);
+
+it('replaces the earlier reply when a guest changes it', function () {
+    $guest = ($this->makeGuest)();
+    $send = fn (array $answer) => $this->postJson('/invitation/test-event/rsvp', ['guest_token' => $guest->guest_token] + $answer)->assertOk();
+
+    $send(['attending' => true, 'attending_count' => 3, 'note' => 'See you!']);
+    $send(['attending' => false, 'note' => 'So sorry']);
+
+    expect(Rsvp::count())->toBe(1);
+    expect($guest->refresh())->rsvp_status->toBe('declined')->attending_count->toBeNull();
+    expect($guest->rsvp)->attending->toBeFalse()->note->toBe('So sorry');
+});

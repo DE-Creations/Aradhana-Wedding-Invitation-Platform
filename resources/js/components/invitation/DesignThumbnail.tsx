@@ -1,30 +1,10 @@
-import { useId, type ReactElement } from "react";
-import { CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
+import { useId, type ComponentType } from "react";
+import { CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, invitationTemplates, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
 import { BLADE_FILLS, ROSE_PETAL, ROSE_RINGS, bladePoints } from "./openings/art";
-import { initialOf, visualLength } from "@/lib/scripts";
-
-interface SceneProps {
-  brideName: string;
-  groomName: string;
-  photo?: string | null;
-  /** Heading font of the chosen typography. */
-  fontFamily: string;
-  /** Unique prefix for SVG ids. */
-  uid: string;
-}
-
-/** Couple names stacked on three lines and shrunk when long, centred on x = 90. */
-function Names({ brideName, groomName, fontFamily, y, color, accent, size = 24 }: Pick<SceneProps, "brideName" | "groomName" | "fontFamily"> & { y: number; color: string; accent: string; size?: number }) {
-  const longest = Math.max(visualLength(brideName), visualLength(groomName), 1);
-  const fontSize = Math.min(size, 250 / longest);
-  return (
-    <g textAnchor="middle" style={{ fontFamily }} fontSize={fontSize} fill={color}>
-      <text x="90" y={y}>{brideName}</text>
-      <text x="90" y={y + size * 0.78} fontSize={size * 0.58} fill={accent}>&amp;</text>
-      <text x="90" y={y + size * 1.68}>{groomName}</text>
-    </g>
-  );
-}
+import { initialOf } from "@/lib/scripts";
+import { DesignPicture, hasDesignPicture } from "../invitation-collection/DesignPicture";
+import { COLLECTION_THUMBNAILS } from "../invitation-collection/thumbnails";
+import { Names, type SceneProps } from "./thumbnailScene";
 
 /** Photo Story: the shutter half open on the couple's photo. */
 function PhotoStoryScene({ photo, uid, ...names }: SceneProps) {
@@ -142,11 +122,12 @@ function SilverPearlScene({ uid, ...names }: SceneProps) {
   );
 }
 
-const SCENES: Record<string, (props: SceneProps) => ReactElement> = {
+const SCENES: Record<string, ComponentType<SceneProps>> = {
   "noir-aurelle": PhotoStoryScene,
   [CINEMATIC_TEMPLATE_KEY]: GildedRoseScene,
   [CRIMSON_TEMPLATE_KEY]: CrimsonScene,
   [SILVER_TEMPLATE_KEY]: SilverPearlScene,
+  ...COLLECTION_THUMBNAILS,
 };
 
 /**
@@ -155,6 +136,10 @@ const SCENES: Record<string, (props: SceneProps) => ReactElement> = {
  */
 export function DesignThumbnail({ templateKey, ...scene }: Omit<SceneProps, "uid"> & { templateKey: string }) {
   const uid = useId().replace(/:/g, "");
+  if (!SCENES[templateKey] && hasDesignPicture(templateKey)) {
+    const background = invitationTemplates.find((t) => t.key === templateKey)?.colors[0];
+    return <DesignPicture designKey={templateKey} background={background} brideName={scene.brideName} groomName={scene.groomName} fontFamily={scene.fontFamily} />;
+  }
   const Scene = SCENES[templateKey] ?? PhotoStoryScene;
   return (
     <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">

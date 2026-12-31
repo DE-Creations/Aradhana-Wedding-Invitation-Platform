@@ -21,7 +21,7 @@ export const AppTopbar = ({ title, subtitle, onOpenMobileMenu }: AppTopbarProps)
           </button>
         )}
         <div className="md:hidden">
-          <img src="/images/logo-text.png" alt="Aradhana" className="h-10 w-auto object-contain" />
+          <img src="/images/logo-text.webp" alt="Aradhana" className="h-10 w-auto object-contain" />
         </div>
         <div className="hidden md:block">
           <h2 className="font-display text-lg font-semibold text-foreground">{title}</h2>

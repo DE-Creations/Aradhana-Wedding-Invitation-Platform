@@ -1,9 +1,8 @@
 import { router, usePage } from '@inertiajs/react';
-import { PageProps } from '@inertiajs/core';
 import AdminShell from '@/inertia/layouts/AdminShell';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 
-type DashboardPageProps = PageProps<{
+type DashboardPageProps = {
   stats: {
     total_users: number;
     active_users: number;
@@ -19,7 +18,7 @@ type DashboardPageProps = PageProps<{
     expire_date: string;
     created_at: string;
   }>;
-}>;
+};
 
 export default function Dashboard() {
   const { stats, recentUsers } = usePage<DashboardPageProps>().props;

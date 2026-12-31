@@ -16,7 +16,8 @@ export default function RsvpBlock({ invitation, guest, eventToken }: RsvpBlockPr
   return (
     <section id="rsvp" className="inv4-section">
       <Reveal animation="scaleIn" className="inv4-inner">
-        <div className="inv4-glass px-5 py-9">
+        {/* No blur here: a backdrop filter would trap the RSVP window inside this card. */}
+        <div className="inv4-glass px-5 py-9" style={{ backdropFilter: "none", WebkitBackdropFilter: "none" }}>
           <RsvpSection
             eventToken={eventToken}
             guest={guest}

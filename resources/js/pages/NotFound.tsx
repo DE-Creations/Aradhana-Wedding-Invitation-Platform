@@ -1,8 +1,8 @@
 import { usePage } from "@inertiajs/react";
 
-interface PageProps {
+type PageProps = {
   status?: number;
-}
+};
 
 const ERROR_INFO: Record<number, { title: string; description: string }> = {
   403: {

@@ -78,6 +78,12 @@ class PublicInvitationController extends Controller
                 'guest_token'   => $guest->guest_token,
                 'max_attendees' => $guest->max_attendees,
                 'rsvp_status'   => $guest->rsvp_status,
+                // Shown again when the guest comes back, so they change their reply instead of sending a new one.
+                'reply'         => in_array($guest->rsvp_status, ['attending', 'declined'], true) ? [
+                    'attending' => $guest->rsvp_status === 'attending',
+                    'count'     => $guest->attending_count,
+                    'note'      => $guest->rsvp?->note ?? '',
+                ] : null,
             ] : null,
             'tableInfo'           => TableInfoResolver::forWedding(
                 $wedding,
@@ -92,7 +98,7 @@ class PublicInvitationController extends Controller
 
     public function submitRsvp(Request $request, string $token): JsonResponse
     {
-        $wedding = Wedding::where('event_token', $token)->firstOrFail();
+        $wedding = Wedding::where('event_token', $token)->where('status', '!=', 'draft')->firstOrFail();
 
         $request->validate(['guest_token' => 'required|string']);
 
@@ -137,7 +143,7 @@ class PublicInvitationController extends Controller
 
     public function trackRsvpClick(Request $request, string $token): JsonResponse
     {
-        $wedding = Wedding::where('event_token', $token)->firstOrFail();
+        $wedding = Wedding::where('event_token', $token)->where('status', '!=', 'draft')->firstOrFail();
 
         $guestToken = $request->input('guest_token');
         if (!$guestToken) {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Guest;
 use App\Models\Memory;
 use App\Models\Wedding;
+use App\Support\ImageCompressor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -44,7 +45,7 @@ class PublicMemoryController extends Controller
 
         // Validate incoming files
         $request->validate([
-            'images'   => ['required', 'array', 'min:1'],
+            'images'   => ['required', 'array', 'min:1', 'max:30'],
             'images.*' => [
                 'required',
                 'file',
@@ -87,13 +88,12 @@ class PublicMemoryController extends Controller
         $uploaded = [];
 
         foreach ($files as $file) {
-            $extension = $file->getClientOriginalExtension() ?: 'jpg';
-            $fileName  = Str::uuid() . '.' . $extension;
+            // The type comes from the picture itself: a name like "photo.html" must not decide how it is served.
+            $fileName = Str::uuid() . '.' . ($file->extension() ?: 'jpg');
 
             $path = $file->storeAs($diskPath, $fileName, 'public');
 
-            // Compress / resize to reduce storage footprint
-            $this->compressStoredImage($path, $file->getMimeType() ?? 'image/jpeg');
+            ImageCompressor::shrink($path);
 
             $memory = Memory::create([
                 'wedding_id'  => $wedding->id,
@@ -127,78 +127,5 @@ class PublicMemoryController extends Controller
             'message'   => count($uploaded) . ' photo(s) uploaded successfully.' .
                 ($skipped > 0 ? " {$skipped} skipped (limit reached)." : ''),
         ]);
-    }
-
-    /**
-     * Compress and resize a stored image using PHP's GD extension.
-     * Skips silently if GD is unavailable or the file is already compact.
-     */
-    private function compressStoredImage(string $storagePath, string $mimeType): void
-    {
-        if (! extension_loaded('gd')) {
-            return;
-        }
-
-        $fullPath = storage_path('app/public/' . $storagePath);
-        if (! file_exists($fullPath)) {
-            return;
-        }
-
-        $imageInfo = @getimagesize($fullPath);
-        if (! $imageInfo) {
-            return;
-        }
-
-        [$origW, $origH] = $imageInfo;
-        $maxDim    = 1920;
-        $threshold = 500 * 1024; // 500 KB
-
-        // Already small enough — nothing to do
-        if ($origW <= $maxDim && $origH <= $maxDim && filesize($fullPath) <= $threshold) {
-            return;
-        }
-
-        // Maintain aspect ratio
-        if ($origW >= $origH && $origW > $maxDim) {
-            $newW = $maxDim;
-            $newH = (int) round($origH * $maxDim / $origW);
-        } elseif ($origH > $origW && $origH > $maxDim) {
-            $newH = $maxDim;
-            $newW = (int) round($origW * $maxDim / $origH);
-        } else {
-            $newW = $origW;
-            $newH = $origH;
-        }
-
-        $src = match ($mimeType) {
-            'image/jpeg' => @imagecreatefromjpeg($fullPath),
-            'image/png'  => @imagecreatefrompng($fullPath),
-            'image/webp' => @imagecreatefromwebp($fullPath),
-            default      => null, // skip GIF etc.
-        };
-
-        if (! $src) {
-            return;
-        }
-
-        $dst = imagecreatetruecolor($newW, $newH);
-
-        if ($mimeType === 'image/png') {
-            imagealphablending($dst, false);
-            imagesavealpha($dst, true);
-            $transparent = imagecolorallocatealpha($dst, 0, 0, 0, 127);
-            imagefilledrectangle($dst, 0, 0, $newW, $newH, $transparent);
-        }
-
-        imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
-
-        match ($mimeType) {
-            'image/png'  => imagepng($dst, $fullPath, 8),
-            'image/webp' => imagewebp($dst, $fullPath, 82),
-            default      => imagejpeg($dst, $fullPath, 82),
-        };
-
-        imagedestroy($src);
-        imagedestroy($dst);
     }
 }

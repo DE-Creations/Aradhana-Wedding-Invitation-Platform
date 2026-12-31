@@ -1,0 +1,22 @@
+/* Shared look of the designs made with createDesign(). */
+.col--rich, .col--rich .col-section--alt { background-image: var(--col-texture); background-size: 280px; }
+.col--rich .col-names, .col--rich .col-title { background: var(--col-foil); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.08em; }
+.col--rich .col-btn-fill, .col--rich .col-btn:not(.col-btn--line) { background-image: var(--col-btn-foil); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.col--rich .col-card { border-radius: var(--col-radius, 1.1rem); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1); }
+.col--dark .col-card { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); }
+.col--dark .col-modal .text-rose-600 { color: #fda4af; }
+.col--dark .col-modal .text-emerald-600 { color: #6ee7b7; }
+
+.kit-cover { transition: opacity 0.55s ease; }
+.kit-cover svg { display: block; width: 100%; height: 100%; }
+
+.kit-idle { animation: ease-in-out infinite; }
+.kit-sway { animation-name: col-sway; animation-duration: 6s; }
+.kit-turn { animation-name: kit-turn; animation-duration: 180s; animation-timing-function: linear; }
+.kit-glow { animation-name: kit-glow; animation-duration: 4s; }
+.kit-float { animation-name: kit-float; animation-duration: 7s; }
+@keyframes kit-turn { to { transform: rotate(360deg); } }
+@keyframes kit-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+@keyframes kit-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .kit-idle { animation: none; } }
+.kit-still .kit-idle { animation: none; }

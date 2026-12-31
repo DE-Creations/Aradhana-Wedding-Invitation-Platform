@@ -1,0 +1,114 @@
+/* Royal Poruwa: maroon velvet, lamp light, carved gold and ivory. */
+.rp-root {
+  --col-bg: #39060f; --col-ink: #fff3dc; --col-soft: #ecd0bd; --col-accent: #ebc06a; --col-line: #ebc06a55;
+  --col-card: #4a0c17; --col-modal: #fdf4e1; --col-btn: #e3b252; --col-btn-ink: #3f0811;
+  background: var(--col-bg);
+}
+.rp-root .col-btn-fill, .rp-root .col-btn:not(.col-btn--line) { background-image: linear-gradient(135deg, #ffe7ac, #e0ad4a 48%, #f5d587 72%, #c78f31); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.rp-gold { background: linear-gradient(170deg, #ffeebf, #e5b657 42%, #fff0c4 58%, #cf9838); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rp-ivory { --col-ink: #4a0d18; --col-soft: #7a5046; --col-accent: #8f5a12; --col-line: #b9873a77; background: linear-gradient(#fffaf0, #f8e9cb); color: var(--col-ink); }
+
+/* First screen */
+.rp-hero { position: relative; display: flow-root; max-width: 30rem; margin: 0 auto; padding-bottom: 1.75rem; background: #2c040a; }
+/* The top 29% of the painting is empty dark hall, so only that part slides up behind the names: the canopy
+   always starts below the text, however long the names are or short the screen is. */
+.rp-scene { position: relative; margin-top: -51%; transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 12%); mask-image: linear-gradient(transparent, #000 12%); }
+.rp-scene img { display: block; width: 100%; height: auto; }
+.rp-scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0; transition: opacity 0.9s ease; }
+.rp-scene video.is-playing { opacity: 1; }
+.rp-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 9rem; background: linear-gradient(transparent, #39060f 60%); pointer-events: none; }
+/* On tall phones the text area grows, so that the picture sits at the foot of the screen. */
+.rp-hero__text { position: relative; z-index: 2; min-height: calc(100svh - 1.26 * min(100vw, 30rem) - 4.75rem); padding: clamp(2rem, 6.5svh, 4.5rem) 1.25rem 0.9rem; }
+.rp-names { margin-top: 0.6rem; padding-block: 0.08em; font-size: calc(clamp(2.3rem, 11vw, 3.3rem) * var(--name-scale, 1)); line-height: 1.1; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5)); }
+.rp-names span { display: block; margin: 0.06em 0; font-size: 0.5em; line-height: 1; }
+.rp-hero__line { margin-top: 0.5rem; font-size: 0.95rem; font-style: italic; color: var(--col-soft); }
+.rp-hero__actions { position: relative; z-index: 3; margin-top: -0.9rem; padding: 0 1.25rem; }
+
+/* Sections, parted by the woven gold border of the drapes */
+.rp-band { height: 2.4rem; background: var(--rp-band) 50% 50% / auto 100% repeat-x; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
+.rp-section { position: relative; max-width: 34rem; margin: 0 auto; padding: 3.75rem 1.5rem; }
+.rp-section--wide { max-width: none; padding-inline: 0; }
+.rp-section--day { padding-top: 1rem; }
+.rp-small { font-size: 1rem; font-style: italic; letter-spacing: 0.03em; color: var(--col-accent); }
+.rp-title { margin-top: 0.3rem; padding-block: 0.06em; font-size: clamp(2rem, 8.4vw, 2.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+.rp-rule { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin: 0.9rem auto 1.6rem; }
+.rp-rule::before, .rp-rule::after { content: ""; width: 4.5rem; height: 1px; background: linear-gradient(90deg, transparent, #ebc06a); }
+.rp-rule::after { scale: -1 1; }
+.rp-words { max-width: 24rem; margin: 0 auto; line-height: 1.85; }
+
+/* The lamp that lights the date */
+.rp-light__lamp { position: relative; width: min(100%, 23rem); aspect-ratio: 1; margin: -0.5rem auto 0; cursor: pointer; -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.rp-light__lamp img, .rp-light__lamp i { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rp-light__lamp i { background-size: 100% 100%; opacity: 0; -webkit-mask-image: radial-gradient(ellipse 2.2% 5% at var(--x) 22%, #000 60%, transparent); mask-image: radial-gradient(ellipse 2.2% 5% at var(--x) 22%, #000 60%, transparent); }
+.is-lit .rp-light__lamp i { opacity: 1; transition: opacity 0.35s ease var(--wait); }
+.rp-light__full { opacity: 0; }
+.is-lit .rp-light__full { opacity: 1; transition: opacity 1.4s ease 0.9s; }
+.is-lit .rp-light__lamp { cursor: default; }
+.rp-light__spark { position: absolute; left: 46.3%; top: 23.5%; width: 26%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #ffcf70aa, #ff9b2e44 45%, transparent); animation: rp-glow 1.8s ease-in-out infinite; }
+@keyframes rp-glow { 0%, 100% { opacity: 0.45; scale: 0.85; } 50% { opacity: 1; scale: 1.15; } }
+.rp-light__below { display: grid; min-height: 10.5rem; place-items: center; }
+.rp-light__below > * { grid-area: 1 / 1; }
+.rp-light__date { opacity: 0; transform: translateY(10px); }
+.is-lit .rp-light__date { opacity: 1; transform: none; transition: opacity 1.2s ease 1s, transform 1.2s ease 1s; }
+.rp-light__date span { display: block; font-size: 0.95rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--col-ink); }
+.rp-light__date strong { display: block; margin: 0.15rem 0 0.3rem; font-size: 5.4rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+.rp-light__button { display: inline-flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1.9rem 0.85rem 1.4rem; border-radius: 999px; background: linear-gradient(135deg, #ffe7ac, #e0ad4a 48%, #f5d587 72%, #c78f31); box-shadow: 0 0 0 5px #ebc06a2e, 0 10px 26px rgba(0, 0, 0, 0.45); color: #3f0811; text-align: left; animation: rp-hint 2.4s ease-in-out infinite; }
+.rp-light__button span { font-size: 0.92rem; line-height: 1.35; }
+.rp-light__button strong { display: block; font-size: 1.2rem; font-weight: 700; }
+@keyframes rp-hint { 50% { scale: 1.05; } }
+
+.rp-count { margin-top: 1.25rem; }
+.rp-count__box { min-width: 3.9rem !important; border: 1px solid #ebc06a88; border-radius: 0.5rem !important; background: linear-gradient(#560f1c, #430912); box-shadow: inset 0 0 0 3px #39060f, inset 0 0 0 4px #ebc06a44; }
+.rp-count__box span { font-size: 1.9rem; font-weight: 600; }
+
+.rp-parents { display: grid; gap: 2rem; }
+.rp-parents__names { margin-top: 0.4rem; font-size: 1.5rem; line-height: 1.45; }
+
+.rp-plaques { display: grid; gap: 4rem; margin-top: 3.75rem; }
+.rp-plaque { position: relative; padding: 3.1rem 1.25rem 1.9rem; border-radius: 0.6rem; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 6px #fffaf0, inset 0 0 0 7px #b9873a, inset 0 0 0 10px #fffaf0, inset 0 0 0 11px #b9873a77; font-size: 0.95rem; line-height: 1.75; }
+.rp-plaque__seal { position: absolute; left: 50%; top: -2.1rem; width: 4.2rem; height: 4.2rem; translate: -50% 0; border-radius: 50%; box-shadow: 0 6px 14px rgba(60, 10, 10, 0.4); }
+.rp-plaque h3 { font-size: 1.7rem; line-height: 1.35; }
+.rp-plaque__time { font-size: 1.3rem; color: var(--col-accent); font-variant-numeric: lining-nums; }
+.rp-plaque__time small { font-size: 0.8em; }
+.rp-plaque__poruwa { display: inline-block; margin: 0.4rem 0; padding: 0.2rem 1rem; border-radius: 999px; background: #6b0f1e; color: #ffefcf; font-size: 0.85rem; }
+.rp-plaque__venue { font-weight: 600; }
+.rp-place { border-radius: 0.6rem; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 6px #fffaf0, inset 0 0 0 7px #b9873a; }
+
+/* Gilt frames, the middle one standing forward */
+.rp-frames { position: relative; display: flex; gap: 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem calc(50% - min(34vw, 8.5rem)) 1.75rem; }
+.rp-frames::-webkit-scrollbar { display: none; }
+.rp-frames figure { flex: none; width: min(68vw, 17rem); scroll-snap-align: center; padding: 9px; border-radius: 3px; background: linear-gradient(135deg, #ffe9b3, #b97f26 26%, #f3d083 50%, #a36c1b 74%, #ffe3a0); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5); transform: scale(0.84); opacity: 0.5; transition: transform 0.5s ease, opacity 0.5s ease; }
+.rp-frames figure.is-front { transform: none; opacity: 1; }
+.rp-frames img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 4px solid #4a0c17; outline: 1px solid #ffe9b3; }
+.rp-frames__nav { display: flex; align-items: center; justify-content: center; gap: 1.25rem; color: var(--col-accent); }
+.rp-frames__nav button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid #ebc06a88; border-radius: 50%; }
+.rp-frames__nav button:disabled { opacity: 0.3; }
+.rp-frames__nav span { min-width: 3.5rem; font-size: 1.1rem; }
+
+.rp-footer { position: relative; padding-top: 3rem; }
+.rp-footer .rp-title { margin-bottom: 1.25rem; }
+.rp-procession { margin-top: 2rem; overflow: hidden; }
+.rp-procession div { display: flex; width: max-content; animation: rp-walk 48s linear infinite; }
+.rp-procession img { width: auto; height: 10.5rem; max-width: none; margin-right: -1px; }
+@keyframes rp-walk { from { transform: translateX(-50%); } to { transform: none; } }
+.rp-credit { padding: 1rem 1rem max(1.5rem, env(safe-area-inset-bottom)); background: #26030a; color: #f1dcc4; font-size: 0.75rem; line-height: 1.8; }
+.rp-credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Cover: the film fills the screen, and an ivory tag hangs from the clasp's gold cord */
+.rp-cover { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; outline: none; container-type: size; background: #2c040a; transition: opacity 0.7s ease; }
+.rp-cover.is-leaving { opacity: 0; }
+.rp-drapes { position: absolute; left: 50%; top: 50%; width: max(100cqw, 56.52cqh); aspect-ratio: 720 / 1274; translate: -50% -50%; }
+.rp-drapes img, .rp-drapes video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rp-ring { position: absolute; left: 50%; top: 35.8%; width: 41%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px solid #ffe9b0; opacity: 0; }
+.is-closed .rp-ring { animation: rp-ring 2.6s ease-out infinite; }
+@keyframes rp-ring { 0% { scale: 1; opacity: 0.95; } 80%, 100% { scale: 1.32; opacity: 0; } }
+.rp-tag { position: absolute; left: 50%; top: 58%; width: min(82cqw, 21rem); translate: -50% 0; padding: 1.35rem 1.1rem 1.4rem; border-radius: 0.7rem; background: linear-gradient(#fffaf0, #f8e9cb); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #b9873a; text-align: center; color: #4a0d18; transform-origin: 50% 0; transition: opacity 0.5s ease, transform 0.8s ease; }
+.rp-cover:not(.is-closed) .rp-tag { opacity: 0; transform: translateY(2.5rem); }
+.rp-tag__dear { font-size: 1.05rem; font-style: italic; color: #7a5046; }
+.rp-tag__names { margin-top: 0.35rem; font-size: calc(1.85rem * var(--name-scale, 1)); line-height: 1.3; overflow-wrap: anywhere; }
+.rp-tag__names span { color: #a86f1c; }
+.rp-tag__hint { display: inline-block; white-space: nowrap; margin-top: 0.9rem; padding: 0.7rem 1.3rem; border-radius: 999px; background: linear-gradient(135deg, #8f1a2d, #6b0f1e); box-shadow: 0 6px 16px rgba(74, 13, 24, 0.4); font-size: 1rem; font-weight: 600; color: #ffefcf; animation: rp-hint 2.6s ease-in-out infinite; }
+@media (min-aspect-ratio: 4/5) {
+  .rp-tag { left: auto; right: 3%; top: 50%; width: 27%; translate: 0 -50%; }
+}
+@media (prefers-reduced-motion: reduce) { .rp-root *, .rp-cover * { animation: none !important; } }

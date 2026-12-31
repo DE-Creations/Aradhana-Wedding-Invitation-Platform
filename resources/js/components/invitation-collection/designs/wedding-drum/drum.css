@@ -1,0 +1,89 @@
+/* Wedding Drum: marigold wall, vermilion floor, cream skin and gold. */
+.wd-root {
+  --col-bg: #fceed2; --col-ink: #5a160a; --col-soft: #7d4126; --col-accent: #b8320d; --col-line: #d8420f55;
+  --col-card: #fff8e8; --col-modal: #fff8e8; --col-btn: #c2350f; --col-btn-ink: #fff4dc;
+  background: var(--col-bg);
+}
+.wd-root .wd-btn-gold { border: 1px solid #fff0bd; background: linear-gradient(135deg, #ffe27a, #ffc02e 50%, #f59a12); color: #5a160a; font-weight: 700; box-shadow: 0 6px 16px rgba(60, 8, 0, 0.35); }
+.wd-btn-line { border: 1px solid #ffd76a; background: #7d0f08cc; color: #fff0cf; }
+
+/* First screen: names above the drum, the photo on its face, both buttons on the red floor below */
+.wd-hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: max(4cqh, 1.4rem) 1.25rem 0; color: #7a1405; }
+.wd-hero__small { font-size: 0.85rem; font-weight: 600; }
+.wd-names { margin-top: 0.5cqh; padding-block: 0.04em; font-size: calc(min(11vw, 5.9cqh, 3.2rem) * var(--name-scale, 1)); line-height: 1.12; }
+.wd-names span { display: block; font-size: 0.5em; line-height: 1; color: #c2350f; }
+.wd-hero__actions { width: 100%; margin-top: auto; padding-bottom: max(5.2cqh, 1.4rem); }
+.wd-face { position: absolute; left: 49.67%; top: 51.4%; width: 43.7%; aspect-ratio: 1; margin: -21.85% 0 0 -21.85%; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 3px #f5a81c, 0 0 0 5px #b8320d, 0 4px 14px 5px rgba(90, 30, 5, 0.35); }
+.wd-face img { width: 100%; height: 100%; object-fit: cover; }
+.wd-face span { display: grid; width: 100%; height: 100%; place-items: center; background: radial-gradient(#fff8e8, #f6dca4); font-size: 9cqw; color: #a02507; }
+
+.wd-section { position: relative; max-width: 34rem; margin: 0 auto; padding: 3.75rem 1.5rem; }
+.wd-section--red, .wd-section--sun, .wd-section--full { max-width: none; }
+.wd-section--full { padding-inline: 0; }
+/* Rows of lotus petals, as painted round a drum */
+.wd-section--red, .wd-section--sun { --petal: radial-gradient(ellipse 0.8rem 1.2rem at 50% 0, #f5a81c 0 62%, #fff0bd 64% 72%, transparent 75%); padding-block: 5rem; }
+.wd-section--red { background: var(--petal) top / 1.7rem 1.4rem repeat-x, linear-gradient(#a81608, #8c0d06); color: #fff0cf; }
+.wd-section--sun { background: linear-gradient(#fdc04a, #f8a726); --petal: radial-gradient(ellipse 0.8rem 1.2rem at 50% 0, #c2350f 0 62%, #fff0bd 64% 72%, transparent 75%); background-image: var(--petal), linear-gradient(#fdc551, #f9ad2f); background-size: 1.7rem 1.4rem, auto; background-repeat: repeat-x, no-repeat; background-position: top, center; }
+.wd-section--sun { --col-soft: #6b2c12; --col-accent: #9c2506; }
+.wd-small { font-size: 1.05rem; color: var(--col-accent); }
+.wd-section--red .wd-small { color: #ffce55; }
+.wd-title { margin-top: 0.2rem; padding-block: 0.06em; font-size: clamp(2rem, 8.4vw, 2.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+.wd-words { max-width: 24rem; margin: 1rem auto 0; line-height: 1.85; color: var(--col-soft); }
+
+/* Beat the drum */
+.wd-beat__drum { position: relative; width: min(100%, 20rem); aspect-ratio: 1; margin: 1.5rem auto 0; cursor: pointer; touch-action: manipulation; }
+.wd-beat__drum img { width: 100%; height: 100%; filter: drop-shadow(0 14px 20px rgba(40, 0, 0, 0.45)); }
+.wd-beat__drum .is-hit { animation: wd-hit 0.45s ease-out; }
+@keyframes wd-hit { 0% { transform: scale(1); } 18% { transform: scale(0.94); } 45% { transform: scale(1.035) rotate(0.8deg); } 70% { transform: scale(0.99) rotate(-0.5deg); } 100% { transform: none; } }
+.wd-beat__drum i { position: absolute; inset: 12%; border: 3px solid #ffd76a; border-radius: 50%; opacity: 0; animation: wd-ring 1.1s ease-out; }
+.wd-beat__drum i + i { animation-delay: 0.16s; }
+@keyframes wd-ring { from { transform: scale(0.35); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+.wd-beat__date { position: absolute; inset: 17%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a02507; }
+.wd-beat__date > * { animation: wd-pop 0.5s ease-out backwards; }
+@keyframes wd-pop { from { opacity: 0; transform: scale(0.5); } }
+.wd-beat__date > svg { animation: wd-tap 1.6s ease-in-out infinite; }
+@keyframes wd-tap { 0%, 100% { transform: translateY(-10px) rotate(-8deg); } 45%, 55% { transform: translateY(8px) scale(0.92); } }
+.wd-beat__date span { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #7d4126; }
+.wd-beat__date strong { font-size: 4.2rem; font-weight: 600; line-height: 1.05; font-variant-numeric: lining-nums; }
+.wd-beat__date em { font-size: 1.7rem; font-style: normal; line-height: 1.2; }
+.wd-beat__date b { font-size: 1.1rem; letter-spacing: 0.15em; color: #7d4126; }
+.wd-beat__button { display: inline-block; margin: 1.6rem 0 2rem; padding: 0.8rem 2.2rem; border-radius: 999px; line-height: 1.35; animation: film-hint 2.4s ease-in-out infinite; }
+.wd-beat__button strong { display: block; font-size: 1.2rem; }
+.wd-beat__button span { font-size: 0.92rem; font-weight: 500; }
+.wd-beat__done { display: grid; height: 7.7rem; place-items: center; font-size: 1.2rem; color: #ffe08a; }
+.wd-count__box { min-width: 3.9rem !important; border: 0 !important; border-radius: 50% / 22% !important; background: linear-gradient(90deg, #d79a42, #fff3d3 22% 78%, #d79a42); color: #8e1e08; box-shadow: inset 0 5px 0 #c2350f, inset 0 -5px 0 #c2350f; }
+.wd-count__label { color: #ffdf9b; }
+
+/* Photos walking past */
+.wd-parade { display: flex; gap: 0; margin-top: 1.75rem; overflow-x: auto; scrollbar-width: none; outline-offset: -3px; }
+.wd-parade::-webkit-scrollbar { display: none; }
+.wd-parade.is-single { justify-content: center; }
+.wd-parade figure { flex: none; width: min(66vw, 17rem); padding: 1.6rem 0.5rem 0.8rem; }
+.wd-parade figure:nth-child(even) { padding-block: 0.4rem 2rem; }
+.wd-parade img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 5px solid #fff8e8; border-radius: 1rem; outline: 2px solid #f5a81c; box-shadow: 0 10px 20px rgba(90, 30, 5, 0.3); }
+
+/* An event on a drum's painted body: curved ends, with the lacing at top and bottom */
+.wd-barrel { position: relative; max-width: 24rem; margin: 1.75rem auto 0; padding: 3.2rem 1.6rem 3rem; border-radius: 50% / 9%; background: linear-gradient(90deg, #0004, transparent 16% 84%, #0004), linear-gradient(#a81608, #8c0d06); color: #fff0cf; box-shadow: 0 14px 26px rgba(90, 20, 0, 0.4); font-size: 0.98rem; line-height: 1.6; }
+.wd-barrel::before, .wd-barrel::after { content: ""; position: absolute; left: 4%; right: 4%; height: 1.1rem; background: linear-gradient(60deg, transparent 46%, #fff0cf 47% 53%, transparent 54%) 0 0 / 1.3rem 100%, linear-gradient(-60deg, transparent 46%, #fff0cf 47% 53%, transparent 54%) 0 0 / 1.3rem 100%; border-block: 2px solid #f5a81c; }
+.wd-barrel::before { top: 1.2rem; }
+.wd-barrel::after { bottom: 1.2rem; }
+.wd-barrel h3 { margin-bottom: 0.5rem; font-size: 1.75rem; line-height: 1.3; color: #ffd76a; }
+.wd-barrel p { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.35rem; }
+.wd-barrel p svg { flex: none; color: #ffce55; }
+.wd-barrel .wd-barrel__poruwa { font-weight: 700; color: #ffd76a; }
+
+.wd-parents { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.wd-parents .font-t-heading { margin-top: 0.3rem; font-size: 1.5rem; line-height: 1.45; }
+.wd-place { border: 2px solid #f5a81c; background: #fff8e8; }
+
+.wd-footer { padding-top: 2rem; background: linear-gradient(var(--col-bg) 40%, #fdefd3); overflow: hidden; }
+.wd-march { margin-top: 0.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 12%); mask-image: linear-gradient(transparent, #000 12%); }
+.wd-march > div { display: flex; width: max-content; animation: wd-march 60s linear infinite; }
+.wd-march img { width: 44rem; height: auto; max-width: none; mix-blend-mode: multiply; }
+@keyframes wd-march { from { transform: translateX(-50%); } }
+
+.wd-cover { background: #a81608; }
+.wd-cover .film-plate { border-radius: 1rem; background: linear-gradient(#fff8e8, #fbe3b0); box-shadow: 0 16px 34px rgba(50, 0, 0, 0.55), inset 0 0 0 2px #f5a81c, inset 0 0 0 6px #fff8e8, inset 0 0 0 8px #c2350f; color: #5a160a; }
+.wd-cover .film-plate__names { color: #a02507; }
+.wd-cover .film-plate__hint { background: linear-gradient(135deg, #d8420f, #a81608); color: #fff4dc; }
+@media (prefers-reduced-motion: reduce) { .wd-root * { animation: none !important; } }

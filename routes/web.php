@@ -14,6 +14,7 @@ use App\Http\Controllers\User\GuestController;
 use App\Http\Controllers\User\MemoryController;
 use App\Http\Controllers\User\TableController;
 use App\Http\Controllers\User\WeddingSettingsController;
+use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -21,27 +22,27 @@ use Inertia\Inertia;
 
 Route::get('/', fn () => Inertia::render('auth/UserLogin'))->name('home');
 Route::get('/login', fn () => Inertia::render('auth/UserLogin'))->name('login');
-Route::post('/login', [UserAuthController::class, 'login'])->name('login.post');
+Route::post('/login', [UserAuthController::class, 'login'])->middleware('throttle:login')->name('login.post');
 Route::post('/logout', [UserAuthController::class, 'logout'])->name('logout');
 
 Route::get('/admin/login', fn () => Inertia::render('auth/AdminLogin'))->name('admin.login');
-Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.post');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->middleware('throttle:login')->name('admin.login.post');
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
 // ─── Public Invitation Pages ─────────────────────────────────────────────────
 
 Route::get('/invitation/{token}', [PublicInvitationController::class, 'show'])->name('invitation.show');
-Route::post('/invitation/{token}/rsvp', [PublicInvitationController::class, 'submitRsvp'])->name('invitation.rsvp');
-Route::post('/invitation/{token}/rsvp-click', [PublicInvitationController::class, 'trackRsvpClick'])->name('invitation.rsvp-click');
+Route::post('/invitation/{token}/rsvp', [PublicInvitationController::class, 'submitRsvp'])->middleware('throttle:guest-actions')->name('invitation.rsvp');
+Route::post('/invitation/{token}/rsvp-click', [PublicInvitationController::class, 'trackRsvpClick'])->middleware('throttle:guest-actions')->name('invitation.rsvp-click');
 Route::get('/find-table', [FindTableController::class, 'index'])->name('guest.find-table');
-Route::get('/find-table/search', [FindTableController::class, 'search'])->name('guest.find-table.search');
+Route::get('/find-table/search', [FindTableController::class, 'search'])->middleware('throttle:guest-actions')->name('guest.find-table.search');
 Route::get('/share-memories', [ShareMemoriesController::class, 'index'])->name('guest.share-memories');
-Route::get('/share-memories/search', [ShareMemoriesController::class, 'search'])->name('guest.share-memories.search');
-Route::post('/share-memories/upload', [PublicMemoryController::class, 'upload'])->name('guest.upload-memory');
+Route::get('/share-memories/search', [ShareMemoriesController::class, 'search'])->middleware('throttle:guest-actions')->name('guest.share-memories.search');
+Route::post('/share-memories/upload', [PublicMemoryController::class, 'upload'])->middleware('throttle:guest-actions')->name('guest.upload-memory');
 
 // ─── User Panel (protected) ──────────────────────────────────────────────────
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', EnsureAccountIsActive::class])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Settings

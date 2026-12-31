@@ -56,7 +56,7 @@ export const UserLoginPage = () => {
         >
           {/* Brand */}
           <div className="mb-10">
-            <img src="/images/logo-text.png" alt="Aradhana" className="h-44 sm:h-56 md:h-72 w-auto mx-auto mb-4 object-contain" />
+            <img src="/images/logo-text.webp" alt="Aradhana" className="h-44 sm:h-56 md:h-72 w-auto mx-auto mb-4 object-contain" />
             <p className="font-serif text-sm italic text-[hsl(40,20%,70%)] mt-2">
               "Where every love story becomes a beautifully crafted invitation"
             </p>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Guest;
 use App\Models\Wedding;
+use App\Support\PhoneSearch;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -39,9 +40,9 @@ class FindTableController extends Controller
     public function search(Request $request)
     {
         $token = $request->query('token');
-        $q     = trim($request->query('q', ''));
+        $q     = PhoneSearch::digits($request->query('q'));
 
-        if (! $token || mb_strlen($q) < 8) {
+        if (! $token || strlen($q) < PhoneSearch::MIN_DIGITS) {
             return response()->json([]);
         }
 
