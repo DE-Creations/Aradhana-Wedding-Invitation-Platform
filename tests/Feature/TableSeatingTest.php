@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Models\Wedding;
 use App\Models\WeddingTable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\View;
 use Inertia\Testing\AssertableInertia;
 
 uses(RefreshDatabase::class);
@@ -116,7 +115,7 @@ it('counts only attending parties as seated and can print the chart', function (
     ]);
 
     $this->get('/dashboard')->assertInertia(fn (AssertableInertia $page) => $page->where('stats.assignedSeats', 4));
-    $this->get('/tables/print-pdf')->assertOk()->assertHeader('content-type', 'application/pdf');
+    $this->get('/tables/print')->assertOk()->assertSee('4 of 10 seats');
 });
 
 it('prints each table with its guests and an A to Z guest list', function () {
@@ -125,14 +124,20 @@ it('prints each table with its guests and an A to Z guest list', function () {
     seatingGuest($this->wedding, ['guest_name' => 'Late Reply', 'attending_count' => 2]);
     seatingGuest($this->wedding, ['guest_name' => 'Not Coming', 'rsvp_status' => 'declined', 'attending_count' => null]);
 
-    $data = null;
-    View::composer('pdf.table-seating-chart', function ($view) use (&$data) {
-        $data = $view->getData();
-    });
-    $this->get('/tables/print-pdf')->assertOk();
+    $data = $this->get('/tables/print')
+        ->assertOk()
+        ->assertDontSee('Not Coming')
+        ->original->getData();
 
     expect($data['tables'][0]['taken'])->toBe(7);
     expect($data['tables'][0]['parties']->pluck('size', 'guest_name')->all())->toBe(['Zoysa Family' => 4, 'Uncle Sunil' => 3]);
     expect($data['guests']->pluck('table_name', 'guest_name')->all())
         ->toBe(['Late Reply' => null, 'Uncle Sunil' => 'Table 1', 'Zoysa Family' => 'Table 1']);
+});
+
+it('prints Sinhala and Tamil names as typed', function () {
+    ($this->seat)(seatingGuest($this->wedding, ['guest_name' => 'ශ්‍රීමතී පෙරේරා']));
+    seatingGuest($this->wedding, ['guest_name' => 'குமார் குடும்பம்']);
+
+    $this->get('/tables/print')->assertOk()->assertSee('ශ්‍රීමතී පෙරේරා')->assertSee('குமார் குடும்பம்');
 });

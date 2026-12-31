@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { HeroActions } from "@/components/invitation/HeroActions";
+import { heroNameStyle, initialOf } from "@/lib/scripts";
 import type { InvitationViewModel } from "../../invitation-v2/viewModel";
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.18 } } };
@@ -8,8 +9,6 @@ const item = {
   hidden: { opacity: 0, y: 22 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } },
 };
-
-const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 
 /** Cover: monogram, names, the two quick actions, date and a scroll cue. */
 export default function HeroSection({ invitation, showFindTable }: { invitation: InvitationViewModel; showFindTable: boolean }) {
@@ -26,10 +25,10 @@ export default function HeroSection({ invitation, showFindTable }: { invitation:
         </motion.p>
 
         <motion.p variants={item} className="inv3-shimmer font-t-heading mt-4 text-2xl tracking-[0.4em]">
-          {initial(invitation.bride_name)} &#10022; {initial(invitation.groom_name)}
+          {initialOf(invitation.bride_name)} &#10022; {initialOf(invitation.groom_name)}
         </motion.p>
 
-        <motion.h1 variants={item} className="inv3-names font-t-heading mt-6">
+        <motion.h1 variants={item} className="inv3-names font-t-heading mt-6" style={heroNameStyle(invitation.bride_name, invitation.groom_name)}>
           {invitation.bride_name}
           <span className="inv3-amp">&amp;</span>
           {invitation.groom_name}

@@ -7,14 +7,13 @@ use App\Http\Requests\User\TableRequest;
 use App\Models\Guest;
 use App\Models\TableAssignment;
 use App\Models\WeddingTable;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class TableController extends Controller
 {
@@ -162,7 +161,8 @@ class TableController extends Controller
         return back()->with('success', 'Guest unassigned.');
     }
 
-    public function printPdf(): HttpResponse
+    /** Print-ready A4 page: the browser draws Sinhala and Tamil names correctly, which PDF libraries do not. */
+    public function print(): View
     {
         $wedding = Auth::user()->wedding;
 
@@ -197,17 +197,12 @@ class TableController extends Controller
                 'table_name' => $g->tableAssignment?->table?->table_name,
             ]);
 
-        $pdf = Pdf::loadView('pdf.table-seating-chart', [
+        return view('print.seating-chart', [
             'wedding'   => $wedding,
             'eventDate' => $wedding->primaryEventDate(),
             'tables'    => $tables,
             'guests'    => $guests,
-        ])->setPaper('a4', 'portrait');
-
-        $coupleNames = trim(($wedding->groom_name ?? '') . '-' . ($wedding->bride_name ?? ''));
-        $filename = 'seating-chart-' . (str($coupleNames)->slug() ?: 'aradhana') . '.pdf';
-
-        return $pdf->stream($filename);
+        ]);
     }
 
     private function authorizeTable(WeddingTable $table): void

@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ROSE_PETAL, ROSE_RINGS } from "./art";
-import { initialOf, type OpeningProps } from "./types";
+import { initialOf, monogramSize } from "@/lib/scripts";
+import type { OpeningProps } from "./types";
 
 const SCATTER_COLORS = ["#8B3A4A", "#C9A96E", "#E8D5A3", "#A9465B"];
 
@@ -104,7 +105,7 @@ export function RoseBloomReveal({ brideName, groomName, onOpen, onReveal }: Open
             </motion.g>
           ))}
           <circle r="31" fill="#3b0d18" stroke="#C9A96E" strokeWidth="1.4" />
-          <text textAnchor="middle" dominantBaseline="central" fontSize="19" fill="#E8D5A3" style={{ fontFamily: "var(--t-heading, 'Playfair Display', serif)" }}>
+          <text textAnchor="middle" dominantBaseline="central" fontSize={monogramSize(19, groomName, brideName)} fill="#E8D5A3" style={{ fontFamily: "var(--t-heading, 'Playfair Display', serif)" }}>
             {initialOf(groomName, "A")}&amp;{initialOf(brideName, "B")}
           </text>
         </motion.svg>

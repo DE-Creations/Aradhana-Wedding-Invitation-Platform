@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { heroNameStyle } from "@/lib/scripts";
 import { PearlDecor } from "./PearlDecor";
 import "../invitation-v4.css";
 
@@ -31,7 +32,7 @@ export function PearlCover({ brideName, groomName, onOpen, onReveal }: PearlCove
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--inv4-primary)]" /> Wedding Invitation
         </span>
         <p className="inv4-eyebrow font-t-body mt-5 text-[0.62rem]">You are invited</p>
-        <h1 className="font-t-heading mt-2 break-words text-[clamp(2.4rem,12vw,3.4rem)] leading-[1.1] text-[var(--inv4-primary)]">
+        <h1 className="font-t-heading mt-2 break-words text-[calc(clamp(2.4rem,12vw,3.4rem)*var(--name-scale,1))] leading-[1.1] text-[var(--inv4-primary)]" style={heroNameStyle(brideName, groomName)}>
           {brideName}
           <span className="inv4-accent block text-[0.5em]">&amp;</span>
           {groomName}

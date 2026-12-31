@@ -195,9 +195,10 @@ export const InvitationDesignPage = ({
         </div>
       </section>
 
-      {/* Typography: pick a category, then one of its two pairings */}
+      {/* Typography: pick a category, then one of its pairings */}
       <section>
-        <h2 className="mb-3 font-display text-lg font-semibold text-foreground">Typography</h2>
+        <h2 className="font-display text-lg font-semibold text-foreground">Typography</h2>
+        <p className="mb-3 text-xs text-muted-foreground">Every style also shows Sinhala and Tamil letters correctly.</p>
         <div role="tablist" aria-label="Typography categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
           {typographyCategories.map((category) => {
             const isActive = category.key === activeCategory;
@@ -219,7 +220,7 @@ export const InvitationDesignPage = ({
         </div>
         {activeCategoryInfo && <p className="mt-2 text-xs text-muted-foreground">{activeCategoryInfo.description}</p>}
 
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
           {categoryOptions.map((typo) => {
             const isSelected = selectedTypography === typo.key;
             return (
@@ -233,6 +234,9 @@ export const InvitationDesignPage = ({
                 <div className={`${typo.headingFont} break-words text-2xl leading-tight text-foreground`}>
                   {brideName} &amp; {groomName}
                 </div>
+                {activeCategoryInfo?.sample && (
+                  <div className={`${typo.headingFont} mt-1 break-words text-lg leading-normal text-primary`}>{activeCategoryInfo.sample}</div>
+                )}
                 <div className="mt-2 flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h4 className="truncate text-sm font-semibold text-foreground">{typo.name}</h4>

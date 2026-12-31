@@ -1,7 +1,7 @@
 import { useId, type ReactElement } from "react";
 import { CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
 import { BLADE_FILLS, ROSE_PETAL, ROSE_RINGS, bladePoints } from "./openings/art";
-import { initialOf } from "./openings/types";
+import { initialOf, visualLength } from "@/lib/scripts";
 
 interface SceneProps {
   brideName: string;
@@ -15,7 +15,7 @@ interface SceneProps {
 
 /** Couple names stacked on three lines and shrunk when long, centred on x = 90. */
 function Names({ brideName, groomName, fontFamily, y, color, accent, size = 24 }: Pick<SceneProps, "brideName" | "groomName" | "fontFamily"> & { y: number; color: string; accent: string; size?: number }) {
-  const longest = Math.max(brideName.length, groomName.length, 1);
+  const longest = Math.max(visualLength(brideName), visualLength(groomName), 1);
   const fontSize = Math.min(size, 250 / longest);
   return (
     <g textAnchor="middle" style={{ fontFamily }} fontSize={fontSize} fill={color}>

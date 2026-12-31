@@ -141,7 +141,7 @@ export const TableManagementPage = ({ tables, guests }: TableManagementPageProps
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start">
           <a
-            href="/tables/print-pdf"
+            href="/tables/print"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-lg border border-border bg-card text-foreground text-sm font-medium flex items-center gap-2 hover:bg-muted"

@@ -6,6 +6,3 @@ export interface OpeningProps {
   /** Fires when the animation has finished and the cover can be removed. */
   onReveal?: () => void;
 }
-
-export const initialOf = (name: string | undefined, fallback: string) =>
-  (name?.trim() || fallback).charAt(0).toUpperCase();

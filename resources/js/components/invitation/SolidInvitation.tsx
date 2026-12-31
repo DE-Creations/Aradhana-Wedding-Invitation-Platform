@@ -5,6 +5,7 @@ import type { SolidTheme } from "@/data/invitationThemes";
 import type { TypographyOption } from "@/data/invitationConstants";
 import type { WeddingData, CeremonyEvent, GuestData, TableInfo } from "./animated/types";
 import { formatTime12 } from "./animated/types";
+import { heroNameStyle } from "@/lib/scripts";
 import { Reveal } from "./Reveal";
 import { CountdownTimer } from "./CountdownTimer";
 import { GalleryCarousel } from "./GalleryCarousel";
@@ -124,7 +125,8 @@ export function SolidInvitation({
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className={`mt-3 text-[clamp(2.6rem,11vw,5.5rem)] leading-[0.95] text-white ${typography.headingFont}`}
+            className={`mt-3 text-[calc(clamp(2.6rem,11vw,5.5rem)*var(--name-scale,1))] leading-[0.95] text-white ${typography.headingFont}`}
+            style={heroNameStyle(w.bride_name, w.groom_name)}
           >
             <span className="block">{w.bride_name}</span>
             <span className={`my-1 block text-2xl italic md:text-3xl ${theme.accentToneClassName}`}>&amp;</span>

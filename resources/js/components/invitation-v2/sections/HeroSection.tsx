@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Flourish } from '../components/Ornaments';
 import { HeroActions } from '@/components/invitation/HeroActions';
+import { heroNameStyle } from '@/lib/scripts';
 import type { InvitationViewModel } from '../viewModel';
 
 const container = {
@@ -20,6 +21,14 @@ export default function HeroSection({ invitation, showFindTable = false }: { inv
     offset: ['start start', 'end start'],
   });
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+
+  const nameStyle = {
+    color: '#FAF7F2',
+    fontSize: 'calc(clamp(3rem, 9vw, 5rem) * var(--name-scale, 1))',
+    lineHeight: 1.1,
+    margin: 0,
+    ...heroNameStyle(invitation.groom_name, invitation.bride_name),
+  };
 
   return (
     <section ref={ref} className="section-full bg-radial-wine" style={{ textAlign: 'center' }}>
@@ -42,7 +51,7 @@ export default function HeroSection({ invitation, showFindTable = false }: { inv
         <motion.h1
           variants={item}
           className="font-script"
-          style={{ color: '#FAF7F2', fontSize: 'clamp(3rem, 9vw, 5rem)', lineHeight: 1.1, margin: 0 }}
+          style={nameStyle}
         >
           {invitation.groom_name}
         </motion.h1>
@@ -50,7 +59,7 @@ export default function HeroSection({ invitation, showFindTable = false }: { inv
         <motion.span
           variants={item}
           className="font-serif-display"
-          style={{ color: '#C9A96E', fontStyle: 'italic', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', margin: '0.25rem 0' }}
+          style={{ color: '#C9A96E', fontStyle: 'italic', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', margin: '0.5rem 0' }}
         >
           &amp;
         </motion.span>
@@ -58,7 +67,7 @@ export default function HeroSection({ invitation, showFindTable = false }: { inv
         <motion.h1
           variants={item}
           className="font-script"
-          style={{ color: '#FAF7F2', fontSize: 'clamp(3rem, 9vw, 5rem)', lineHeight: 1.1, margin: 0 }}
+          style={nameStyle}
         >
           {invitation.bride_name}
         </motion.h1>

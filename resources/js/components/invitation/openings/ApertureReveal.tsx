@@ -1,7 +1,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion } from "framer-motion";
 import { BLADE_FILLS, bladePoints } from "./art";
-import { initialOf, type OpeningProps } from "./types";
+import { initialOf } from "@/lib/scripts";
+import type { OpeningProps } from "./types";
 
 /** Opening radius at which the hole has cleared the corners. */
 const FULLY_OPEN = 800;
