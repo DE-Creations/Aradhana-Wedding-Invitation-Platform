@@ -59,3 +59,7 @@
 .col--kolam .col-card { border-radius: 0.35rem; outline: 1px solid var(--col-line); outline-offset: -6px; }
 .col--lantern .col-card { border-radius: 2.2rem 0.4rem; }
 .col--garden .col-card { border-radius: 1.75rem; box-shadow: 0 12px 34px rgba(163, 87, 99, 0.1); }
+
+/* Painted first screens have their two buttons at the bottom, so the sound button waits beside the picture. */
+body:has(.film-screen, .rp-hero, .cf-hero__actions, .lp-hero) .invitation-music { transition: bottom 0.6s ease; }
+body:has(.film-screen, .rp-hero, .cf-hero__actions, .lp-hero) .invitation-music[data-first-screen] { right: 0.6rem; bottom: 50%; }

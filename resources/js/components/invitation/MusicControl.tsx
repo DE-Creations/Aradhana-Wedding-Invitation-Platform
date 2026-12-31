@@ -128,6 +128,15 @@ export const MusicControl = forwardRef<MusicControlHandle, MusicControlProps>(fu
     else playWithFade(RESUME_FADE_MS);
   };
 
+  // The painted designs keep this button beside the picture until the guest scrolls (see collection.css).
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < window.innerHeight * 0.35);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
@@ -148,7 +157,8 @@ export const MusicControl = forwardRef<MusicControlHandle, MusicControlProps>(fu
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.6, duration: 0.3 }}
           onClick={toggle}
-          className="fixed bottom-4 right-4 z-50 flex items-center justify-center rounded-full bg-black/60 p-3 text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-black/75"
+          data-first-screen={atTop || undefined}
+          className="invitation-music fixed bottom-4 right-4 z-50 flex items-center justify-center rounded-full bg-black/60 p-3 text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-black/75"
         >
           {playing ? <Volume2 size={20} /> : <VolumeX size={20} />}
         </motion.button>
