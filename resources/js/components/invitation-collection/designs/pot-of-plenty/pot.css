@@ -1,0 +1,45 @@
+/* Pot of Plenty: warm ivory, coral lotus, marigold and engraved brass. */
+.pp-root {
+  --col-bg: #fdecd4; --col-ink: #55200f; --col-soft: #7c4a34; --col-accent: #b8431f; --col-line: #d9973f77;
+  --col-card: #fffaf1; --col-modal: #fffaf1; --col-btn: #c14a26; --col-btn-ink: #fff8ec;
+  background: linear-gradient(#f5ddc0, #fdecd4 20rem);
+}
+.pp-root .film-screen .col-btn-line { background: #fffaf1; }
+.pp-hero .fb-actions { padding-bottom: max(1.5cqh, 0.7rem); }
+.pp-hero .fb-names { margin-top: 0.4cqh; }
+
+/* Scalloped edge like an open flower */
+.pp-portrait { padding-top: 0.5rem; }
+.pp-bloom { width: min(100%, 23rem); aspect-ratio: 1; margin: 0 auto; padding: 4%; background: conic-gradient(from 0deg, #f7a28c, #f7b23f, #f7a28c, #f7b23f, #f7a28c, #f7b23f, #f7a28c); filter: drop-shadow(0 12px 20px #b8431f33); }
+.pp-bloom, .pp-bloom img { --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='84.0' cy='50.0' r='15.6'/%3E%3Ccircle cx='74.0' cy='74.0' r='15.6'/%3E%3Ccircle cx='50.0' cy='84.0' r='15.6'/%3E%3Ccircle cx='26.0' cy='74.0' r='15.6'/%3E%3Ccircle cx='16.0' cy='50.0' r='15.6'/%3E%3Ccircle cx='26.0' cy='26.0' r='15.6'/%3E%3Ccircle cx='50.0' cy='16.0' r='15.6'/%3E%3Ccircle cx='74.0' cy='26.0' r='15.6'/%3E%3Ccircle cx='50' cy='50' r='36'/%3E%3C/svg%3E"); -webkit-mask: var(--flower) center / 100% 100%; mask: var(--flower) center / 100% 100%; }
+.pp-bloom img { width: 100%; height: 100%; object-fit: cover; }
+
+.pp-day { padding-top: 0; overflow: hidden; }
+.pp-garland { width: max(100%, 27rem); max-width: none; height: auto; margin-left: 50%; translate: -50% 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4% 96%, transparent), linear-gradient(transparent, #000 4% 55%, transparent 92%); mask-image: linear-gradient(90deg, transparent, #000 4% 96%, transparent), linear-gradient(transparent, #000 4% 55%, transparent 92%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* The garland's picture is empty in its lower part, so the words may move up into it */
+.pp-day__words { position: relative; margin-top: min(-15vw, -3.4rem); padding-inline: 1.5rem; }
+.pp-day__week { font-size: 1.15rem; font-weight: 600; font-variant-numeric: lining-nums; }
+.pp-day__date { font-size: clamp(2.6rem, 11.5vw, 3.6rem); line-height: 1.25; color: #c14a26; font-variant-numeric: lining-nums; }
+.pp-day .fb-count { margin-top: 1.6rem; }
+.pp-root .fb-count__box { border-radius: 50% !important; aspect-ratio: 1; display: grid; place-items: center; }
+
+.pp-coral { background: linear-gradient(#e26a49, #c94a2a); color: #fff8ec; }
+.pp-coral { --col-accent: #ffe39c; }
+.pp-coral .fb-event { --col-accent: #b8431f; border-color: #f7c25a; color: #55200f; box-shadow: 0 0 0 5px #fffaf1, 0 0 0 6px #f7c25a, 0 14px 26px #7a240f66; }
+.pp-coral .fb-events { gap: 2rem; }
+
+.pp-flower { position: relative; width: min(100%, 25rem); aspect-ratio: 1; margin: 1.5rem auto 0.5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg transform='rotate(22)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(67)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(112)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(157)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(202)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(247)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(292)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(337)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23fbd0bf' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0 -14C-19 -26 -16 -44 0 -49C16 -44 19 -26 0 -14Z' fill='%23f9b8a4' stroke='%23ee9079' stroke-width='.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.pp-flower button { position: absolute; width: 27%; aspect-ratio: 1; translate: -50% -50%; overflow: hidden; border: 4px solid #fffaf1; border-radius: 50%; outline: 2px solid #f29a86; box-shadow: 0 6px 14px #b8431f33; }
+.pp-flower img { width: 100%; height: 100%; object-fit: cover; }
+.pp-flower__heart { position: absolute; inset: 23.5%; overflow: hidden; border: 5px solid #fffaf1; border-radius: 50%; outline: 3px solid #f7b23f; box-shadow: 0 10px 24px #b8431f44; }
+.pp-flower__heart img { position: absolute; inset: 0; }
+.pp-flower.is-single .pp-flower__heart { inset: 14%; }
+
+.pp-root .fb-footer__art { height: 24rem; margin-top: 0.5rem; }
+.pp-root .fb-footer__art .pp-pot { width: 24rem; margin-top: -11rem; -webkit-mask-image: linear-gradient(transparent 18%, #000 34% 88%, transparent 99%); mask-image: linear-gradient(transparent 18%, #000 34% 88%, transparent 99%); }
+
+.pp-cover { background: #fce9d1; }
+.pp-cover .film-plate { border-radius: 1.6rem; background: #fffaf1; box-shadow: 0 14px 30px #a8602a44, inset 0 0 0 1px #d9973f, inset 0 0 0 5px #fffaf1, inset 0 0 0 6px #f29a86; color: #55200f; }
+.pp-cover .film-plate__names { color: #b8431f; }
+.pp-cover .film-plate__hint { background: linear-gradient(135deg, #e26a49, #b8431f); color: #fff8ec; }
+@media (prefers-reduced-motion: reduce) { .pp-root * { animation: none !important; } }

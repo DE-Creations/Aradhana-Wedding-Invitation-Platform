@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { OpeningProps } from "../invitation/openings/types";
 import type { AmbienceProps } from "./Ambience";
+import type { CollectionInvitationProps } from "./CollectionInvitation";
 
 /** Colours of a design; written to the --col-* CSS variables used by collection.css. */
 export interface CollectionPalette {
@@ -27,6 +28,13 @@ export interface FrameProps {
   initials: string;
 }
 
+/** A design with its own page layout. It must still show every main part of the invitation. */
+export interface CustomPageDesign {
+  Opening: ComponentType<OpeningProps>;
+  Page: ComponentType<Omit<CollectionInvitationProps, "design">>;
+  Thumbnail: ComponentType<{ brideName: string; groomName: string; fontFamily: string }>;
+}
+
 /** Everything that makes one design different. The sections themselves are shared. */
 export interface CollectionDesignSpec {
   palette: CollectionPalette;
@@ -43,4 +51,6 @@ export interface CollectionDesignSpec {
   /** Edge between sections of different background. */
   Border?: ComponentType;
   ambience: AmbienceProps;
+  /** More CSS variables for the page root, such as texture and foil. */
+  vars?: Record<string, string>;
 }

@@ -40,7 +40,7 @@ export function OpeningShell({ onOpen, onReveal, duration, title, hint, color, a
       transition={{ duration: 0.35 }}
     >
       {children(opening && !reduced)}
-      <motion.div
+      {hint && <motion.div
         className="font-t-body pointer-events-none absolute inset-x-6 text-center"
         style={{ top: textTop, color }}
         animate={{ opacity: opening ? 0 : 1 }}
@@ -55,7 +55,7 @@ export function OpeningShell({ onOpen, onReveal, duration, title, hint, color, a
         >
           {hint}
         </motion.p>
-      </motion.div>
+      </motion.div>}
     </motion.div>
   );
 }

@@ -1,0 +1,77 @@
+/* Palm Leaf Letter: pale ola leaf, dark brown ink, vermilion lacquer and fresh green. */
+.pl-root {
+  --col-bg: #ecd9ae; --col-ink: #3b2414; --col-soft: #674628; --col-accent: #9c2b18; --col-line: #a5764066;
+  --col-card: #faf0d6; --col-modal: #faf0d6; --col-btn: #a5301c; --col-btn-ink: #fff6e2;
+  background: #e2cb98;
+}
+.pl-root .col-btn-line { background: #faf0d6; }
+
+/* First screen: photo on five leaves, then the names, the date and both buttons, all inside one screen */
+.pl-hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; max-width: 30rem; margin: 0 auto; padding: max(6.5cqh, 2.9rem) 1.25rem max(3.2cqh, 1rem); }
+.pl-photo { position: relative; flex: 1 1 0; min-height: 0; width: min(100%, 21rem); display: flex; gap: 3px; margin-bottom: 2.4cqh; }
+.pl-photo > div { position: relative; flex: 1; overflow: hidden; border-radius: 0.9rem; background: #f5e6c4; box-shadow: 0 6px 14px rgba(80, 45, 10, 0.35), inset 0 0 0 1px #b98a35; }
+.pl-photo > div:nth-child(even) { margin-block: 0.7rem -0.7rem; }
+.pl-photo > div:nth-child(odd) { margin-block: 0; }
+.pl-photo img { position: absolute; top: 0; height: 100%; max-width: none; object-fit: cover; }
+/* The cords that hold the leaves together */
+.pl-photo::before, .pl-photo::after { content: ""; position: absolute; z-index: 2; left: -0.6rem; right: -0.6rem; height: 4px; border-radius: 2px; background: repeating-linear-gradient(115deg, #f7ecd2 0 4px, #b99a68 4px 6px); box-shadow: 0 2px 3px rgba(60, 30, 5, 0.45); }
+.pl-photo::before { top: 9%; }
+.pl-photo::after { bottom: 5%; }
+.pl-hero__small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--col-accent); }
+.pl-names { margin-top: 0.15rem; padding-block: 0.05em; font-size: calc(min(9.4vw, 5cqh, 2.6rem) * var(--name-scale, 1)); line-height: 1.2; text-wrap: balance; }
+.pl-names span { color: var(--col-accent); }
+.pl-hero__date { margin-top: 0.15rem; font-size: 0.95rem; font-weight: 600; color: #5a3a1e; }
+.pl-hero__actions { width: 100%; margin-top: 2cqh; }
+
+/* The book: every section is a leaf, threaded on two cords */
+.pl-book { position: relative; max-width: 34rem; margin: 0 auto; padding: 2.5rem 0.9rem 1rem; display: grid; gap: 1.6rem; }
+.pl-book::before, .pl-book::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(25deg, #f7ecd2 0 4px, #a98855 4px 6px); }
+.pl-book::before { left: 14%; }
+.pl-book::after { right: 14%; }
+.pl-cover-board { position: relative; z-index: 1; width: 100%; height: auto; border-radius: 11% / 44%; box-shadow: 0 10px 22px rgba(70, 35, 5, 0.45); }
+.pl-leaf { position: relative; z-index: 1; min-width: 0; padding: 3.1rem 1.4rem 2.6rem; border-radius: 1.6rem; background: #f3e2ba var(--pl-leaf) center / 100% auto; box-shadow: 0 8px 20px rgba(80, 45, 10, 0.3), inset 0 0 0 1px #b98a3588; }
+/* The two holes the cords pass through */
+.pl-leaf::before, .pl-leaf::after { content: ""; position: absolute; top: 1.1rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: #6b4320; box-shadow: inset 0 2px 4px #2a1505, 0 0 0 3px #d9b978; }
+.pl-leaf::before { left: calc(14% - 0.4rem); }
+.pl-leaf::after { right: calc(14% - 0.4rem); }
+.pl-leaf--wide { padding-inline: 0.8rem; }
+.pl-small { font-size: 1rem; letter-spacing: 0.02em; color: var(--col-accent); }
+.pl-title { margin-top: 0.2rem; padding-block: 0.06em; font-size: clamp(1.8rem, 7.6vw, 2.4rem); line-height: 1.25; overflow-wrap: anywhere; }
+.pl-words { max-width: 24rem; margin: 1rem auto 0; line-height: 1.8; color: var(--col-soft); }
+
+.pl-month { max-width: 19rem; margin: 1.3rem auto 0; }
+.pl-month > p { padding-bottom: 0.5rem; border-bottom: 1px solid #a5764088; font-size: 1.35rem; font-variant-numeric: lining-nums; }
+.pl-month > div { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 0.7rem; font-variant-numeric: lining-nums; }
+.pl-month b { padding-bottom: 0.3rem; font-size: 0.75rem; color: var(--col-accent); }
+.pl-month span { position: relative; display: grid; height: 2.3rem; place-items: center; font-size: 0.95rem; color: var(--col-soft); }
+.pl-month .is-day { font-size: 1.15rem; font-weight: 700; color: #a5301c; }
+.pl-month svg { position: absolute; inset: -0.2rem auto auto 50%; width: 2.8rem; height: 2.8rem; translate: -50% 0; fill: none; stroke: #b9202a; stroke-width: 2.6; stroke-linecap: round; }
+.pl-count { margin-top: 1.4rem; }
+.pl-count__box { min-width: 3.6rem !important; border: 0 !important; border-radius: 0.5rem !important; background: #3b2414; color: #fbe9c0; }
+
+.pl-events { margin: 1.5rem 0 0; padding: 0; list-style: none; text-align: left; font-size: 0.95rem; line-height: 1.75; }
+.pl-events li { display: grid; grid-template-columns: 5.4rem 1fr; gap: 1rem; }
+.pl-events li + li { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed #a5764099; }
+.pl-events__time { padding-top: 0.15rem; font-size: 1.25rem; line-height: 1.3; color: var(--col-accent); font-variant-numeric: lining-nums; }
+.pl-events h3 { font-size: 1.4rem; line-height: 1.35; }
+.pl-events__poruwa { font-weight: 600; color: var(--col-accent); }
+.pl-parents { margin-top: 1.4rem; }
+.pl-parents p:last-child { margin-top: 0.25rem; font-size: 1.4rem; line-height: 1.45; }
+
+/* Gallery of strips */
+.pl-strips { display: flex; gap: 5px; height: min(98vw, 24rem); margin-top: 1.3rem; }
+.pl-strips + .pl-strips { margin-top: 5px; }
+.pl-strips button { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 0.9rem; box-shadow: 0 5px 12px rgba(70, 35, 5, 0.35); transition: flex-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.pl-strips button.is-open { flex-grow: 6.5; }
+.pl-strips img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.6s ease; }
+.pl-strips button:not(.is-open) img { filter: sepia(0.55) brightness(0.82); }
+.pl-strips__hint { margin-top: 0.8rem; font-size: 0.85rem; }
+.pl-place { border: 1px solid #a57640; background: #faf0d6; }
+
+.pl-footer { max-width: 34rem; margin: 0 auto; padding-top: 1rem; color: var(--col-ink); }
+.pl-footer img { width: 100%; height: auto; filter: brightness(1.13); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+.pl-cover { background: #e9d6b3; }
+.pl-cover .film-plate { border-radius: 1.3rem; background: linear-gradient(#fbf0d4, #efdcb0); box-shadow: 0 14px 30px rgba(70, 35, 5, 0.45), inset 0 0 0 1px #b98a35, inset 0 0 0 5px #fbf0d4, inset 0 0 0 6px #a5301c66; color: #3b2414; }
+.pl-cover .film-plate__names { color: #8b2413; }
+.pl-cover .film-plate__hint { background: #a5301c; color: #fff6e2; }

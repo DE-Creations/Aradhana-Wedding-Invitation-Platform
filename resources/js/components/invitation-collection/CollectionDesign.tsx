@@ -2,12 +2,12 @@ import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "re
 import { invitationTemplates } from "@/data/invitationConstants";
 import type { OpeningProps } from "../invitation/openings/types";
 import { CollectionInvitation, type CollectionInvitationProps } from "./CollectionInvitation";
-import type { CollectionDesignSpec } from "./types";
+import type { CollectionDesignSpec, CustomPageDesign } from "./types";
 
 type DesignProps = Omit<CollectionInvitationProps, "design"> & Pick<OpeningProps, "onOpen" | "onReveal">;
 
 // One chunk per design, so a guest downloads only the design they were sent.
-const modules = import.meta.glob<{ default: CollectionDesignSpec }>("./designs/*/index.tsx");
+const modules = import.meta.glob<{ default: CollectionDesignSpec | CustomPageDesign }>("./designs/*/index.tsx");
 
 const DESIGNS: Record<string, LazyExoticComponent<ComponentType<DesignProps>>> = Object.fromEntries(
   Object.entries(modules).map(([path, load]) => [
@@ -19,9 +19,9 @@ const DESIGNS: Record<string, LazyExoticComponent<ComponentType<DesignProps>>> =
         default: ({ onOpen, onReveal, ...props }: DesignProps) => (
           <>
             {!props.revealed && (
-              <Opening brideName={props.wedding.bride_name} groomName={props.wedding.groom_name} onOpen={onOpen} onReveal={onReveal} />
+              <Opening brideName={props.wedding.bride_name} groomName={props.wedding.groom_name} guestName={props.guest?.guest_name} onOpen={onOpen} onReveal={onReveal} />
             )}
-            <CollectionInvitation design={design} {...props} />
+            {"Page" in design ? <design.Page {...props} /> : <CollectionInvitation design={design} {...props} />}
           </>
         ),
       };

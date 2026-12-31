@@ -14,6 +14,15 @@ const TITANIUM =
 
 const BIG_SCREEN = "(min-width: 768px) and (min-height: 500px)";
 
+const COVER_MESSAGE = "aradhana-cover";
+
+/** Tells the phone around this page whether the opening cover is on screen, so its status bar can match. */
+export function useCoverStatus(covered: boolean) {
+  useEffect(() => {
+    if (window.self !== window.top) window.parent.postMessage({ type: COVER_MESSAGE, covered }, window.location.origin);
+  }, [covered]);
+}
+
 /** Marks the copy of the page that runs inside the frame (the server skips view tracking for it). */
 export const FRAMED_PARAM = "framed";
 
@@ -30,6 +39,8 @@ export function usePhoneFrame(): boolean {
     if (!insideFrame) return;
     const style = document.createElement("style");
     style.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}";
+    // Lets a cover centre its artwork on the whole phone, including the status bar above the page.
+    if (window.self !== window.top) style.textContent += `:root{--phone-top:${STATUS_BAR}px}`;
     document.head.appendChild(style);
     return () => style.remove();
   }, [insideFrame]);
@@ -64,7 +75,7 @@ function StatusBar({ color }: { color: string }) {
   return (
     <div
       className="flex items-center justify-between pl-[52px] pr-[34px] pt-1 font-sans"
-      style={{ height: STATUS_BAR, background: color, color: isLight(color) ? "#1b1714" : "#ffffff" }}
+      style={{ height: STATUS_BAR, background: color, color: isLight(color) ? "#1b1714" : "#ffffff", transition: "background-color 0.7s ease, color 0.7s ease" }}
       aria-hidden="true"
     >
       <span className="text-[16px] font-semibold tabular-nums">
@@ -96,6 +107,8 @@ interface PhoneFrameProps {
   backdrop?: string | null;
   /** Page colour of the design, used for the status bar. */
   color?: string;
+  /** Colour along the top of the design's opening cover; the status bar uses it until the cover is gone. */
+  coverColor?: string;
 }
 
 /**
@@ -103,7 +116,7 @@ interface PhoneFrameProps {
  * real phone-sized viewport, so its full-screen covers, fixed buttons and responsive
  * styles behave exactly as they do on a guest's phone. The phone itself never moves.
  */
-export function PhoneFrame({ title, backdrop, color = "#14110f" }: PhoneFrameProps) {
+export function PhoneFrame({ title, backdrop, color = "#14110f", coverColor = color }: PhoneFrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(fitScale);
   const [src] = useState(() => {
@@ -116,6 +129,16 @@ export function PhoneFrame({ title, backdrop, color = "#14110f" }: PhoneFramePro
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
+
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    const update = (e: MessageEvent) => {
+      if (e.source === frameRef.current?.contentWindow && e.data?.type === COVER_MESSAGE) setCovered(!!e.data.covered);
+    };
+    window.addEventListener("message", update);
+    return () => window.removeEventListener("message", update);
+  }, []);
+  const screenColor = covered ? coverColor : color;
 
   return (
     <div
@@ -148,9 +171,9 @@ export function PhoneFrame({ title, backdrop, color = "#14110f" }: PhoneFramePro
           <div className="h-full w-full bg-[#050506] shadow-[inset_0_0_3px_1px_rgba(255,255,255,0.16)]" style={{ borderRadius: 59, padding: BEZEL }}>
             <div
               className="relative flex h-full w-full flex-col overflow-hidden"
-              style={{ borderRadius: 48, background: color }}
+              style={{ borderRadius: 48, background: screenColor }}
             >
-              <StatusBar color={color} />
+              <StatusBar color={screenColor} />
               <iframe
                 ref={frameRef}
                 src={src}
@@ -166,7 +189,7 @@ export function PhoneFrame({ title, backdrop, color = "#14110f" }: PhoneFramePro
                   style={{ background: "radial-gradient(circle at 40% 35%, #3d4f86 0 12%, #141a33 38%, #07080f 70%)" }}
                 />
               </span>
-              <span className="pointer-events-none absolute bottom-2 left-1/2 h-[5px] w-[136px] -translate-x-1/2 rounded-full bg-white mix-blend-difference" aria-hidden="true" />
+              <span className="pointer-events-none absolute bottom-2 left-1/2 h-[5px] w-[136px] -translate-x-1/2 rounded-full" style={{ backdropFilter: "blur(6px) grayscale(1) invert(1) contrast(9)", WebkitBackdropFilter: "blur(6px) grayscale(1) invert(1) contrast(9)" }} aria-hidden="true" />
               {/* Light falling across the glass */}
               <span
                 className="pointer-events-none absolute inset-0"

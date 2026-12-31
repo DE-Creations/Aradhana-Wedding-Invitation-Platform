@@ -1,0 +1,78 @@
+/* Golden Ewer: pearl mist, jade water, white lotus and engraved gold. */
+.ge-root {
+  --col-bg: #f3f5f1; --col-ink: #1d4a40; --col-soft: #4d6c63; --col-accent: #87600f; --col-line: #b98f3a55;
+  --col-card: #ffffff; --col-modal: #fbfcf9; --col-btn: #2b6a5b; --col-btn-ink: #ffffff;
+  background: linear-gradient(#5f9681, #dfe9e3 22rem, #f3f5f1 40rem);
+}
+.ge-btn-gold { border: 1px solid #fff3cf; background: linear-gradient(135deg, #f6dd93, #d9ab45 50%, #f0d080 72%, #b98524); color: #3a2a06; font-weight: 700; box-shadow: 0 6px 16px rgba(10, 45, 35, 0.35); }
+.ge-btn-pearl { border: 1px solid #ffffff; background: #ffffffe6; color: #1d4a40; font-weight: 600; box-shadow: 0 6px 16px rgba(10, 45, 35, 0.25); }
+
+/* First screen: names and date in the mist above the ewer, both buttons on the water */
+.ge-hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: max(3.4cqh, 1.2rem) 1.25rem 0; }
+.ge-hero__small { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--col-accent); }
+.ge-names { margin-top: 0.4cqh; padding-block: 0.04em; font-size: calc(min(10.5vw, 5.1cqh, 3rem) * var(--name-scale, 1)); line-height: 1.14; }
+.ge-names span { font-size: 0.7em; color: #a67c2d; }
+.ge-hero__date { margin-top: 0.3cqh; font-size: 0.95rem; font-weight: 600; color: #35594f; }
+.ge-hero__actions { width: 100%; margin-top: auto; padding-bottom: max(3cqh, 1rem); }
+
+.ge-section { position: relative; max-width: 34rem; margin: 0 auto; padding: 3.5rem 1.5rem; }
+.ge-greeting { padding-top: 4.5rem; }
+.ge-greeting .ge-small, .ge-greeting .ge-title { color: #12382f; }
+.ge-small { font-size: 1.05rem; color: var(--col-accent); }
+.ge-title { margin-top: 0.2rem; padding-block: 0.06em; font-size: clamp(2rem, 8.4vw, 2.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+.ge-words { max-width: 25rem; margin: 1rem auto 0; line-height: 1.9; color: #24493f; }
+
+/* The couple's photo with its reflection on the water */
+.ge-portrait { width: min(84vw, 25rem); margin: 0.5rem auto 0; }
+.ge-portrait > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50% 50% 0 0 / 38% 38% 0 0; box-shadow: 0 0 0 5px #fff, 0 0 0 7px #c99b3c, 0 0 0 10px #fff; }
+.ge-portrait > div { height: 9rem; margin-top: 12px; overflow: hidden; opacity: 0.55; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.ge-portrait > div img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: blur(2.5px) saturate(0.75); transform: scaleY(-1); animation: ge-ripple 5s ease-in-out infinite; }
+@keyframes ge-ripple { 50% { transform: scaleY(-1.03) skewX(0.9deg); } }
+
+.ge-date { padding-top: 1rem; }
+.ge-day { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.75rem; font-variant-numeric: lining-nums; }
+.ge-day span { flex: 1; padding-block: 0.5rem; border-block: 1px solid #c99b3c; font-size: 1.25rem; }
+.ge-day strong { font-size: 4.6rem; font-weight: 500; line-height: 1; color: #a67c2d; }
+.ge-day__week { margin-top: 0.6rem; font-weight: 600; }
+.ge-count { margin-top: 1.9rem; }
+/* Drops of water */
+.ge-count__drop { min-width: 0 !important; width: 3.9rem; height: 3.9rem; border: 0 !important; border-radius: 4% 50% 50% 50% !important; rotate: 45deg; background: radial-gradient(circle at 60% 66%, #ffffff, #cfe5dc 58%, #8fc0ae); box-shadow: inset -3px -3px 8px #ffffff, inset 3px 3px 8px #5f968155, 0 6px 14px rgba(30, 80, 65, 0.25); }
+.ge-count__drop > * { rotate: -45deg; }
+
+/* Events tied on the white thread */
+.ge-thread { position: relative; display: grid; gap: 1.5rem; margin-top: 2.6rem; }
+.ge-thread::before { content: ""; position: absolute; left: 50%; top: -1.6rem; bottom: 0; width: 3px; translate: -50% 0; background: repeating-linear-gradient(20deg, #fff 0 4px, #c9d3cc 4px 5px); box-shadow: 0 0 3px #8a9a92; }
+.ge-event, .ge-card { position: relative; border: 1px solid #d9b96a; border-radius: 1.4rem; background: #ffffff; box-shadow: 0 10px 26px rgba(30, 80, 65, 0.13); }
+.ge-event { padding: 2.1rem 1.25rem 1.8rem; font-size: 0.98rem; line-height: 1.75; }
+.ge-event::before { content: ""; position: absolute; left: 50%; top: -0.75rem; width: 1.5rem; height: 1.5rem; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8, #d9ab45 55%, #94691a); box-shadow: 0 0 0 4px #fff; }
+.ge-event h3 { font-size: 1.65rem; line-height: 1.3; }
+.ge-event__time { font-size: 1.25rem; color: var(--col-accent); font-variant-numeric: lining-nums; }
+
+.ge-section--jade { --col-accent: #f0d080; max-width: none; margin-block: 1.5rem; background: radial-gradient(ellipse at 50% 0, #3f8573, #1f5548); color: #ffffff; }
+.ge-parents { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.ge-parents .font-t-heading { margin-top: 0.3rem; font-size: 1.5rem; line-height: 1.45; }
+
+/* Slow gallery */
+.ge-section--photos { padding-inline: 0; }
+.ge-stage { position: relative; aspect-ratio: 4 / 5; margin-top: 1.5rem; overflow: hidden; background: #dfe9e3; }
+.ge-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.12; transition: opacity 1.6s ease, scale 7s ease-out; }
+.ge-stage img.is-on { opacity: 1; scale: 1; }
+.ge-thumbs { position: relative; display: flex; gap: 0.6rem; padding: 0.9rem 1.25rem; overflow-x: auto; scrollbar-width: none; }
+.ge-thumbs::-webkit-scrollbar { display: none; }
+.ge-thumbs button { flex: none; width: 3.6rem; height: 3.6rem; overflow: hidden; border-radius: 50%; border: 2px solid #ffffff; outline: 2px solid transparent; opacity: 0.65; transition: opacity 0.4s, outline-color 0.4s; }
+.ge-thumbs button:first-child { margin-left: auto; }
+.ge-thumbs button:last-child { margin-right: auto; }
+.ge-thumbs button[aria-pressed="true"] { outline-color: #c99b3c; opacity: 1; }
+.ge-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.ge-rsvp { padding: 2.25rem 1.25rem; }
+
+.ge-footer { padding-top: 2rem; }
+.ge-pond { overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+.ge-pond img { display: block; width: max(100%, 40rem); height: auto; max-width: none; margin-left: 50%; translate: -50% 0; }
+.ge-credit { background: #55685c; color: #f3f5f1; }
+
+.ge-cover { background: #dfe7e2; }
+.ge-cover .film-plate { border-radius: 1.4rem; background: #fdfefcf2; box-shadow: 0 16px 34px rgba(20, 60, 50, 0.35), inset 0 0 0 1px #c99b3c, inset 0 0 0 5px #ffffff, inset 0 0 0 6px #d9b96a; color: #1d4a40; }
+.ge-cover .film-plate__names { color: #7d5a10; }
+.ge-cover .film-plate__hint { background: linear-gradient(135deg, #2f7563, #1f5548); color: #ffffff; }
+@media (prefers-reduced-motion: reduce) { .ge-root * { animation: none !important; } }

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { getTypographyOption, CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
 import { typographyStyle, useTypographyFonts } from "@/lib/typography";
 import { getSolidTheme } from "@/data/invitationThemes";
+import { useCoverStatus } from "@/components/invitation/PhoneFrame";
 import { MusicControl, type MusicControlHandle } from "@/components/invitation/MusicControl";
 import { EnvelopeReveal } from "@/components/invitation/EnvelopeReveal";
 import { ApertureReveal } from "@/components/invitation/openings/ApertureReveal";
@@ -71,6 +72,7 @@ export const PublicInvitationPage = ({
   };
 
   useSmoothScroll(revealed);
+  useCoverStatus(!revealed && templateKey !== CINEMATIC_TEMPLATE_KEY);
 
   // ── Cinematic design: fully self-contained (its own opening, petals, music) ──
   if (templateKey === CINEMATIC_TEMPLATE_KEY) {

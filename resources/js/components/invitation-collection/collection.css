@@ -18,7 +18,9 @@
 
 .col-section { position: relative; padding: 4.75rem 1.25rem; }
 .col-section--alt { background: var(--col-alt); }
-/* No z-index here: it would trap the RSVP window underneath the next section. */
+/* The RSVP window lives inside its section, so while it is open that section goes above the others and the petals. */
+#rsvp.col-section { z-index: 1; }
+#rsvp.col-section:has(.col-modal) { z-index: 4; }
 .col-inner { max-width: 48rem; margin: 0 auto; }
 .col-border { position: absolute; left: 0; right: 0; color: var(--col-accent); }
 .col-border--top { top: 0; }

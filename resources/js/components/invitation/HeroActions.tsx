@@ -1,4 +1,5 @@
 import { Armchair, Heart } from "lucide-react";
+import { useGuestReply } from "./guestReply";
 import { scrollToSection } from "./hooks/useSmoothScroll";
 
 interface HeroActionsProps {
@@ -15,7 +16,7 @@ interface HeroActionsProps {
 
 /**
  * Two quick actions shown right under the couple names, always on one row.
- * Respond Now scrolls the guest down to the "Will You Attend?" section (the
+ * Respond Now (My Response once they have replied) scrolls the guest down to the "Will You Attend?" section (the
  * existing Respond Now button there is unchanged); Find Table scrolls to the
  * "Your Table" section. Sizes are fluid so both stay on one line down to 320px.
  */
@@ -26,6 +27,7 @@ export function HeroActions({
   fontClassName = "",
   className = "",
 }: HeroActionsProps) {
+  const [reply] = useGuestReply();
   const base =
     "inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2.5 " +
     "text-[clamp(0.6rem,2.9vw,0.8rem)] font-medium uppercase tracking-[0.08em] transition-opacity hover:opacity-90";
@@ -38,7 +40,7 @@ export function HeroActions({
         className={`${base} ${fontClassName} ${primaryClassName}`}
       >
         <Heart className="h-3.5 w-3.5 shrink-0 fill-current max-[339px]:hidden" />
-        <span>Respond Now</span>
+        <span>{reply ? "My Response" : "Respond Now"}</span>
       </button>
       {showFindTable && (
         <button

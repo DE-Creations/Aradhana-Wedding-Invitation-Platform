@@ -1,0 +1,48 @@
+/* Betel Blessing: soft linen, glossy betel green, brass and jasmine white. */
+.bb-root {
+  --col-bg: #f3e3cb; --col-ink: #1e3f22; --col-soft: #51613d; --col-accent: #8a5f14; --col-line: #a87a1f55;
+  --col-card: #fffaf0; --col-modal: #fffaf0; --col-btn: #235f2e; --col-btn-ink: #fdf8e6;
+  background: linear-gradient(#f0ddc2, #f3e3cb 20rem);
+}
+.bb-root .film-screen .col-btn-line { background: #fffaf0; }
+.bb-hero { --at: 0.645; }
+.bb-hero .fb-names { font-size: calc(min(10.5vw, 5cqh, 3.1rem) * var(--name-scale, 1)); line-height: 1.08; }
+.bb-hero .fb-actions { padding-bottom: max(2.6cqh, 0.9rem); }
+.bb-initials { position: absolute; left: 30.6%; top: 24.4%; display: flex; width: 38.3%; height: 22%; align-items: center; justify-content: center; gap: 0.12em; font-size: calc(max(100cqw, 56.52cqh) * 0.135 * var(--fit, 1)); white-space: nowrap; color: #1e4f2b; }
+.bb-initials span { font-size: 0.55em; color: #a87a1f; }
+
+.bb-cloth { background: linear-gradient(#1f4f2a, #143a1e); color: #fdf6e0; }
+.bb-cloth { --col-ink: #fdf6e0; --col-soft: #d9e4bf; --col-accent: #f0cd7c; --col-line: #f0cd7c66; --col-card: #17421f; --col-btn: #f0cd7c; --col-btn-ink: #1d3f1c; }
+.bb-leaf { position: relative; display: block; width: min(100%, 20rem); aspect-ratio: 640 / 679; margin: 1.5rem auto 2.5rem; transform-style: preserve-3d; perspective: 1100px; }
+.bb-leaf__side { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 1.3s cubic-bezier(0.4, 0.1, 0.2, 1); }
+.bb-leaf__side img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 16px 16px #061a0b99); }
+.bb-leaf__side > .fb-play { position: relative; padding-inline: 1.4rem; }
+.bb-leaf__back { transform: rotateY(-180deg); }
+.bb-leaf__back img { filter: brightness(0.62) saturate(0.85) drop-shadow(0 16px 16px #061a0b99); }
+.bb-leaf.is-turned .bb-leaf__side { transform: rotateY(180deg); }
+.bb-leaf.is-turned .bb-leaf__back { transform: rotateY(0); }
+.bb-leaf__date { position: relative; display: grid; margin-top: -1.5rem; font-size: 1.2rem; text-shadow: 0 2px 8px #061a0b; font-variant-numeric: lining-nums; }
+.bb-leaf__date strong { font-size: 5rem; font-weight: 600; line-height: 1.05; color: #ffe39c; }
+.bb-leaf__date span.font-t-heading { font-size: 1.7rem; }
+
+.bb-portrait { padding-bottom: 1.5rem; }
+/* The couple's photo in the shape of the leaf, with a thin green edge */
+.bb-heart { position: relative; width: min(100%, 23rem); aspect-ratio: 640 / 679; margin: 0 auto; background: var(--leaf) center / 100% 100%; filter: drop-shadow(0 12px 14px #1e3f2244); }
+.bb-heart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 0.93; -webkit-mask: var(--leaf) center / 100% 100%; mask: var(--leaf) center / 100% 100%; }
+
+.bb-pile { position: relative; width: min(78vw, 20rem); aspect-ratio: 4 / 5; margin: 2.25rem auto 2.5rem; }
+.bb-pile button { position: absolute; inset: 0; padding: 0.7rem 0.7rem 2.4rem; background: #fffdf7; box-shadow: 0 8px 22px #3a2a1040; touch-action: pan-y; }
+.bb-pile img { width: 100%; height: 100%; object-fit: cover; }
+.bb-count strong { margin-right: 0.5rem; color: var(--col-accent); font-variant-numeric: lining-nums; }
+.bb-root .fb-event { border-radius: 0 3rem 0 3rem; border: 2px solid #4c8a3a66; }
+.bb-root .fb-events > :nth-child(even) .fb-event { border-radius: 3rem 0 3rem 0; }
+
+/* A sheaf of leaves opens above the last lines */
+.bb-fan { position: relative; height: 13rem; margin-top: 1.5rem; }
+.fb-footer__art .bb-fan img { position: absolute; left: 50%; top: 100%; width: 9rem; margin-left: -4.5rem; translate: none; transform: rotate(180deg); transform-origin: 50% 0; filter: drop-shadow(0 -4px 8px #1e3f2233); }
+
+.bb-cover { background: #edd8b7; }
+.bb-cover .film-plate { border-radius: 1.5rem; background: #fffaf0; box-shadow: 0 14px 30px #5a401055, inset 0 0 0 1px #a87a1f, inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #4c8a3a; color: #1e3f22; }
+.bb-cover .film-plate__names { color: #235f2e; }
+.bb-cover .film-plate__hint { background: #235f2e; color: #fdf8e6; }
+@media (prefers-reduced-motion: reduce) { .bb-root * { animation: none !important; transition-duration: 0.01s !important; } }

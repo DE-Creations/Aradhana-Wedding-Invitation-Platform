@@ -1,0 +1,57 @@
+/* Villa Garden: sunlit white walls, sage green, dark carved wood and araliya. */
+.vg-root {
+  --col-bg: #fbf4e9; --col-ink: #40301f; --col-soft: #6b5a47; --col-accent: #5f6f41; --col-line: #8c9b6a66;
+  --col-card: #ffffff; --col-modal: #fffdf9; --col-btn: #56673b; --col-btn-ink: #fffdf5;
+  background: linear-gradient(#e8d8c3, #fbf4e9 18rem calc(100% - 46rem), #f6ebdc);
+}
+.vg-root .film-screen .col-btn-line { background: #fffdf9; }
+/* The names stay between the flowering branches */
+.vg-hero .fb-names { max-width: 78cqw; font-size: calc(min(9.7vw, 5.4cqh, 3.1rem) * var(--name-scale, 1)); line-height: 1.08; }
+.vg-hero { padding-top: max(3.6cqh, 1rem); }
+.vg-hero .fb-actions { padding-bottom: max(1.7cqh, 0.75rem); }
+
+.vg-portrait { padding-top: 0.5rem; }
+.vg-doors { width: min(100%, 22rem); margin: 0 auto; padding: 0.9rem 0.9rem 0; border-radius: 0.3rem 0.3rem 0 0; background: linear-gradient(90deg, #2f1b10, #5a3822 6% 94%, #2f1b10); box-shadow: 0 16px 30px #40301f40; perspective: 900px; }
+.vg-doors > div { position: relative; aspect-ratio: 7 / 8; background: #20130b; }
+.vg-doors img { width: 100%; height: 100%; object-fit: cover; }
+.vg-doors span { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--doors) 0 0 / 200% 100%; transform-origin: 0 50%; transition: transform 2.2s cubic-bezier(0.5, 0, 0.2, 1) 0.4s, opacity 0.5s ease 2.2s; }
+.vg-doors span + span { left: 50%; background-position: 100% 0; transform-origin: 100% 50%; }
+.vg-doors.is-open span { transform: rotateY(-97deg); opacity: 0; }
+.vg-doors.is-open span + span { transform: rotateY(97deg); }
+
+.vg-sage { background: linear-gradient(#67784a, #4f5f35); color: #fffdf5; }
+.vg-sage { --col-accent: #f3e6b4; }
+.vg-sage .fb-event { --col-accent: #5f6f41; border: 0; border-radius: 0.4rem; color: #40301f; box-shadow: 0 14px 26px #2c371b66; }
+
+.vg-veil { position: relative; width: min(100%, 21.5rem); aspect-ratio: 1 / 0.86; margin: 1.6rem auto 2.25rem; overflow: hidden; border-radius: 0.5rem; background: #ece7d3; box-shadow: 0 0 0 1px #8c9b6a88, 0 14px 28px #40301f26; }
+.vg-veil__date { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.25rem; font-variant-numeric: lining-nums; }
+.vg-veil__date strong { font-size: 5.6rem; font-weight: 600; line-height: 1.08; color: #56673b; }
+.vg-veil > button { position: absolute; inset: 0; display: grid; width: 100%; place-items: center; transition: transform 2.4s cubic-bezier(0.55, 0, 0.25, 1); }
+.vg-veil.is-lifted > button { transform: translateY(-112%) skewX(-3deg); }
+.vg-veil .fb-play { position: relative; padding-inline: 1.7rem; transition: opacity 0.4s ease; }
+.vg-veil.is-lifted .fb-play { opacity: 0; }
+/* White tulle with a lace flower print and a scalloped hem */
+.vg-veil__lace { position: absolute; inset: 0 0 -7%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23c9bda3' stroke-width='1.1'%3E%3Cg id='f'%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3Cpath d='M18 15C12 9 14 3 18 3S24 9 18 15M21 18C27 12 33 14 33 18S27 24 21 18M18 21C24 27 22 33 18 33S12 27 18 21M15 18C9 24 3 22 3 18S9 12 15 18'/%3E%3C/g%3E%3Cuse href='%23f' x='36' y='36'/%3E%3Cpath d='M54 6q6 12 0 24M42 18q12-6 24 0M18 42q6 12 0 24M6 54q12-6 24 0' stroke-dasharray='1.5 3'/%3E%3C/svg%3E") 0 0 / 4.5rem, repeating-linear-gradient(45deg, #0000 0 3px, #c9bda326 3px 4px), repeating-linear-gradient(-45deg, #0000 0 3px, #c9bda326 3px 4px), linear-gradient(90deg, #fffdf8, #f4ecdd 18%, #fffdf8 34%, #f4ecdd 55%, #fffdf8 72%, #f2e9d8 90%, #fffdf8);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 1.1rem) no-repeat, radial-gradient(circle at 50% 0, #000 68%, #0000 72%) bottom / 2.15rem 1.15rem repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 1.1rem) no-repeat, radial-gradient(circle at 50% 0, #000 68%, #0000 72%) bottom / 2.15rem 1.15rem repeat-x; }
+.vg-root .fb-count__box { border-radius: 0.3rem !important; }
+
+.vg-pages { max-width: 34rem; margin: 2rem auto 0; overflow: hidden; }
+.vg-page + .vg-page { margin-top: 1.6rem; }
+.vg-page button { display: block; }
+.vg-page img { width: 100%; object-fit: cover; }
+.vg-page.is-0 img { aspect-ratio: 4 / 4.7; }
+.vg-page.is-1 { width: 62%; margin-left: 1.5rem; }
+.vg-page.is-1 img { aspect-ratio: 3 / 4; }
+.vg-page.is-2 { width: 70%; margin-left: auto; }
+.vg-page.is-1 + .is-2 { margin-top: -3.5rem; position: relative; }
+.vg-page.is-2 button { border: 0.55rem solid #fbf4e9; border-right: 0; }
+.vg-page.is-2 img { aspect-ratio: 5 / 4; }
+.vg-page.is-3 { padding-inline: 1.5rem; }
+.vg-page.is-3 img { aspect-ratio: 1; }
+.vg-root .fb-footer__art { -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
+
+.vg-cover { background: #f3e6d2; }
+.vg-cover .film-plate { border-radius: 0.5rem; background: #fffdf9; box-shadow: 0 14px 30px #40301f40, inset 0 0 0 1px #8c9b6a, inset 0 0 0 5px #fffdf9, inset 0 0 0 6px #8c9b6a66; color: #40301f; }
+.vg-cover .film-plate__names { color: #56673b; }
+.vg-cover .film-plate__hint { background: #56673b; color: #fffdf5; }
+@media (prefers-reduced-motion: reduce) { .vg-root * { animation: none !important; transition-duration: 0.01s !important; } }

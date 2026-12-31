@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, X, Check, Minus, Plus } from "lucide-react";
 import axios from "axios";
+import { useGuestReply } from "./guestReply";
 
 interface GuestLite {
   guest_name?: string;
@@ -34,6 +35,7 @@ interface RsvpSectionProps {
  * Shared RSVP block: an animated-heart CTA that opens a slide-up modal and
  * POSTs to /invitation/{token}/rsvp. Used by both solid and animated designs
  * so the "animated icon (rsvp-click)" microinteraction lives in one place.
+ * A guest who has already replied sees that reply, and can only change it.
  */
 export function RsvpSection({
   eventToken,
@@ -57,10 +59,19 @@ export function RsvpSection({
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reply, setReply] = useGuestReply();
+  const closing = useRef<number>();
   const maxAttendees = guest?.max_attendees ?? 10;
 
   const openModal = () => {
+    window.clearTimeout(closing.current);
     setError(null);
+    setSubmitted(false);
+    // Always start from the saved reply, never from an edit the guest gave up on.
+    setAttending(reply?.attending ?? null);
+    // The full invitation is the starting number: guests lower it if fewer are coming, and never by accident.
+    setCount(Math.min((reply?.attending && reply.count) || maxAttendees, maxAttendees));
+    setNote(reply?.note ?? "");
     setOpen(true);
     if (guest?.guest_token && eventToken) {
       axios
@@ -72,7 +83,7 @@ export function RsvpSection({
   // Only thank the guest once the reply is really saved, otherwise the couple
   // would silently miss it.
   const submit = async () => {
-    if (sending) return;
+    if (sending || attending === null) return;
     if (!guest?.guest_token || !eventToken) {
       setError("Please open your personal invitation link to respond.");
       return;
@@ -92,8 +103,9 @@ export function RsvpSection({
     } finally {
       setSending(false);
     }
+    setReply({ attending, count: attending ? count : null, note: note.trim() });
     setSubmitted(true);
-    setTimeout(() => setOpen(false), 2200);
+    closing.current = window.setTimeout(() => setOpen(false), 2200);
   };
 
   return (
@@ -106,8 +118,21 @@ export function RsvpSection({
         <Heart className={`h-8 w-8 fill-current ${accentClassName}`} />
       </motion.div>
 
-      <h3 className={`text-3xl md:text-4xl ${headingFont}`}>{heading}</h3>
-      <p className={`mx-auto mt-2 max-w-md text-sm ${bodyFont} ${subTextClassName}`}>{subheading}</p>
+      <h3 className={`text-3xl md:text-4xl ${headingFont}`}>{reply ? "You Have Already Responded" : heading}</h3>
+      {reply ? (
+        <div className={`mx-auto mt-4 max-w-xs ${bodyFont}`}>
+          <p className="inline-flex items-center gap-2 text-lg font-semibold">
+            {reply.attending ? <Check className="h-5 w-5 shrink-0" /> : <X className="h-5 w-5 shrink-0" />}
+            {reply.attending ? "You are attending" : "You are not attending"}
+          </p>
+          {reply.attending && reply.count && (
+            <p className="mt-1">{reply.count} {reply.count === 1 ? "guest" : "guests"}</p>
+          )}
+          {reply.note && <p className={`mt-3 whitespace-pre-line break-words text-sm italic ${subTextClassName}`}>&ldquo;{reply.note}&rdquo;</p>}
+        </div>
+      ) : (
+        <p className={`mx-auto mt-2 max-w-md text-sm ${bodyFont} ${subTextClassName}`}>{subheading}</p>
+      )}
 
       <motion.button
         type="button"
@@ -124,12 +149,12 @@ export function RsvpSection({
         >
           <Heart className="h-4 w-4 fill-current" />
         </motion.span>
-        Respond Now
+        {reply ? "Change Response" : "Respond Now"}
       </motion.button>
 
       {rsvpDeadline && (
         <p className={`mt-3 text-xs ${bodyFont} ${subTextClassName}`}>
-          Kindly respond by{" "}
+          {reply ? "Please make any change by" : "Kindly respond by"}{" "}
           {new Date(rsvpDeadline).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
         </p>
       )}
@@ -170,11 +195,11 @@ export function RsvpSection({
                     <Check className="h-7 w-7 text-emerald-600" />
                   </motion.div>
                   <h3 className={`text-xl font-semibold ${headingFont}`}>Thank You!</h3>
-                  <p className={`mt-1 text-sm ${bodyFont} opacity-70`}>Your RSVP has been submitted.</p>
+                  <p className={`mt-1 text-sm ${bodyFont} opacity-70`}>Your response has been saved.</p>
                 </div>
               ) : (
                 <>
-                  <h3 className={`mb-4 text-xl font-semibold ${headingFont}`}>RSVP</h3>
+                  <h3 className={`mb-4 text-xl font-semibold ${headingFont}`}>{reply ? "Change Your Response" : "RSVP"}</h3>
                   <div className="space-y-4">
                     <div>
                       <p className={`mb-2 text-sm font-medium ${bodyFont}`}>Will you be attending?</p>
@@ -233,7 +258,11 @@ export function RsvpSection({
                             <Plus className="h-4 w-4" />
                           </motion.button>
                         </div>
-                        <p className="mt-1 text-xs opacity-60">Max: {maxAttendees}</p>
+                        <p className={`mt-1.5 text-xs opacity-75 ${bodyFont}`}>
+                          {maxAttendees > 1
+                            ? `Your invitation is for up to ${maxAttendees} guests. Lower the number if fewer are coming.`
+                            : "Your invitation is for 1 guest."}
+                        </p>
                       </div>
                     )}
                     <div>
@@ -242,6 +271,7 @@ export function RsvpSection({
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
                         rows={3}
+                        maxLength={500}
                         placeholder="Write a message..."
                         className="w-full resize-none rounded-lg border border-black/15 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400"
                       />
@@ -259,7 +289,7 @@ export function RsvpSection({
                       disabled={attending === null || sending}
                       className={`w-full rounded-lg py-2.5 text-sm font-medium uppercase tracking-wide shadow-md transition-shadow hover:shadow-lg disabled:opacity-50 disabled:shadow-none ${ctaClassName}`}
                     >
-                      {sending ? "Sending..." : "Submit RSVP"}
+                      {sending ? "Sending..." : reply ? "Save Changes" : "Submit RSVP"}
                     </motion.button>
                   </div>
                 </>

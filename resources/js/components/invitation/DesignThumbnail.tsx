@@ -1,7 +1,8 @@
 import { useId, type ComponentType } from "react";
-import { CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
+import { CINEMATIC_TEMPLATE_KEY, CRIMSON_TEMPLATE_KEY, invitationTemplates, SILVER_TEMPLATE_KEY } from "@/data/invitationConstants";
 import { BLADE_FILLS, ROSE_PETAL, ROSE_RINGS, bladePoints } from "./openings/art";
 import { initialOf } from "@/lib/scripts";
+import { DesignPicture, hasDesignPicture } from "../invitation-collection/DesignPicture";
 import { COLLECTION_THUMBNAILS } from "../invitation-collection/thumbnails";
 import { Names, type SceneProps } from "./thumbnailScene";
 
@@ -135,6 +136,10 @@ const SCENES: Record<string, ComponentType<SceneProps>> = {
  */
 export function DesignThumbnail({ templateKey, ...scene }: Omit<SceneProps, "uid"> & { templateKey: string }) {
   const uid = useId().replace(/:/g, "");
+  if (!SCENES[templateKey] && hasDesignPicture(templateKey)) {
+    const background = invitationTemplates.find((t) => t.key === templateKey)?.colors[0];
+    return <DesignPicture designKey={templateKey} background={background} brideName={scene.brideName} groomName={scene.groomName} fontFamily={scene.fontFamily} />;
+  }
   const Scene = SCENES[templateKey] ?? PhotoStoryScene;
   return (
     <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">

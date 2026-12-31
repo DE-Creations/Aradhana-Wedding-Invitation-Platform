@@ -1,0 +1,51 @@
+/* Kandyan Jewel: ivory silk, ruby and hand-worked gold. */
+.kj-root {
+  --kj-gold: linear-gradient(135deg, #8f5d16, #f7dc93 28%, #b57d24 52%, #fbe9b4 72%, #97641a);
+  --col-bg: #f6e6d6; --col-ink: #5b1420; --col-soft: #7b4a3f; --col-accent: #8f5d16; --col-line: #b57d2466;
+  --col-card: #fffaf3; --col-modal: #fffaf3; --col-btn: #97192e; --col-btn-ink: #fff4e2;
+  background: linear-gradient(#f1d9bf, #f6e6d6 20rem calc(100% - 46rem), #f1d7ba);
+}
+.kj-root .film-screen .col-btn-line { background: #fffaf3; }
+.kj-hero { --at: 0.705; }
+.kj-hero .fb-names { font-size: calc(min(9.4vw, 4.6cqh, 2.8rem) * var(--name-scale, 1)); text-shadow: 0 0 12px #fff5ea, 0 0 5px #fff5ea; }
+.kj-hero .fb-actions { padding-bottom: max(1.9cqh, 0.8rem); }
+.kj-photo { left: 27.2%; top: 25.3%; width: 46%; height: 31.3%; border-radius: 50%; box-shadow: inset 0 0 12px #5b142088; }
+.kj-photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 3px 12px #3a0a1299; }
+
+.kj-velvet { background: radial-gradient(ellipse at 50% 20%, #97192e, #5e0b1a 75%); color: #fff0dc; }
+.kj-velvet { --col-ink: #fff0dc; --col-soft: #f6cdbd; --col-accent: #f7dc93; --col-line: #f7dc9366; --col-card: #4a0813; --col-btn: #f3d389; --col-btn-ink: #5b1420; }
+.kj-week { margin-top: 0.9rem; font-size: 1.25rem; }
+.kj-coins { display: flex; justify-content: center; align-items: center; margin: 1.1rem auto 2.5rem; }
+.kj-coins > :nth-child(2) { z-index: 1; margin-inline: -0.5rem; }
+.kj-coin { display: grid; width: min(30vw, 7rem); aspect-ratio: 1; place-content: center; border-radius: 50%; background: radial-gradient(circle, #0000 58%, #8f5d16 59% 61%, #0000 62%), repeating-conic-gradient(#8f5d1666 0 4deg, #0000 4deg 9deg), var(--kj-gold); box-shadow: 0 10px 22px #2a030b99, inset 0 0 0 3px #8f5d16; color: #5b1420; }
+.kj-coins > :nth-child(2) .kj-coin { width: min(38vw, 9rem); }
+.kj-coin { position: relative; }
+.kj-coin::before { content: ""; position: absolute; inset: 16%; z-index: 0; border-radius: 50%; background: linear-gradient(135deg, #fbe9b4, #e2b95c); box-shadow: inset 0 1px 4px #8f5d16; }
+.kj-coin > * { position: relative; }
+.kj-coin strong { font-size: 1.45rem; font-weight: 600; line-height: 1.25; font-variant-numeric: lining-nums; }
+.kj-coins > :nth-child(2) strong { font-size: 3.1rem; line-height: 1.1; }
+.kj-coin span { font-size: 0.72rem; line-height: 1.2; }
+
+.kj-locket { position: relative; width: min(78vw, 20rem); margin: 2.5rem auto 0; padding: 0.9rem; border-radius: 50%; background: var(--kj-gold); box-shadow: 0 16px 30px #5b142044, inset 0 0 0 2px #8f5d16; }
+/* A row of pearls inside the gold edge */
+.kj-locket::before { content: ""; position: absolute; inset: 0.22rem; border: 0.46rem dotted #fff8ee; border-radius: 50%; filter: drop-shadow(0 1px 1px #6b400c); }
+.kj-locket::after { content: ""; position: absolute; left: 50%; top: -1.1rem; width: 1.7rem; height: 1.7rem; margin-left: -0.85rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a9a, #b3132d 45%, #5e0b1a); box-shadow: 0 0 0 0.2rem #d9a941, 0 0 0 0.3rem #8f5d16; }
+.kj-locket > div { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 50%; box-shadow: inset 0 0 0 2px #8f5d16; }
+.kj-locket img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kj-chain { margin-top: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+.kj-chain > div { position: relative; display: flex; width: max-content; min-width: 100%; justify-content: center; gap: 0.9rem; padding: 1.4rem 1.5rem 0.75rem; }
+.kj-chain > div::before { content: ""; position: absolute; inset: 0.85rem 0 auto; border-top: 0.32rem dotted #c08a2c; }
+.kj-chain button { position: relative; flex: none; width: 4.4rem; aspect-ratio: 4 / 5; padding: 0.22rem; border-radius: 50%; background: var(--kj-gold); transition: transform 0.4s, box-shadow 0.4s; }
+.kj-chain button[aria-pressed="true"] { transform: translateY(0.3rem) scale(1.08); box-shadow: 0 0 0 0.2rem #97192e; }
+.kj-chain img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.kj-root .fb-event { border: 0; box-shadow: 0 0 0 1px #b57d24, 0 0 0 5px #fffaf3, 0 0 0 6px #b57d2488, 0 14px 26px #5b142026; }
+.kj-root .fb-events { gap: 2rem; }
+.kj-root .fb-footer__art { -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
+.kj-root .fb-footer__credit { background: #e7c6a5; }
+
+.kj-cover { background: #ebc69e; }
+.kj-cover .film-plate { border-radius: 1.4rem; background: #fffaf3; box-shadow: 0 14px 30px #5b142044, inset 0 0 0 1px #b57d24, inset 0 0 0 5px #fffaf3, inset 0 0 0 6px #97192e88; color: #5b1420; }
+.kj-cover .film-plate__names { color: #97192e; }
+.kj-cover .film-plate__hint { background: #97192e; color: #fff4e2; }
+@media (prefers-reduced-motion: reduce) { .kj-root * { animation: none !important; } }

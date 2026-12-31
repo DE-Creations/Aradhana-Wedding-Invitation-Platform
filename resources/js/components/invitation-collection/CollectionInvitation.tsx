@@ -109,6 +109,7 @@ export function CollectionInvitation({
     "--col-modal": c.modal,
     "--col-btn": c.button,
     "--col-btn-ink": c.buttonInk,
+    ...design.vars,
   } as CSSProperties;
 
   // Every second visible section gets the alternate background, whichever sections are hidden.

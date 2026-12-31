@@ -1,3 +1,4 @@
+import { monogramSize } from "@/lib/scripts";
 import type { ReactNode } from "react";
 
 /** Repeats a shape evenly around the origin; the shape is drawn pointing up at distance `r`. */
@@ -77,7 +78,7 @@ export function FramePhoto({ photo, initials, box: [x, y, width, height], clipId
       {photo ? (
         <image href={photo} x={x} y={y} width={width} height={height} preserveAspectRatio="xMidYMid slice" />
       ) : (
-        <text x={x + width / 2} y={y + height / 2 + 12} textAnchor="middle" fontSize="34" fill={ink} className="font-t-heading">
+        <text x={x + width / 2} y={y + height / 2 + 12} textAnchor="middle" fontSize={monogramSize(Math.min(34, width * 0.21), initials)} fill={ink} className="font-t-heading">
           {initials}
         </text>
       )}

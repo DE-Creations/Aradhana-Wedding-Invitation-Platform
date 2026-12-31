@@ -1,0 +1,43 @@
+/* Araliya Garden: sunlit cream, blossom white and yellow, deep leaf green. */
+.ag-root {
+  --col-bg: #fcf0d5; --col-ink: #2c4527; --col-soft: #55683f; --col-accent: #96650a; --col-line: #b7c48a99;
+  --col-card: #fffdf6; --col-modal: #fffdf6; --col-btn: #3f6231; --col-btn-ink: #fffdf0;
+  background: linear-gradient(#f9ebc9, #fcf0d5 18rem calc(100% - 45rem), #fdeed4);
+}
+.ag-root .film-screen .col-btn-line { background: #fffdf6; }
+.ag-hero { --at: 0.585; }
+.ag-line { font-size: 1.02rem; color: var(--col-soft); }
+.ag-hero .fb-actions { padding-bottom: max(8.6cqh, 1.1rem); }
+.ag-photo { left: 14.5%; top: 3.4%; width: 66%; height: 46%; border-radius: 50%; }
+.film-box .ag-over { position: absolute; inset: auto; height: auto; left: 13.89%; top: 3.04%; width: 67.13%; }
+
+.ag-date { max-width: 21rem; margin: 0 auto 2.25rem; }
+.ag-date > p { font-size: 1.5rem; }
+.ag-date > div { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+.ag-date span { padding-block: 0.5rem; border-block: 1px solid #96a96a; font-size: 1.35rem; font-variant-numeric: lining-nums; }
+/* The day sits in the yellow heart of a five-petal flower */
+.ag-date strong { position: relative; display: grid; width: 9.5rem; aspect-ratio: 1; place-items: center; z-index: 0; font-size: 3.4rem; font-weight: 600; font-variant-numeric: lining-nums; }
+.ag-date strong::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='48'%3E%3Cstop offset='.12' stop-color='%23ffca3a'/%3E%3Cstop offset='.62' stop-color='%23fff3bf'/%3E%3Cstop offset='1' stop-color='%23fff'/%3E%3C/radialGradient%3E%3Cpath id='p' d='M0 0C-21-10-22-42-3-48C17-47 22-15 0 0Z' fill='url(%23g)' stroke='%23d9c27a' stroke-width='.7'/%3E%3C/defs%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/svg%3E") center / contain; filter: drop-shadow(0 6px 10px #96650a44); animation: ag-turn 60s linear infinite; }
+@keyframes ag-turn { to { transform: rotate(1turn); } }
+
+.ag-garden { background: linear-gradient(#0000, #dfe8bd 18% 82%, #0000); }
+.ag-strings { display: grid; gap: 1rem; max-width: 34rem; margin: 1.75rem auto 0; }
+.ag-string { position: relative; }
+.ag-string svg { position: absolute; inset: 0 0 auto; width: 100%; height: 2.5rem; }
+.ag-string > div { display: flex; justify-content: space-evenly; padding: 1rem 0.5rem 0; }
+.ag-string button { position: relative; width: 43%; padding: 0.5rem 0.5rem 1.9rem; background: #fffdf6; box-shadow: 0 8px 18px #2c452733; transform-origin: 50% 0; animation: ag-swing 5s ease-in-out infinite; }
+.ag-string button::before { content: ""; position: absolute; left: 50%; top: -0.55rem; width: 0.55rem; height: 1.35rem; margin-left: -0.28rem; border-radius: 2px; background: linear-gradient(90deg, #d9a860, #a87432); }
+.ag-string button:nth-child(2) { animation-delay: -2.2s; }
+.ag-string:nth-child(even) button { animation-delay: -1.2s; }
+.ag-string:nth-child(even) button:nth-child(2) { animation-delay: -3.6s; }
+@keyframes ag-swing { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+.ag-string img { width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; }
+.ag-root .fb-event { border-radius: 1.8rem; border-width: 0; box-shadow: 0 10px 26px #55683f26; }
+.ag-root .fb-footer__art { -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
+.ag-root .fb-footer__credit { background: #fef1d8; }
+
+.ag-cover { background: #cdc67e; }
+.ag-cover .film-plate { border-radius: 1.6rem; background: #fffdf4; box-shadow: 0 14px 30px #2c452755, inset 0 0 0 1px #96a96a, inset 0 0 0 5px #fffdf4, inset 0 0 0 6px #e8c04c; color: #2c4527; }
+.ag-cover .film-plate__names { color: #3f6231; }
+.ag-cover .film-plate__hint { background: #3f6231; color: #fffdf0; }
+@media (prefers-reduced-motion: reduce) { .ag-root * { animation: none !important; } }

@@ -1,6 +1,7 @@
+import { collectionTemplates } from "./collectionTemplates";
 // Static configuration — these are design options, not DB data.
 
-export type TemplateCategoryKey = "solid";
+export type TemplateCategoryKey = "sinhala" | "tamil" | "muslim" | "christian" | "western" | "eastern";
 
 export interface InvitationTemplate {
   id: string;
@@ -32,8 +33,14 @@ export interface TypographyOption {
   googleFonts: string[];
 }
 
-export const templateCategories = [
-  { key: "solid" as const, name: "Solid Designs", description: "Timeless static layouts" },
+/** Tabs of the design picker, by tradition and style. Every design belongs to exactly one. */
+export const templateCategories: { key: TemplateCategoryKey; name: string; description: string }[] = [
+  { key: "sinhala", name: "Sinhala", description: "Poruwa, oil lamps, lotus and Kandyan arts" },
+  { key: "tamil", name: "Tamil", description: "Kolam, silk, jasmine and temple gold" },
+  { key: "muslim", name: "Muslim", description: "Lanterns, arches, henna and garden tiles" },
+  { key: "christian", name: "Christian", description: "Chapel glass, lace, olive wreaths and soft white" },
+  { key: "western", name: "Western", description: "Modern, romantic and glamorous looks for any couple" },
+  { key: "eastern", name: "Eastern", description: "Island scenery, sapphires, peacocks and water lilies" },
 ];
 
 /** Template key for the cinematic invitation-v2 design (its own full layout, not a SOLID_THEMES entry). */
@@ -56,7 +63,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "Opens like a camera shutter onto your photo. Near-black charcoal with fine antique-gold hairlines and ivory serif type, rose petals drifting past. Understated, editorial, and quietly luxurious.",
     colors: ["#101014", "#C9A96E", "#E8D5A3", "#F5F1E8"],
     bgStyle: "bg-[#101014]",
-    categoryKey: "solid",
+    categoryKey: "western",
   },
   {
     id: "tmpl-7",
@@ -66,7 +73,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "A gilded rosebud blooms open onto a parallax hero, live countdown, rose-petal ambiance, and background music — the most immersive design.",
     colors: ["#0D0D0D", "#C9A96E", "#FAF7F2", "#8B3A4A"],
     bgStyle: "bg-[#0D0D0D]",
-    categoryKey: "solid",
+    categoryKey: "western",
   },
   {
     id: "tmpl-8",
@@ -76,7 +83,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "A deep crimson cover with glowing gold accents, twinkling stars and an unveil-style opening. Ceremonial, warm and richly ornamented.",
     colors: ["#2A060C", "#681322", "#C9A227", "#F5E6C8"],
     bgStyle: "bg-[#2A060C]",
-    categoryKey: "solid",
+    categoryKey: "western",
   },
   {
     id: "tmpl-9",
@@ -86,18 +93,18 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "A light, frosted-glass invitation with a pearl cover card, soft floating orbs, a lineup timeline and a table finder. Calm, modern and mobile-first.",
     colors: ["#F8FAFD", "#C9D3E3", "#5B7AA6", "#1C2A44"],
     bgStyle: "bg-[#EEF2F8]",
-    categoryKey: "solid",
+    categoryKey: "christian",
   },
   // Designs below are built on components/invitation-collection (one folder per key).
   {
     id: "tmpl-10",
     key: "golden-lamp",
     name: "Golden Lamp",
-    label: "Ivory & Engraved Gold",
-    description: "Guests light a golden oil lamp and its glow opens the invitation. Textured ivory paper with an engraved moonstone of swans, vines and lotus, and drifting temple flowers.",
-    colors: ["#F8F1E1", "#A67C2D", "#E3C583", "#6B4A14"],
-    bgStyle: "bg-[#F8F1E1]",
-    categoryKey: "solid",
+    label: "Dark Bronze & Flame Gold",
+    description: "A tall brass lamp catches light in the dark, flame by flame, between curtains of jasmine. Guests light three clay lamps to see the date.",
+    colors: ["#411503", "#F5BD4B", "#C24A16", "#2A0D03"],
+    bgStyle: "bg-[#411503]",
+    categoryKey: "sinhala",
   },
   {
     id: "tmpl-11",
@@ -107,7 +114,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "A kolam draws itself in one line, then plum silk parts to reveal the couple. Woven gold borders, a mango-leaf garland and marigold petals.",
     colors: ["#4A0D33", "#F0B54A", "#E2711D", "#FFF1DC"],
     bgStyle: "bg-[#4A0D33]",
-    categoryKey: "solid",
+    categoryKey: "tamil",
   },
   {
     id: "tmpl-12",
@@ -117,7 +124,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "Carved lattice doors swing open onto golden light. Deep emerald, pointed arches, swaying lanterns and quietly twinkling stars.",
     colors: ["#0B3328", "#D8B66A", "#F6EFDC", "#1C5A47"],
     bgStyle: "bg-[#0B3328]",
-    categoryKey: "solid",
+    categoryKey: "muslim",
   },
   {
     id: "tmpl-13",
@@ -127,8 +134,9 @@ export const invitationTemplates: InvitationTemplate[] = [
     description: "A satin bow unties and the card lifts away. Soft white and blush with garden roses, eucalyptus and floating petals and hearts.",
     colors: ["#FFFAF7", "#EFC3C0", "#A35763", "#8FA58A"],
     bgStyle: "bg-[#FFFAF7]",
-    categoryKey: "solid",
+    categoryKey: "christian",
   },
+  ...collectionTemplates,
 ];
 
 /** `sample` shows the script itself on the cards, since the couple's names may be typed in English. */
