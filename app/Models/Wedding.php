@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -40,6 +41,15 @@ class Wedding extends Model
             'rsvp_deadline'            => 'date',
             'background_music_enabled' => 'boolean',
         ];
+    }
+
+    /** Weddings guests may open: published, and the couple's account has not expired. */
+    public function scopeOpenToGuests(Builder $query): void
+    {
+        $query->where('status', '!=', 'draft')
+            ->whereHas('user', fn (Builder $user) => $user
+                ->where('status', '!=', 'expired')
+                ->where(fn (Builder $date) => $date->whereNull('expire_date')->orWhere('expire_date', '>=', today())));
     }
 
     public function user(): BelongsTo

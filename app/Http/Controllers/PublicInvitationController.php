@@ -20,6 +20,10 @@ class PublicInvitationController extends Controller
             ->with(['user', 'weddingType', 'sinhalaDetails', 'christianDetails', 'tamilDetails', 'muslimDetails', 'homecomingDetails'])
             ->firstOrFail();
 
+        if ($wedding->user?->hasExpired()) {
+            return response()->view('invitation-closed', status: 410);
+        }
+
         $guestToken = $request->query('guest');
         $guest = null;
         if ($guestToken) {
@@ -98,7 +102,7 @@ class PublicInvitationController extends Controller
 
     public function submitRsvp(Request $request, string $token): JsonResponse
     {
-        $wedding = Wedding::where('event_token', $token)->where('status', '!=', 'draft')->firstOrFail();
+        $wedding = Wedding::where('event_token', $token)->openToGuests()->firstOrFail();
 
         $request->validate(['guest_token' => 'required|string']);
 
@@ -143,7 +147,7 @@ class PublicInvitationController extends Controller
 
     public function trackRsvpClick(Request $request, string $token): JsonResponse
     {
-        $wedding = Wedding::where('event_token', $token)->where('status', '!=', 'draft')->firstOrFail();
+        $wedding = Wedding::where('event_token', $token)->openToGuests()->firstOrFail();
 
         $guestToken = $request->input('guest_token');
         if (!$guestToken) {

@@ -19,7 +19,7 @@ class FindTableController extends Controller
         }
 
         $wedding = Wedding::where('event_token', $token)
-            ->where('status', '!=', 'draft')
+            ->openToGuests()
             ->with('user')
             ->first();
 
@@ -47,7 +47,7 @@ class FindTableController extends Controller
         }
 
         $wedding = Wedding::where('event_token', $token)
-            ->where('status', '!=', 'draft')
+            ->openToGuests()
             ->with('user')
             ->first();
 

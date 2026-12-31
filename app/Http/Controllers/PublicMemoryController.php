@@ -21,7 +21,7 @@ class PublicMemoryController extends Controller
 
         // Resolve wedding
         $wedding = Wedding::where('event_token', $token)
-            ->where('status', '!=', 'draft')
+            ->openToGuests()
             ->with('user')
             ->first();
 

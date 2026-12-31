@@ -19,7 +19,7 @@ class UserAuthController extends Controller
             ])->onlyInput('email');
         }
 
-        if (Auth::user()->status !== 'active') {
+        if (! Auth::user()->canUseAccount()) {
             $message = Auth::user()->blockedMessage();
             Auth::logout();
             $request->session()->invalidate();

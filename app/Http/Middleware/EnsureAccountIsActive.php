@@ -15,7 +15,7 @@ class EnsureAccountIsActive
     {
         $user = Auth::guard('web')->user();
 
-        if ($user instanceof User && $user->status !== 'active') {
+        if ($user instanceof User && ! $user->canUseAccount()) {
             Auth::guard('web')->logout();
             $request->session()->regenerateToken();
 
