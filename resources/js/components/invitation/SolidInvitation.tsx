@@ -5,6 +5,7 @@ import type { SolidTheme } from "@/data/invitationThemes";
 import type { TypographyOption } from "@/data/invitationConstants";
 import type { WeddingData, CeremonyEvent, GuestData, TableInfo } from "./animated/types";
 import { formatTime12 } from "./animated/types";
+import { heroNameStyle } from "@/lib/scripts";
 import { Reveal } from "./Reveal";
 import { CountdownTimer } from "./CountdownTimer";
 import { GalleryCarousel } from "./GalleryCarousel";
@@ -124,7 +125,8 @@ export function SolidInvitation({
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className={`mt-3 text-[clamp(2.6rem,11vw,5.5rem)] leading-[0.95] text-white ${typography.headingFont}`}
+            className={`mt-3 text-[calc(clamp(2.6rem,11vw,5.5rem)*var(--name-scale,1))] leading-[0.95] text-white ${typography.headingFont}`}
+            style={heroNameStyle(w.bride_name, w.groom_name)}
           >
             <span className="block">{w.bride_name}</span>
             <span className={`my-1 block text-2xl italic md:text-3xl ${theme.accentToneClassName}`}>&amp;</span>
@@ -386,36 +388,6 @@ export function SolidInvitation({
             </a>
           </p>
         </Reveal>
-      </div>
-    </div>
-  );
-}
-
-/** Compact hero used by the design picker thumbnails and large preview. */
-export function SolidHeroPreview({
-  theme,
-  typography,
-  coupleMainImage,
-  brideName,
-  groomName,
-}: {
-  theme: SolidTheme;
-  typography: TypographyOption;
-  coupleMainImage?: string | null;
-  brideName: string;
-  groomName: string;
-}) {
-  return (
-    <div className={`relative flex h-full w-full items-end justify-center overflow-hidden ${theme.pageClassName}`}>
-      {coupleMainImage && <img src={coupleMainImage} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-      <div className="absolute inset-0" style={{ background: theme.heroScrim }} />
-      <div className="relative z-10 mb-5 px-3 text-center">
-        <p className="text-[7px] uppercase tracking-[0.35em] text-white/70">Together with their families</p>
-        <p className={`mt-1 text-lg leading-tight text-white ${typography.headingFont}`}>
-          {brideName}
-          <span className={`mx-1 ${theme.accentToneClassName}`}>&amp;</span>
-          {groomName}
-        </p>
       </div>
     </div>
   );

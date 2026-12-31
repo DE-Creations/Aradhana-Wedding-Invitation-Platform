@@ -60,12 +60,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/guests/import', [GuestController::class, 'import'])->name('guests.import');
     Route::post('/guests', [GuestController::class, 'store'])->name('guests.store');
     Route::post('/guests/{guest}', [GuestController::class, 'update'])->name('guests.update');
-    Route::post('/guests/{guest}/rotate-status', [GuestController::class, 'rotateStatus'])->name('guests.rotate-status');
+    Route::post('/guests/{guest}/status', [GuestController::class, 'updateStatus'])->name('guests.status');
     Route::post('/guests/{guest}/destroy', [GuestController::class, 'destroy'])->name('guests.destroy');
 
     // Tables
     Route::get('/tables', [TableController::class, 'index'])->name('tables.index');
-    Route::get('/tables/print-pdf', [TableController::class, 'printPdf'])->name('tables.print-pdf');
+    Route::get('/tables/print', [TableController::class, 'print'])->name('tables.print');
     Route::post('/tables', [TableController::class, 'store'])->name('tables.store');
     Route::post('/tables/{table}', [TableController::class, 'update'])->name('tables.update');
     Route::post('/tables/{table}/destroy', [TableController::class, 'destroy'])->name('tables.destroy');

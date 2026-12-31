@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { router } from "@inertiajs/react";
-import { Plus, Search, Edit, Trash2, Copy, Users, AlertTriangle, ArrowUpDown, FileSpreadsheet, Download, Upload, X as XIcon, StickyNote, RotateCw } from "lucide-react";
+import { Plus, Search, Edit, Trash2, Copy, Users, AlertTriangle, ArrowUpDown, FileSpreadsheet, Download, Upload, X as XIcon, StickyNote, UserCheck } from "lucide-react";
 import { SectionCard, StatusBadge, SideTag, FormField, EmptyState } from "@/components/ui-components";
 import {
   AlertDialog,
@@ -12,6 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { GuestStatusDialog } from "@/components/GuestStatusDialog";
 import { SearchableSelect } from "@/components/ui/searchable-select";
 import { motion } from "framer-motion";
 
@@ -56,6 +57,7 @@ export const GuestManagementPage = ({ guests, tables, event_token, bride_name, g
   const [isImporting, setIsImporting] = useState(false);
   const importFileRef = useRef<HTMLInputElement>(null);
   const [editGuest, setEditGuest] = useState<Guest | null>(null);
+  const [statusGuest, setStatusGuest] = useState<Guest | null>(null);
   const [deleteGuest, setDeleteGuest] = useState<Guest | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [viewNoteGuest, setViewNoteGuest] = useState<Guest | null>(null);
@@ -126,10 +128,6 @@ export const GuestManagementPage = ({ guests, tables, event_token, bride_name, g
     router.post(`/guests/${id}/destroy`, {}, {
       onSuccess: () => setDeleteGuest(null),
     });
-  };
-
-  const handleRotateStatus = (id: string) => {
-    router.post(`/guests/${id}/rotate-status`, {}, { preserveScroll: true });
   };
 
   const openEdit = (guest: Guest) => {
@@ -255,7 +253,7 @@ export const GuestManagementPage = ({ guests, tables, event_token, bride_name, g
                       </button>
                       <div className="flex items-center gap-1 ml-auto">
                         <button onClick={() => openEdit(guest)} className="p-1.5 rounded-md hover:bg-muted"><Edit className="h-3.5 w-3.5 text-muted-foreground" /></button>
-                        <button onClick={() => handleRotateStatus(guest.id)} title={`Status: ${guest.rsvp_status} · click to advance`} className="p-1.5 rounded-md hover:bg-muted"><RotateCw className="h-3.5 w-3.5 text-muted-foreground" /></button>
+                        <button onClick={() => setStatusGuest(guest)} title="Update RSVP" aria-label={`Update RSVP for ${guest.guest_name}`} className="p-1.5 rounded-md hover:bg-muted"><UserCheck className="h-3.5 w-3.5 text-muted-foreground" /></button>
                         {guest.note && (
                           <button onClick={() => setViewNoteGuest(guest)} className="p-1.5 rounded-md hover:bg-primary/10" title="View note">
                             <StickyNote className="h-3.5 w-3.5 text-primary" />
@@ -317,7 +315,7 @@ export const GuestManagementPage = ({ guests, tables, event_token, bride_name, g
                       <td className="py-3 px-3">
                         <div className="flex items-center gap-1">
                           <button onClick={() => openEdit(guest)} className="p-1.5 rounded-md hover:bg-muted"><Edit className="h-3.5 w-3.5 text-muted-foreground" /></button>
-                          <button onClick={() => handleRotateStatus(guest.id)} title={`Status: ${guest.rsvp_status} · click to advance`} className="p-1.5 rounded-md hover:bg-muted"><RotateCw className="h-3.5 w-3.5 text-muted-foreground" /></button>
+                          <button onClick={() => setStatusGuest(guest)} title="Update RSVP" aria-label={`Update RSVP for ${guest.guest_name}`} className="p-1.5 rounded-md hover:bg-muted"><UserCheck className="h-3.5 w-3.5 text-muted-foreground" /></button>
                           {guest.note && (
                             <button onClick={() => setViewNoteGuest(guest)} className="p-1.5 rounded-md hover:bg-primary/10" title="View note">
                               <StickyNote className="h-3.5 w-3.5 text-primary" />
@@ -449,6 +447,8 @@ export const GuestManagementPage = ({ guests, tables, event_token, bride_name, g
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <GuestStatusDialog guest={statusGuest} onClose={() => setStatusGuest(null)} />
 
       {/* View Note Dialog */}
       <AlertDialog open={!!viewNoteGuest} onOpenChange={(v) => !v && setViewNoteGuest(null)}>

@@ -36,6 +36,14 @@ class WeddingTable extends Model
         return $this->hasMany(TableAssignment::class, 'table_id');
     }
 
+    /** Seats held by attending parties, in the order they were seated. */
+    public function attendingAssignments(): HasMany
+    {
+        return $this->assignments()
+            ->whereHas('guest', fn ($guest) => $guest->where('rsvp_status', 'attending'))
+            ->orderBy('id');
+    }
+
     public function guests(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Guest::class, 'table_assignments', 'table_id', 'guest_id')

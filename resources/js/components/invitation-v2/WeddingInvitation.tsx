@@ -1,9 +1,9 @@
 import { AnimatePresence } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { EnvelopeReveal } from '@/components/invitation/EnvelopeReveal';
+import { RoseBloomReveal } from '@/components/invitation/openings/RoseBloomReveal';
 import { FloatingPetals } from '@/components/invitation/FloatingPetals';
-import { MusicControl } from '@/components/invitation/MusicControl';
+import { MusicControl, type MusicControlHandle } from '@/components/invitation/MusicControl';
 import { useSmoothScroll } from '@/components/invitation/hooks/useSmoothScroll';
 import { typographyStyle } from '@/lib/typography';
 
@@ -39,6 +39,8 @@ export default function WeddingInvitation(props: InvitationViewModelProps) {
       return false;
     }
   });
+  const [openedEarlier] = useState(revealed);
+  const musicRef = useRef<MusicControlHandle>(null);
   const handleReveal = () => {
     try {
       sessionStorage.setItem(revealStorageKey, '1');
@@ -68,10 +70,11 @@ export default function WeddingInvitation(props: InvitationViewModelProps) {
     >
       <AnimatePresence>
         {!revealed && (
-          <EnvelopeReveal
-            key="envelope"
+          <RoseBloomReveal
+            key="opening"
             groomName={invitation.groom_name}
             brideName={invitation.bride_name}
+            onOpen={() => musicRef.current?.start()}
             onReveal={handleReveal}
           />
         )}
@@ -88,8 +91,11 @@ export default function WeddingInvitation(props: InvitationViewModelProps) {
             <FloatingStickers zIndex={5} />
           </SafeBoundary>
           <ScrollProgress />
-          {invitation.music_url && <MusicControl src={invitation.music_url} autoPlay />}
         </>
+      )}
+
+      {invitation.music_url && (
+        <MusicControl ref={musicRef} src={invitation.music_url} showButton={revealed} autoPlay={openedEarlier} />
       )}
 
       <main style={{ position: 'relative', zIndex: 3 }}>

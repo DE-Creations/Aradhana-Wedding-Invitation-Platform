@@ -47,7 +47,7 @@ export function YourTableSection({
       body = (
         <>
           <p className={`text-xs uppercase tracking-[0.3em] ${subTextClassName}`}>Table No.</p>
-          <p className={`mt-2 break-words text-5xl leading-tight ${headingFontClassName} ${accentClassName}`}>{tableInfo.table_name}</p>
+          <p className={`mt-2 break-words text-5xl lining-nums leading-tight ${headingFontClassName} ${accentClassName}`}>{tableInfo.table_name}</p>
           <p className={`mt-3 text-sm ${subTextClassName}`}>Welcome! We look forward to celebrating with you.</p>
         </>
       );

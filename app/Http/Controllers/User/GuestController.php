@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -103,19 +104,38 @@ class GuestController extends Controller
         return back()->with('success', 'Guest deleted.');
     }
 
-    public function rotateStatus(Guest $guest): RedirectResponse
+    /** Sets a guest's RSVP on their behalf, with the head count when they are attending. */
+    public function updateStatus(Request $request, Guest $guest): RedirectResponse
     {
         $this->authorizeGuest($guest);
 
-        $next = match ($guest->rsvp_status) {
-            'pending'   => 'viewed',
-            'viewed'    => 'attending',
-            'attending' => 'declined',
-            'declined'  => 'pending',
-            default     => 'pending',
-        };
+        $validated = $request->validate([
+            'rsvp_status'     => ['required', Rule::in(['pending', 'viewed', 'attending', 'declined'])],
+            'attending_count' => [
+                'exclude_unless:rsvp_status,attending', 'required', 'integer', 'min:1', 'max:' . $guest->max_attendees,
+            ],
+        ], [
+            'attending_count.required' => 'Please enter how many guests are attending.',
+            'attending_count.max'      => 'This guest is invited for up to :max.',
+        ]);
 
-        $guest->update(['rsvp_status' => $next]);
+        $status    = $validated['rsvp_status'];
+        $count     = $validated['attending_count'] ?? null;
+        $responded = in_array($status, ['attending', 'declined'], true);
+
+        $guest->update([
+            'rsvp_status'     => $status,
+            'attending_count' => $count,
+            'responded_at'    => $responded ? now() : null,
+        ]);
+
+        // Keep the guest's own submission (and its note) in step with the new answer.
+        if ($responded) {
+            Rsvp::where('guest_id', $guest->id)->update([
+                'attending'       => $status === 'attending',
+                'attending_count' => $count,
+            ]);
+        }
 
         return back()->with('success', 'Guest status updated.');
     }

@@ -112,7 +112,7 @@
 }
 .inv3-names {
   margin: 0;
-  font-size: clamp(2.5rem, 11vw, 4.75rem);
+  font-size: calc(clamp(2.5rem, 11vw, 4.75rem) * var(--name-scale, 1));
   line-height: 1.08;
   overflow-wrap: anywhere;
   color: var(--c-cream);

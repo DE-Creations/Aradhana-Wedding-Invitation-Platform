@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { HeroActions } from "@/components/invitation/HeroActions";
 import type { CeremonyEventInput, InvitationViewModel } from "../../invitation-v2/viewModel";
+import { heroNameStyle } from "@/lib/scripts";
 import { formatLongDate } from "../lineup";
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.16 } } };
@@ -28,7 +29,7 @@ export default function HeroSection({ invitation, showFindTable }: { invitation:
           Together with their families
         </motion.p>
 
-        <motion.h1 variants={item} className="inv4-hero__names font-t-heading mt-4">
+        <motion.h1 variants={item} className="inv4-hero__names font-t-heading mt-4" style={heroNameStyle(invitation.bride_name, invitation.groom_name)}>
           {invitation.bride_name}
           <span className="inv4-hero__amp">&amp;</span>
           {invitation.groom_name}

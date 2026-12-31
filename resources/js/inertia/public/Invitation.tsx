@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { PublicInvitationPage } from '@/pages/public/PublicInvitationPage';
+import { PhoneFrame, usePhoneFrame } from '@/components/invitation/PhoneFrame';
 import { DEFAULT_TYPOGRAPHY_KEY } from '@/data/invitationConstants';
 import type { TableInfo } from '@/components/invitation/animated/types';
 
@@ -13,6 +14,14 @@ export default function Invitation() {
     ceremonyEvents: any[];
     tableInfo?: TableInfo | null;
   }>().props;
+
+  const showInPhone = usePhoneFrame();
+
+  if (showInPhone) {
+    return (
+      <PhoneFrame title={`${wedding?.bride_name} & ${wedding?.groom_name} wedding invitation`} backdrop={coupleMainImage} />
+    );
+  }
 
   const params = new URLSearchParams(window.location.search);
   const templateKey = params.get('template') ?? wedding?.template_key ?? 'noir-aurelle';

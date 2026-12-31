@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { initialOf, monogramSize } from "@/lib/scripts";
+import type { OpeningProps } from "./openings/types";
 
-interface EnvelopeRevealProps {
-  brideName?: string;
-  groomName?: string;
-  onReveal?: () => void;
+interface EnvelopeRevealProps extends OpeningProps {
   /** Accent (gold) colour for lines & seal ring. */
   accent?: string;
   /** Wax seal fill colour. */
@@ -23,6 +22,7 @@ interface EnvelopeRevealProps {
 export function EnvelopeReveal({
   brideName = "A",
   groomName = "B",
+  onOpen,
   onReveal,
   accent = "#C9A96E",
   sealColor = "#8B3A4A",
@@ -31,12 +31,13 @@ export function EnvelopeReveal({
 }: EnvelopeRevealProps) {
   const [opening, setOpening] = useState(false);
 
-  const brideInitial = (brideName || "A").trim().charAt(0).toUpperCase();
-  const groomInitial = (groomName || "B").trim().charAt(0).toUpperCase();
+  const brideInitial = initialOf(brideName, "A");
+  const groomInitial = initialOf(groomName, "B");
 
   const handleOpen = () => {
     if (opening) return;
     setOpening(true);
+    onOpen?.();
     window.setTimeout(() => onReveal?.(), 1500);
   };
 
@@ -100,7 +101,9 @@ export function EnvelopeReveal({
 
         {/* Wax seal + monogram */}
         <motion.div
-          className="absolute left-1/2 top-[58%] z-[5] -translate-x-1/2 -translate-y-1/2"
+          className="absolute left-1/2 top-[58%] z-[5]"
+          // framer-motion owns the transform, so centring has to go through it.
+          style={{ x: "-50%", y: "-50%" }}
           animate={
             opening
               ? { scale: [1, 1.2, 0], opacity: [1, 1, 0] }
@@ -115,7 +118,7 @@ export function EnvelopeReveal({
           <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
             <circle cx="35" cy="35" r="30" fill={sealColor} stroke={accent} strokeWidth="2" />
             <circle cx="35" cy="35" r="24" fill="none" stroke={accent} strokeWidth="0.8" opacity="0.6" />
-            <text x="35" y="42" textAnchor="middle" style={{ fontFamily: "var(--t-heading, 'Playfair Display', serif)" }} fontSize="18" fill="#E8D5A3">
+            <text x="35" y="42" textAnchor="middle" style={{ fontFamily: "var(--t-heading, 'Playfair Display', serif)" }} fontSize={monogramSize(18, brideName, groomName)} fill="#E8D5A3">
               {brideInitial}&amp;{groomInitial}
             </text>
           </svg>
