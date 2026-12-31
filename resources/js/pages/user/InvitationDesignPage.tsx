@@ -151,7 +151,7 @@ export const InvitationDesignPage = ({
       {/* Template selection: one swipeable row on phones, a grid on larger screens */}
       <section>
         <h2 className="mb-3 font-display text-lg font-semibold text-foreground">Design</h2>
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:overflow-visible lg:grid-cols-5 xl:grid-cols-6 md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
           {invitationTemplates.map((template) => {
             const isSelected = selectedTemplate === template.key;
             return (

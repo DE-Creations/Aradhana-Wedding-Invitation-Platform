@@ -1,0 +1,12 @@
+/* Handmade ivory paper: soft clouding plus fine grain. */
+.lamp-paper, .col--lamp, .col--lamp .col-section--alt { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Cfilter id=%22p%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.018 0.022%22 numOctaves=%224%22 seed=%228%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.62  0 0 0 0 0.47  0 0 0 0 0.2  0 0 0 0.85 -0.34%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.12  0 0 0 0.22 -0.07%22/%3E%3C/filter%3E%3Crect width=%22320%22 height=%22320%22 filter=%22url(%23p)%22 opacity=%220.55%22/%3E%3Crect width=%22320%22 height=%22320%22 filter=%22url(%23g)%22/%3E%3C/svg%3E"); background-size: 320px; }
+.lamp-paper { background-color: #f8f1e1; }
+
+/* Names and titles look like pressed gold foil. */
+.lamp-foil, .col--lamp .col-names, .col--lamp .col-title { background: linear-gradient(160deg, #a87a28 0%, #7c5414 38%, #b98a35 58%, #74500f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.08em; }
+.col--lamp .col-names .col-amp { color: #a67c2d; }
+.col--lamp .col-btn-fill, .col--lamp .col-btn:not(.col-btn--line) { background-image: linear-gradient(135deg, #a37528, #8a6220 55%, #7a5418); box-shadow: 0 6px 16px rgba(122, 84, 24, 0.25); }
+
+.lamp-turn { animation: lamp-turn 160s linear infinite; }
+@keyframes lamp-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lamp-turn { animation: none; } }

@@ -1,0 +1,12 @@
+/* Watercolour paper: soft blush washes plus fine grain. */
+.garden-paper, .col--garden, .col--garden .col-section--alt { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22%3E%3Cfilter id=%22a%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.007 0.009%22 numOctaves=%224%22 seed=%2221%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.93  0 0 0 0 0.62  0 0 0 0 0.62  0 0 0 0.95 -0.42%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23a)%22/%3E%3Cfilter id=%22b%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.01%22 numOctaves=%223%22 seed=%225%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.98  0 0 0 0 0.82  0 0 0 0 0.66  0 0 0 0.6 -0.28%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23b)%22/%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.75%22 numOctaves=%222%22 seed=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.55  0 0 0 0 0.32  0 0 0 0 0.32  0 0 0 0.2 -0.08%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23g)%22/%3E%3C/svg%3E"); background-size: 360px; }
+.garden-paper { background-color: #fffaf7; }
+
+/* Names and titles look like pressed foil. */
+.garden-foil, .col--garden .col-names, .col--garden .col-title { background: linear-gradient(160deg, #b8707a 0%, #7f3d49 38%, #ad6a60 58%, #8a4450 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.08em; }
+.col--garden .col-btn-fill, .col--garden .col-btn:not(.col-btn--line) { background-image: linear-gradient(135deg, #b96a76, #a35763 50%, #8a4450); box-shadow: 0 6px 16px rgba(138, 68, 80, 0.25); }
+.col--garden .col-card { background-color: rgba(255, 255, 255, 0.9); }
+
+.garden-turn { animation: garden-turn 200s linear infinite; }
+@keyframes garden-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .garden-turn { animation: none; } }

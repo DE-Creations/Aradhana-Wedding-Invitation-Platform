@@ -88,6 +88,47 @@ export const invitationTemplates: InvitationTemplate[] = [
     bgStyle: "bg-[#EEF2F8]",
     categoryKey: "solid",
   },
+  // Designs below are built on components/invitation-collection (one folder per key).
+  {
+    id: "tmpl-10",
+    key: "golden-lamp",
+    name: "Golden Lamp",
+    label: "Ivory & Engraved Gold",
+    description: "Guests light a golden oil lamp and its glow opens the invitation. Textured ivory paper with an engraved moonstone of swans, vines and lotus, and drifting temple flowers.",
+    colors: ["#F8F1E1", "#A67C2D", "#E3C583", "#6B4A14"],
+    bgStyle: "bg-[#F8F1E1]",
+    categoryKey: "solid",
+  },
+  {
+    id: "tmpl-11",
+    key: "silk-kolam",
+    name: "Silk Kolam",
+    label: "Plum Silk & Marigold",
+    description: "A kolam draws itself in one line, then plum silk parts to reveal the couple. Woven gold borders, a mango-leaf garland and marigold petals.",
+    colors: ["#4A0D33", "#F0B54A", "#E2711D", "#FFF1DC"],
+    bgStyle: "bg-[#4A0D33]",
+    categoryKey: "solid",
+  },
+  {
+    id: "tmpl-12",
+    key: "emerald-lantern",
+    name: "Emerald Lantern",
+    label: "Emerald & Champagne Gold",
+    description: "Carved lattice doors swing open onto golden light. Deep emerald, pointed arches, swaying lanterns and quietly twinkling stars.",
+    colors: ["#0B3328", "#D8B66A", "#F6EFDC", "#1C5A47"],
+    bgStyle: "bg-[#0B3328]",
+    categoryKey: "solid",
+  },
+  {
+    id: "tmpl-13",
+    key: "blush-garden",
+    name: "Blush Garden",
+    label: "Blush Roses & Sage",
+    description: "A satin bow unties and the card lifts away. Soft white and blush with garden roses, eucalyptus and floating petals and hearts.",
+    colors: ["#FFFAF7", "#EFC3C0", "#A35763", "#8FA58A"],
+    bgStyle: "bg-[#FFFAF7]",
+    categoryKey: "solid",
+  },
 ];
 
 /** `sample` shows the script itself on the cards, since the couple's names may be typed in English. */
