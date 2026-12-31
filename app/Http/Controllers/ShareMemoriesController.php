@@ -19,7 +19,7 @@ class ShareMemoriesController extends Controller
         }
 
         $wedding = Wedding::where('event_token', $token)
-            ->where('status', '!=', 'draft')
+            ->openToGuests()
             ->with('user')
             ->first();
 
@@ -48,7 +48,7 @@ class ShareMemoriesController extends Controller
         }
 
         $wedding = Wedding::where('event_token', $token)
-            ->where('status', '!=', 'draft')
+            ->openToGuests()
             ->first();
 
         if (! $wedding) {

@@ -1,6 +1,7 @@
 import { Users, Heart, Calendar, TrendingUp, Plus } from "lucide-react";
 import { StatsCard, SectionCard, StatusBadge } from "@/components/ui-components";
 import { motion } from "framer-motion";
+import { ClosedAccountsNotice, type ClosedAccount } from "@/components/admin/ClosedAccountsNotice";
 
 type RecentUser = {
   id: string;
@@ -20,12 +21,13 @@ type Stats = {
 };
 
 interface AdminDashboardPageProps {
+  closedAccounts: ClosedAccount[];
   stats: Stats;
   recentUsers: RecentUser[];
   onNavigate: (page: string) => void;
 }
 
-export const AdminDashboardPage = ({ stats, recentUsers, onNavigate }: AdminDashboardPageProps) => {
+export const AdminDashboardPage = ({ stats, recentUsers, closedAccounts, onNavigate }: AdminDashboardPageProps) => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
@@ -41,6 +43,8 @@ export const AdminDashboardPage = ({ stats, recentUsers, onNavigate }: AdminDash
           Create User
         </button>
       </div>
+
+      <ClosedAccountsNotice accounts={closedAccounts} onChangeDate={() => onNavigate("admin-users")} />
 
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

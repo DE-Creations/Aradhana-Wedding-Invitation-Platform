@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withSchedule(function (\Illuminate\Console\Scheduling\Schedule $schedule): void {
-        // Expiry cleanup: once a day at 2 AM (app timezone, Asia/Colombo).
+        // Closes expired accounts and, 30 days later, deletes their wedding data: once a day at 2 AM (app timezone, Asia/Colombo).
         $schedule->command('users:expire')->dailyAt('02:00')->withoutOverlapping();
 
         // Email tasks only exist while outgoing mail is switched on (config/features.php).

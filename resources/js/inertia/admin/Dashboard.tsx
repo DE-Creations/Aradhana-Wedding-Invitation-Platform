@@ -1,8 +1,10 @@
 import { router, usePage } from '@inertiajs/react';
 import AdminShell from '@/inertia/layouts/AdminShell';
+import type { ClosedAccount } from '@/components/admin/ClosedAccountsNotice';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 
 type DashboardPageProps = {
+  closedAccounts: ClosedAccount[];
   stats: {
     total_users: number;
     active_users: number;
@@ -21,13 +23,14 @@ type DashboardPageProps = {
 };
 
 export default function Dashboard() {
-  const { stats, recentUsers } = usePage<DashboardPageProps>().props;
+  const { stats, recentUsers, closedAccounts = [] } = usePage<DashboardPageProps>().props;
 
   return (
     <AdminShell currentPage="admin-dashboard">
       <AdminDashboardPage
         stats={stats}
         recentUsers={recentUsers}
+        closedAccounts={closedAccounts}
         onNavigate={(page) => router.visit(page === 'admin-users' ? '/admin/users' : '/admin/dashboard')}
       />
     </AdminShell>

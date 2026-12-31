@@ -2,60 +2,50 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Memory;
 use App\Models\User;
+use App\Support\WeddingData;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Storage;
 
 class ExpireUsersCommand extends Command
 {
-    protected $signature = 'users:expire';
+    protected $signature = 'users:expire {--dry-run : Only list what would happen, change nothing}';
 
-    protected $description = 'Mark users as expired when their expire_date has passed and clean up their wedding image files.';
+    protected $description = 'Close accounts whose last day has passed, and permanently delete their wedding data once the waiting time is over.';
 
     public function handle(): int
     {
-        $users = User::query()
-            ->whereNotNull('expire_date')
-            ->where('expire_date', '<=', now())
-            ->where('status', '!=', 'expired')
-            ->with(['wedding.galleryImages', 'wedding.memories'])
-            ->get();
+        $dryRun = (bool) $this->option('dry-run');
+        $closed = $deleted = 0;
 
-        $count = 0;
-
-        foreach ($users as $user) {
-            $wedding = $user->wedding;
-
-            if ($wedding) {
-                // Delete main image
-                if ($wedding->main_image && Storage::disk('public')->exists($wedding->main_image)) {
-                    Storage::disk('public')->delete($wedding->main_image);
-                    $wedding->update(['main_image' => null]);
+        foreach (User::query()->pastExpireDate()->with('wedding')->get() as $user) {
+            // Closing also refreshes updated_at, so a newly closed account always gets its notice days first.
+            if ($user->status === 'active') {
+                $closed++;
+                $this->line("Close   #{$user->id} (last day {$user->expire_date->toDateString()})");
+                if (! $dryRun) {
+                    $user->update(['status' => 'expired']);
                 }
 
-                // Delete gallery images
-                foreach ($wedding->galleryImages as $img) {
-                    if (Storage::disk('public')->exists($img->image_path)) {
-                        Storage::disk('public')->delete($img->image_path);
-                    }
-                }
-                $wedding->galleryImages()->delete();
-
-                // Delete memory images
-                foreach ($wedding->memories as $memory) {
-                    if ($memory->image_path && Storage::disk('public')->exists($memory->image_path)) {
-                        Storage::disk('public')->delete($memory->image_path);
-                    }
-                }
-                $wedding->memories()->delete();
+                continue;
             }
 
-            $user->update(['status' => 'expired']);
-            $count++;
+            if (! $user->wedding || $user->dataDeletionDate()->isFuture()) {
+                continue;
+            }
+
+            $counts = WeddingData::counts($user->wedding);
+            if (array_sum($counts) === 0) {
+                continue;
+            }
+
+            $deleted++;
+            $this->line("Delete  #{$user->id}: {$counts['photos']} photos, {$counts['guests']} guests, {$counts['tables']} tables");
+            if (! $dryRun) {
+                WeddingData::delete($user->wedding);
+            }
         }
 
-        $this->info("Expired {$count} user(s).");
+        $this->info(($dryRun ? 'Dry run, nothing changed. ' : '')."Closed {$closed} account(s), deleted the data of {$deleted}.");
 
         return self::SUCCESS;
     }

@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import AdminShell from '@/inertia/layouts/AdminShell';
+import type { ClosedAccount } from '@/components/admin/ClosedAccountsNotice';
 import { AdminUsersPage } from '@/pages/admin/AdminUsersPage';
 
 type WeddingSummary = {
@@ -32,17 +33,18 @@ type WeddingType = {
 };
 
 type UsersPageProps = {
+	closedAccounts: ClosedAccount[];
 	users: UserListItem[];
 	weddingsByUserId: Record<string, WeddingSummary>;
 	weddingTypes: WeddingType[];
 };
 
 export default function Users() {
-	const { users = [], weddingsByUserId = {}, weddingTypes = [] } = usePage<UsersPageProps>().props;
+	const { users = [], weddingsByUserId = {}, weddingTypes = [], closedAccounts = [] } = usePage<UsersPageProps>().props;
 
 	return (
 		<AdminShell currentPage="admin-users">
-			<AdminUsersPage users={users} weddingsByUserId={weddingsByUserId} weddingTypes={weddingTypes} />
+			<AdminUsersPage users={users} weddingsByUserId={weddingsByUserId} weddingTypes={weddingTypes} closedAccounts={closedAccounts} />
 		</AdminShell>
 	);
 }

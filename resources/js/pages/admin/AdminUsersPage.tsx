@@ -38,6 +38,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SearchableSelect, type SelectOption } from "@/components/ui/searchable-select";
 import { cn } from "@/lib/utils";
+import { ClosedAccountsNotice, type ClosedAccount } from "@/components/admin/ClosedAccountsNotice";
 import { router, usePage } from "@inertiajs/react";
 
 type WeddingSummary = {
@@ -127,10 +128,12 @@ export const AdminUsersPage = ({
     users: initialUsers = [],
     weddingsByUserId = {},
     weddingTypes = [],
+    closedAccounts = [],
 }: {
     users: User[];
     weddingsByUserId: Record<string, WeddingSummary>;
     weddingTypes: { id: string; name: string }[];
+    closedAccounts: ClosedAccount[];
 }) => {
     const { errors } = usePage<{ errors: Record<string, string> }>().props;
     const users = initialUsers;
@@ -315,6 +318,11 @@ export const AdminUsersPage = ({
                 </button>
             </div>
 
+            <ClosedAccountsNotice accounts={closedAccounts} onChangeDate={(id) => {
+                const user = users.find((u) => u.id === id);
+                if (user) openEditModal(user);
+            }} />
+
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
@@ -375,10 +383,10 @@ export const AdminUsersPage = ({
                                                         <Edit className="h-3.5 w-3.5 text-muted-foreground" />
                                                     </button>
                                                     <button
-                                                        onClick={() => toggleStatus(user.id)}
+                                                        onClick={() => (user.status === "expired" ? openEditModal(user) : toggleStatus(user.id))}
                                                         disabled={togglingUserId === user.id || deletingUserId === user.id}
                                                         className="p-1.5 rounded-md hover:bg-muted transition-colors disabled:opacity-50"
-                                                        title="Toggle Status"
+                                                        title={user.status === "expired" ? "Set a new date to reopen" : "Toggle Status"}
                                                     >
                                                         <Power className="h-3.5 w-3.5 text-muted-foreground" />
                                                     </button>
@@ -698,6 +706,9 @@ export const AdminUsersPage = ({
                                     onChange={(v) => updateEditField("expire_date", v)}
                                 />
                             </div>
+                            <p className="text-xs text-muted-foreground">
+                                The expire date is the client's last day. After it, their login and invitation close. Their photos, guest list, replies and tables are deleted for good 30 days later. A new date reopens the account.
+                            </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <FormField label="Table Management">
                                     <div className="flex gap-2">

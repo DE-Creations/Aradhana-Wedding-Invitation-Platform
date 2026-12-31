@@ -5,19 +5,18 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\WelcomeClientMail;
 use App\Models\EmailLog;
-use App\Models\InvitationView;
-use App\Models\Rsvp;
-use App\Models\TableAssignment;
 use App\Models\User;
 use App\Models\Wedding;
 use App\Models\WeddingType;
+use App\Support\ClosedAccounts;
 use App\Support\ImageCompressor;
+use App\Support\WeddingData;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -34,7 +33,7 @@ class UserManagementController extends Controller
                 'name' => $user->name,
                 'email' => $user->email,
                 'phone' => $user->phone,
-                'status' => $user->status,
+                'status' => $user->currentStatus(),
                 'expire_date' => $user->expire_date?->toDateString() ?? '',
                 'created_at' => $user->created_at?->toDateString() ?? '',
                 'updated_at' => $user->updated_at?->toDateString() ?? '',
@@ -74,6 +73,7 @@ class UserManagementController extends Controller
             'users' => $users,
             'weddingsByUserId' => $weddingsByUserId,
             'weddingTypes' => $weddingTypes,
+            'closedAccounts' => ClosedAccounts::list(),
         ]);
     }
 
@@ -204,6 +204,12 @@ class UserManagementController extends Controller
         // Capture the current expiry date before any changes are made.
         $originalExpireDate = $user->expire_date?->toDateString();
 
+        // Giving an expired client a new date reopens the account; the form still carries the old "expired" status.
+        $newDate = $validated['expire_date'] ? Carbon::parse($validated['expire_date']) : null;
+        if ($user->isPastExpireDate() && $validated['status'] === 'expired' && (! $newDate || $newDate->gte(today()))) {
+            $validated['status'] = 'active';
+        }
+
         DB::transaction(function () use ($validated, $user, $weddingRequested, $originalExpireDate): void {
             $shareMemory = (bool) ($validated['share_memory'] ?? false);
             $userPayload = [
@@ -259,6 +265,11 @@ class UserManagementController extends Controller
 
     public function toggleStatus(User $user): RedirectResponse
     {
+        // Past its date an account only reopens with a new date, not with the on/off button.
+        if ($user->isPastExpireDate()) {
+            return redirect()->route('admin.users.index')->with('error', 'Set a new expire date to reopen this account.');
+        }
+
         $user->status = $user->status === 'active' ? 'deactive' : 'active';
         $user->save();
 
@@ -291,31 +302,7 @@ class UserManagementController extends Controller
             $wedding = $user->wedding;
 
             if ($wedding) {
-                // Delete main image file
-                if (!empty($wedding->main_image)) {
-                    $this->deleteMainImagePath($wedding->main_image);
-                }
-
-                // Delete memory files
-                foreach ($wedding->memories as $memory) {
-                    Storage::disk('public')->delete($memory->image_path);
-                }
-
-                // Delete gallery image files
-                foreach ($wedding->galleryImages as $img) {
-                    if (Storage::disk('public')->exists($img->image_path)) {
-                        Storage::disk('public')->delete($img->image_path);
-                    }
-                }
-
-                // Delete dependent DB records in FK-safe order
-                Rsvp::where('wedding_id', $wedding->id)->delete();
-                InvitationView::where('wedding_id', $wedding->id)->delete();
-                TableAssignment::where('wedding_id', $wedding->id)->delete();
-                $wedding->memories()->delete();
-                $wedding->guests()->delete();
-                $wedding->galleryImages()->delete();
-                $wedding->tables()->delete();
+                WeddingData::delete($wedding);
 
                 // Delete wedding-type-specific detail records
                 $wedding->sinhalaDetails()->delete();
@@ -339,28 +326,6 @@ class UserManagementController extends Controller
         ImageCompressor::shrink($path);
 
         return $path;
-    }
-
-    private function deleteMainImagePath(string $path): void
-    {
-        $normalizedPath = ltrim($path, '/');
-
-        if (Str::startsWith($normalizedPath, 'weddings/main-images/')) {
-            if (Storage::disk('public')->exists($normalizedPath)) {
-                Storage::disk('public')->delete($normalizedPath);
-            }
-
-            return;
-        }
-
-        // Legacy support for files previously stored directly under public/uploads.
-        if (Str::startsWith($normalizedPath, 'uploads/')) {
-            $legacyPublicPath = public_path($normalizedPath);
-
-            if (is_file($legacyPublicPath)) {
-                @unlink($legacyPublicPath);
-            }
-        }
     }
 
     private function resolveMainImageUrl(?string $path): ?string
