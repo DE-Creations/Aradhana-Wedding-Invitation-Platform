@@ -4,169 +4,168 @@
 <meta charset="utf-8">
 <title>Seating Chart</title>
 <style>
-    @page { margin: 24px 28px; }
+    /* Rendered by dompdf: tables for layout, no flexbox or grid. */
+    @page { margin: 40px 42px 52px; }
     * { box-sizing: border-box; }
-    body {
-        font-family: 'Helvetica', 'Arial', sans-serif;
-        color: #1a1a1a;
-        font-size: 12px;
-    }
-    .header {
-        text-align: center;
-        border-bottom: 2px solid #C9A96E;
-        padding-bottom: 10px;
-        margin-bottom: 6px;
-    }
-    .header h1 {
-        margin: 0;
-        font-size: 20px;
-        letter-spacing: 1px;
-        color: #7a5c1e;
-    }
-    .header p {
-        margin: 3px 0 0;
-        font-size: 11px;
-        color: #666;
-    }
-    .summary {
-        text-align: center;
-        font-size: 10.5px;
-        color: #666;
-        margin-bottom: 16px;
-    }
-    .layout {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    .layout td {
-        width: 50%;
-        vertical-align: top;
-        padding: 0 8px 16px 0;
-    }
-    .layout td.right {
-        padding: 0 0 16px 8px;
-    }
-    .table-card {
-        border: 2px solid #2b2b2b;
-        page-break-inside: avoid;
-    }
-    .table-card-title {
-        text-align: center;
-        font-size: 16px;
-        font-weight: bold;
-        padding: 8px 6px;
-        border-bottom: 2px solid #2b2b2b;
-    }
-    .table-card-meta {
-        text-align: center;
-        font-size: 9.5px;
-        color: #888;
-        padding: 3px 6px 6px;
-        border-bottom: 2px solid #2b2b2b;
-    }
-    table.guest-list {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    table.guest-list th {
-        text-align: center;
-        font-size: 11px;
-        font-weight: bold;
-        padding: 6px 4px;
-        border-bottom: 2px solid #2b2b2b;
-        border-right: 1px solid #2b2b2b;
-    }
-    table.guest-list th:last-child,
-    table.guest-list td:last-child {
-        border-right: none;
-    }
-    table.guest-list td {
-        text-align: center;
-        padding: 7px 4px;
-        font-size: 11px;
-        border-bottom: 1px solid #ccc;
-        border-right: 1px solid #2b2b2b;
-    }
-    table.guest-list td.guest-name {
-        text-align: left;
-        padding-left: 8px;
-    }
-    .empty-table {
-        padding: 12px 8px;
-        font-size: 10.5px;
-        color: #aaa;
-        font-style: italic;
-        text-align: center;
-    }
-    .footer {
-        margin-top: 10px;
-        text-align: center;
-        font-size: 9px;
-        color: #bbb;
-    }
+    body { margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 10.5px; color: #3A3024; }
+    table { width: 100%; border-collapse: collapse; }
+
+    .frame { position: fixed; top: -22px; right: -24px; bottom: -34px; left: -24px; border: 1px solid #C9A96E; }
+    .frame-inner { position: fixed; top: -18px; right: -20px; bottom: -30px; left: -20px; border: 0.5px solid #E6D6B4; }
+    .footer { position: fixed; right: 0; bottom: -24px; left: 0; font-size: 8px; color: #9A875F; }
+    .footer td.page { text-align: right; }
+    .footer .page-number:after { content: counter(page); }
+
+    .header { text-align: center; }
+    .header img { height: 46px; }
+    .eyebrow { margin-top: 6px; font-size: 8.5px; letter-spacing: 3px; text-transform: uppercase; color: #A58340; }
+    h1 { margin: 5px 0 0; font-family: Times, serif; font-size: 31px; font-weight: normal; line-height: 1.1; color: #4A3818; }
+    h1 .amp { font-style: italic; color: #C09A4F; }
+    .date { margin-top: 5px; font-family: Times, serif; font-size: 13px; font-style: italic; color: #7A6335; }
+    .rule { width: 90px; margin: 10px auto 0; border-top: 1px solid #C9A96E; }
+
+    .stats { margin: 14px 0 16px; background: #FBF5E9; border: 1px solid #E6D6B4; }
+    .stats td { width: 25%; padding: 8px 4px; text-align: center; border-left: 1px solid #E6D6B4; }
+    .stats td:first-child { border-left: none; }
+    .stats strong { display: block; font-family: Times, serif; font-size: 19px; color: #4A3818; }
+    .stats span { font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: #8A7340; }
+
+    .layout > tbody > tr > td { width: 50%; padding: 0 0 14px; vertical-align: top; }
+    .layout > tbody > tr > td.left { padding-right: 7px; }
+    .layout > tbody > tr > td.right { padding-left: 7px; }
+    .card { border: 1px solid #C9A96E; background: #FFFFFF; }
+    .card-head { background: #4A3818; }
+    .card-head td { padding: 9px 11px; color: #FFFFFF; vertical-align: middle; }
+    .card-head .name { font-family: Times, serif; font-size: 17px; font-weight: bold; }
+    .card-head .count { width: 82px; font-size: 9px; text-align: right; color: #EBD9AE; }
+    .gold { height: 2px; background: #C9A96E; }
+    .over { padding: 5px; text-align: center; font-size: 9px; font-weight: bold; color: #B03030; }
+
+    .parties th { padding: 6px 7px; background: #FBF5E9; border-bottom: 1px solid #E6D6B4; font-size: 7.5px; letter-spacing: 0.8px; text-align: left; text-transform: uppercase; color: #8A7340; }
+    .parties td { padding: 7px; border-bottom: 1px solid #EFE5CF; vertical-align: middle; }
+    .parties tr.alt td { background: #FDFAF3; }
+    .parties .no { width: 24px; text-align: center; color: #A58340; }
+    .parties .side { width: 46px; }
+    .parties td.side { font-size: 9px; color: #7A6335; }
+    .parties .num { width: 46px; text-align: center; font-weight: bold; }
+    .parties .tick { width: 48px; text-align: center; }
+    .box { display: inline-block; width: 11px; height: 11px; border: 1px solid #A58340; }
+    .empty { padding: 14px; text-align: center; font-style: italic; color: #A99A7C; }
+
+    .guest-list { page-break-before: always; }
+    h2 { margin: 0; text-align: center; font-family: Times, serif; font-size: 23px; font-weight: normal; color: #4A3818; }
+    .hint { margin: 4px 0 12px; text-align: center; color: #8A7340; }
+    .index th { padding: 7px 8px; background: #4A3818; font-size: 8px; letter-spacing: 1px; text-align: left; text-transform: uppercase; color: #FFFFFF; }
+    .index td { padding: 6px 8px; border-bottom: 1px solid #EADFC8; }
+    .index tr.alt td { background: #FDFAF3; }
+    .index .num { width: 60px; text-align: center; }
+    .index .place { width: 170px; font-weight: bold; color: #7A5A1E; }
+    .index .unseated { font-weight: normal; font-style: italic; color: #B03030; }
 </style>
 </head>
 <body>
+    @php
+        $seated  = $tables->sum('taken');
+        $waiting = $guests->whereNull('table_name')->sum('size');
+        $names   = array_filter([$wedding->groom_name, $wedding->bride_name]);
+        $logo    = public_path('images/logo.png');
+    @endphp
+
+    <div class="frame"></div>
+    <div class="frame-inner"></div>
+    <div class="footer">
+        <table><tr>
+            <td>Prepared with Aradhana &middot; {{ now()->format('j F Y') }}</td>
+            <td class="page">Page <span class="page-number"></span></td>
+        </tr></table>
+    </div>
+
     <div class="header">
-        <h1>{{ $wedding->groom_name }} &amp; {{ $wedding->bride_name }}</h1>
-        <p>Seating Chart</p>
+        @if (is_file($logo))
+            <img src="data:image/png;base64,{{ base64_encode(file_get_contents($logo)) }}" alt="">
+        @endif
+        <div class="eyebrow">Seating Chart</div>
+        <h1>
+            @foreach ($names as $name)
+                {{ $name }}@if (! $loop->last) <span class="amp">&amp;</span>@endif
+            @endforeach
+        </h1>
+        @if ($eventDate)
+            <div class="date">{{ $eventDate->format('l, j F Y') }}</div>
+        @endif
+        <div class="rule"></div>
     </div>
 
-    <div class="summary">
-        {{ count($tables) }} {{ count($tables) === 1 ? 'table' : 'tables' }}
-        &middot;
-        {{ $tables->sum('seat_count') }} seats
-        &middot;
-        {{ $tables->sum('assigned_count') }} guests assigned
-    </div>
+    <table class="stats"><tr>
+        <td><strong>{{ $tables->count() }}</strong><span>Tables</span></td>
+        <td><strong>{{ $tables->sum('seat_count') }}</strong><span>Total seats</span></td>
+        <td><strong>{{ $seated }}</strong><span>People seated</span></td>
+        <td><strong>{{ $waiting }}</strong><span>Waiting for a seat</span></td>
+    </tr></table>
 
-    @if (count($tables) > 0)
+    @if ($tables->isNotEmpty())
         <table class="layout">
             @foreach ($tables->chunk(2) as $pair)
                 <tr>
-                    @foreach ($pair as $i => $table)
-                        <td class="{{ $i === 1 ? 'right' : '' }}">
-                            <div class="table-card">
-                                <div class="table-card-title">{{ $table['table_name'] }}</div>
-                                <div class="table-card-meta">{{ $table['assigned_count'] }} / {{ $table['seat_count'] }} seats</div>
+                    @foreach ($pair as $table)
+                        <td class="{{ $loop->first ? 'left' : 'right' }}">
+                            <div class="card">
+                                <table class="card-head"><tr>
+                                    <td class="name">{{ $table['table_name'] }}</td>
+                                    <td class="count">{{ $table['taken'] }} of {{ $table['seat_count'] }} seats</td>
+                                </tr></table>
+                                <div class="gold"></div>
+                                @if ($table['taken'] > $table['seat_count'])
+                                    <div class="over">{{ $table['taken'] - $table['seat_count'] }} more than this table holds</div>
+                                @endif
 
-                                @if (count($table['guests']) > 0)
-                                    <table class="guest-list">
-                                        <thead>
-                                            <tr>
-                                                <th style="text-align:left; padding-left:8px;">Guest</th>
-                                                <th>Pax</th>
-                                                <th>RSVP</th>
+                                @if ($table['parties']->isNotEmpty())
+                                    <table class="parties">
+                                        <tr><th class="no">No.</th><th>Guest</th><th class="side">Side</th><th class="num">People</th><th class="tick">Arrived</th></tr>
+                                        @foreach ($table['parties'] as $party)
+                                            <tr class="{{ $loop->even ? 'alt' : '' }}">
+                                                <td class="no">{{ $loop->iteration }}</td>
+                                                <td>{{ $party['guest_name'] }}</td>
+                                                <td class="side">{{ ucfirst($party['side'] ?? '') }}</td>
+                                                <td class="num">{{ $party['size'] }}</td>
+                                                <td class="tick"><span class="box"></span></td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($table['guests'] as $guest)
-                                                <tr>
-                                                    <td class="guest-name">{{ $guest['guest_name'] }}</td>
-                                                    <td>{{ str_pad($guest['assigned_count'], 2, '0', STR_PAD_LEFT) }}</td>
-                                                    <td>{{ $guest['rsvp_status'] ?? 'Pending' }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
+                                        @endforeach
                                     </table>
                                 @else
-                                    <div class="empty-table">No guests assigned yet.</div>
+                                    <div class="empty">No one seated yet</div>
                                 @endif
                             </div>
                         </td>
                     @endforeach
-                    @if (count($pair) === 1)
+                    @if ($pair->count() === 1)
                         <td class="right"></td>
                     @endif
                 </tr>
             @endforeach
         </table>
     @else
-        <p style="text-align: center; color: #999;">No tables have been created yet.</p>
+        <p class="empty">No tables have been created yet.</p>
     @endif
 
-    <div class="footer">
-        Generated by Aradhana &middot; {{ now()->format('F j, Y') }}
-    </div>
+    @if ($guests->isNotEmpty())
+        <div class="guest-list">
+            <h2>Guest List, A to Z</h2>
+            <div class="hint">For the entrance: find the guest, tick them in, and guide them to their table.</div>
+            <table class="index">
+                <thead><tr><th>Guest</th><th class="num">People</th><th class="place" style="color: #FFFFFF">Table</th><th class="num">Arrived</th></tr></thead>
+                <tbody>
+                    @foreach ($guests as $guest)
+                        <tr class="{{ $loop->even ? 'alt' : '' }}">
+                            <td>{{ $guest['guest_name'] }}</td>
+                            <td class="num">{{ $guest['size'] }}</td>
+                            <td class="place {{ $guest['table_name'] ? '' : 'unseated' }}">{{ $guest['table_name'] ?? 'No table yet' }}</td>
+                            <td class="num"><span class="box"></span></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
 </body>
 </html>

@@ -108,7 +108,7 @@ export const FindTablePage = ({ wedding, token = "", tableManagement = true }: F
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">Your Table</p>
-                        <p className="font-display text-2xl font-bold text-foreground">{selectedResult.table_name}</p>
+                        <p className="font-display text-2xl font-bold lining-nums text-foreground">{selectedResult.table_name}</p>
                         <p className="text-xs text-success mt-0.5">Welcome! Enjoy the celebration 🎉</p>
                       </div>
                     </div>

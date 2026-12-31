@@ -95,7 +95,7 @@ class DashboardController extends Controller
             'declined'       => $guests->where('rsvp_status', 'declined')->count(),
             'headCount'      => $guests->where('rsvp_status', 'attending')->sum('attending_count'),
             'totalSeats'     => $wedding->tables()->sum('seat_count'),
-            'assignedSeats'  => $wedding->tables()->join('table_assignments', 'tables.id', '=', 'table_assignments.table_id')->sum('table_assignments.assigned_count'),
+            'assignedSeats'  => $wedding->tables()->withSum('attendingAssignments as seated', 'assigned_count')->get()->sum('seated'),
         ];
 
         $pendingGuests = $guests->where('rsvp_status', 'pending')->values()->map(fn ($g) => [

@@ -1,7 +1,15 @@
-import { useState } from "react";
+import { useMemo, useRef, useState, type DragEvent } from "react";
+import { createPortal } from "react-dom";
 import { router } from "@inertiajs/react";
-import { Plus, Edit, Trash2, Users, UserPlus, AlertTriangle, X, Printer } from "lucide-react";
-import { SectionCard, StatusBadge, SideTag, FormField, EmptyState } from "@/components/ui-components";
+import { Plus, Search, Users, X, Printer, Armchair } from "lucide-react";
+import { SideTag, FormField, EmptyState } from "@/components/ui-components";
+import { RoundTable } from "@/components/seating/RoundTable";
+import { TablePickerSheet } from "@/components/seating/TablePickerSheet";
+import { TableTile } from "@/components/seating/TableTile";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { seatsTaken, type PlannerTable, type SeatedParty } from "@/components/seating/types";
+import { toast } from "@/components/ui/sonner";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,55 +20,93 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { motion } from "framer-motion";
-
-interface TableGuest {
-  id: string;
-  guest_name: string;
-  side?: "bride" | "groom" | null;
-  attending_count: number;
-  rsvp_status: string;
-  assigned_count: number;
-  assignment_id: string;
-}
-
-interface WeddingTable {
-  id: string;
-  table_name: string;
-  seat_count: number;
-  created_at: string | null;
-  guests: TableGuest[];
-  assigned_count: number;
-}
-
-interface AllGuest {
-  id: string;
-  guest_name: string;
-  side?: "bride" | "groom" | null;
-  max_attendees: number;
-  rsvp_status: string;
-  table_id: string | null;
-  attending_count: number;
-}
 
 interface TableManagementPageProps {
-  tables: WeddingTable[];
-  guests: AllGuest[];
+  tables: PlannerTable[];
+  /** Attending guests who still need a seat. */
+  guests: SeatedParty[];
+}
+
+/** A move shown straight away while the server saves it. */
+interface Move {
+  party: SeatedParty;
+  toTableId: number | null;
 }
 
 export const TableManagementPage = ({ tables, guests }: TableManagementPageProps) => {
   const [showAdd, setShowAdd] = useState(false);
-  const [editTable, setEditTable] = useState<WeddingTable | null>(null);
-  const [assignTable, setAssignTable] = useState<WeddingTable | null>(null);
-  const [deleteTable, setDeleteTable] = useState<WeddingTable | null>(null);
-  const [assignSearch, setAssignSearch] = useState("");
+  const [editTable, setEditTable] = useState<PlannerTable | null>(null);
+  const [deleteTable, setDeleteTable] = useState<PlannerTable | null>(null);
+  const [search, setSearch] = useState("");
+  const [active, setActive] = useState<SeatedParty | null>(null);
+  const dragged = useRef<SeatedParty | null>(null);
+  const [move, setMove] = useState<Move | null>(null);
+  // Phones and tablets: small table tiles, with tables chosen from a sheet instead of by dragging.
+  const compact = useIsMobile(1024);
+  const [openTableId, setOpenTableId] = useState<number | null>(null);
+  const [overList, setOverList] = useState(false);
 
   const [addForm, setAddForm] = useState({ table_name: "", seat_count: 10 });
   const [editForm, setEditForm] = useState({ table_name: "", seat_count: 10 });
 
-  const unassignedGuests = guests.filter((g) => !g.table_id && g.rsvp_status !== "declined");
-  const totalSeats = tables.reduce((s, t) => s + t.seat_count, 0);
-  const totalAssigned = tables.reduce((s, t) => s + t.assigned_count, 0);
+  const plan = useMemo(() => {
+    if (!move) return { tables, waiting: guests };
+    const { party, toTableId } = move;
+    return {
+      tables: tables.map((t) => {
+        const others = t.guests.filter((g) => g.id !== party.id);
+        return { ...t, guests: t.id === toTableId ? [...others, party] : others };
+      }),
+      waiting: [...guests.filter((g) => g.id !== party.id), ...(toTableId === null ? [party] : [])].sort((a, b) =>
+        a.guest_name.localeCompare(b.guest_name),
+      ),
+    };
+  }, [tables, guests, move]);
+
+  const people = (list: SeatedParty[]) => list.reduce((sum, g) => sum + g.party_size, 0);
+  const totalSeats = plan.tables.reduce((sum, t) => sum + t.seat_count, 0);
+  const totalSeated = plan.tables.reduce((sum, t) => sum + seatsTaken(t), 0);
+  const waitingPeople = people(plan.waiting);
+  const visibleWaiting = plan.waiting.filter((g) => g.guest_name.toLowerCase().includes(search.toLowerCase()));
+  const openTable = plan.tables.find((t) => t.id === openTableId);
+  const activeTable = active ? plan.tables.find((t) => t.guests.some((g) => g.id === active.id)) : undefined;
+
+  /** Seats the party at a table, or sends it back to the waiting list with `null`. */
+  const seat = (party: SeatedParty, toTableId: number | null) => {
+    dragged.current = null;
+    setActive(null);
+    const fromTable = tables.find((t) => t.guests.some((g) => g.id === party.id));
+    if (move || (fromTable?.id ?? null) === toTableId) return;
+    const url = toTableId === null ? `/tables/${fromTable?.id}/unassign` : `/tables/${toTableId}/assign`;
+
+    setMove({ party, toTableId });
+    router.post(url, { guest_id: party.id }, {
+      preserveScroll: true,
+      preserveState: true,
+      onError: (errors) => toast.error(Object.values(errors)[0] ?? "Could not save the seating"),
+      onFinish: () => setMove(null),
+    });
+  };
+
+  const pick = (party: SeatedParty) => setActive((current) => (current?.id === party.id ? null : party));
+  const startDrag = (party: SeatedParty, e: DragEvent) => {
+    dragged.current = party;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", party.guest_name);
+    // Changing the page inside dragstart cancels the drag in Chrome, so wait a tick.
+    window.setTimeout(() => dragged.current && setActive(party), 0);
+  };
+  const endDrag = () => {
+    dragged.current = null;
+    setActive(null);
+  };
+  const isSeated = (party: SeatedParty | null): party is SeatedParty =>
+    !!party && plan.tables.some((t) => t.guests.some((g) => g.id === party.id));
+  const acceptUnseat = (e: DragEvent) => {
+    if (!isSeated(dragged.current)) return;
+    e.preventDefault();
+    setOverList(true);
+  };
 
   const handleAddTable = () => {
     router.post("/tables", addForm, {
@@ -68,7 +114,7 @@ export const TableManagementPage = ({ tables, guests }: TableManagementPageProps
     });
   };
 
-  const openEdit = (table: WeddingTable) => {
+  const openEdit = (table: PlannerTable) => {
     setEditTable(table);
     setEditForm({ table_name: table.table_name, seat_count: table.seat_count });
   };
@@ -80,31 +126,18 @@ export const TableManagementPage = ({ tables, guests }: TableManagementPageProps
     });
   };
 
-  const handleDeleteTable = (id: string) => {
+  const handleDeleteTable = (id: number) => {
     router.post(`/tables/${id}/destroy`, {}, {
       onSuccess: () => setDeleteTable(null),
     });
   };
-
-  const handleAssign = (guestId: string) => {
-    if (!assignTable) return;
-    router.post(`/tables/${assignTable.id}/assign`, { guest_id: guestId }, { preserveState: true });
-  };
-
-  const handleUnassign = (tableId: string, guestId: string) => {
-    router.post(`/tables/${tableId}/unassign`, { guest_id: guestId }, { preserveState: true });
-  };
-
-  const filteredAssignGuests = unassignedGuests.filter((g) =>
-    g.guest_name.toLowerCase().includes(assignSearch.toLowerCase())
-  );
 
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">Table Management</h1>
-          <p className="text-sm text-muted-foreground mt-1">{tables.length} tables · {totalSeats} seats · {totalAssigned} assigned</p>
+          <p className="text-sm text-muted-foreground mt-1">{compact ? "Tap a guest, then choose a table." : "Drag a guest to a table, or tap a guest and then a table."} Only attending guests appear here.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start">
           <a
@@ -122,106 +155,158 @@ export const TableManagementPage = ({ tables, guests }: TableManagementPageProps
       </div>
 
       {/* Summary */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-border bg-card p-4 shadow-card">
-          <p className="text-2xl font-display font-bold text-foreground">{tables.length}</p>
-          <p className="text-sm text-muted-foreground">Tables</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4 shadow-card">
-          <p className="text-2xl font-display font-bold text-foreground">{totalSeats}</p>
-          <p className="text-sm text-muted-foreground">Total Seats</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4 shadow-card">
-          <p className="text-2xl font-display font-bold text-success">{totalAssigned}</p>
-          <p className="text-sm text-muted-foreground">Assigned</p>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4 shadow-card">
-          <p className="text-2xl font-display font-bold text-warning">{unassignedGuests.length}</p>
-          <p className="text-sm text-muted-foreground">Unassigned Guests</p>
-        </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[
+          { label: "Tables", value: plan.tables.length, tone: "text-foreground" },
+          { label: "Total Seats", value: totalSeats, tone: "text-foreground" },
+          { label: "People Seated", value: totalSeated, tone: "text-success" },
+          { label: "Waiting for a Seat", value: waitingPeople, tone: "text-warning" },
+        ].map((stat) => (
+          <div key={stat.label} className="rounded-xl border border-border bg-card p-4 shadow-card">
+            <p className={`text-2xl font-display font-bold lining-nums ${stat.tone}`}>{stat.value}</p>
+            <p className="text-sm text-muted-foreground">{stat.label}</p>
+          </div>
+        ))}
       </div>
 
-      {/* Table Cards */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {tables.map((table, i) => {
-          const assigned = table.assigned_count;
-          const remaining = table.seat_count - assigned;
-          const isOverflow = assigned > table.seat_count;
-          const progress = Math.min(100, (assigned / table.seat_count) * 100);
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+        {/* Guests still to seat; dropping a seated guest here frees the seats */}
+        <section
+          aria-label="Guests waiting for a seat"
+          onDragEnter={acceptUnseat}
+          onDragOver={acceptUnseat}
+          onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOverList(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setOverList(false);
+            if (isSeated(dragged.current)) seat(dragged.current, null);
+          }}
+          className={`rounded-2xl border-2 bg-card p-3 shadow-card transition-colors lg:sticky lg:top-4 ${overList ? "border-primary bg-primary/5" : "border-border"}`}
+        >
+          <h2 className="px-1 font-display text-lg font-semibold text-foreground">
+            Waiting for a seat{plan.waiting.length > 0 && <span className="ml-1.5 text-sm lining-nums text-muted-foreground">({plan.waiting.length})</span>}
+          </h2>
+          <div className="relative mt-2">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search guests..."
+              aria-label="Search guests"
+              className="w-full rounded-lg border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-ring/20"
+            />
+          </div>
+          <ul className="mt-3 max-h-[45vh] space-y-1.5 overflow-y-auto lg:max-h-[60vh]">
+            {visibleWaiting.map((party) => (
+              <li key={party.id}>
+                <button
+                  type="button"
+                  draggable={!compact}
+                  onDragStart={(e) => startDrag(party, e)}
+                  onDragEnd={endDrag}
+                  onClick={() => pick(party)}
+                  aria-pressed={party.id === active?.id}
+                  className={`flex w-full cursor-grab items-center gap-2 rounded-xl border px-3 py-2 text-left transition-colors active:cursor-grabbing ${party.id === active?.id ? "border-primary bg-primary/10" : "border-border bg-background hover:border-primary/40"}`}
+                >
+                  <span className="min-w-0 flex-1 break-words text-sm font-medium leading-snug text-foreground">{party.guest_name}</span>
+                  <SideTag side={party.side} />
+                  <span className="flex w-9 shrink-0 items-center justify-end gap-1 text-sm font-semibold text-primary">
+                    <Users className="h-3.5 w-3.5" /> {party.party_size}
+                  </span>
+                </button>
+              </li>
+            ))}
+            {visibleWaiting.length === 0 && (
+              <li className="px-2 py-6 text-center text-sm text-muted-foreground">
+                {search
+                  ? "No guests match your search."
+                  : totalSeated > 0
+                    ? "Everyone attending has a seat."
+                    : "Guests appear here once they accept your invitation."}
+              </li>
+            )}
+          </ul>
+        </section>
 
-          return (
-            <motion.div
-              key={table.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              className={`rounded-xl border bg-card shadow-card p-5 ${isOverflow ? "border-destructive/30" : "border-border"}`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-foreground">{table.table_name}</h3>
-                  <p className="text-xs text-muted-foreground">{table.seat_count} seats</p>
-                </div>
-                <div className="flex items-center gap-1">
-                  <button onClick={() => setAssignTable(table)} className="p-1.5 rounded-md hover:bg-muted"><UserPlus className="h-3.5 w-3.5 text-muted-foreground" /></button>
-                  <button onClick={() => openEdit(table)} className="p-1.5 rounded-md hover:bg-muted"><Edit className="h-3.5 w-3.5 text-muted-foreground" /></button>
-                  <button onClick={() => setDeleteTable(table)} className="p-1.5 rounded-md hover:bg-destructive/10"><Trash2 className="h-3.5 w-3.5 text-destructive" /></button>
-                </div>
-              </div>
-
-              {/* Progress bar */}
-              <div className="h-2 rounded-full bg-muted overflow-hidden mb-2">
-                <div className={`h-full rounded-full transition-all ${isOverflow ? "bg-destructive" : "bg-success"}`} style={{ width: `${progress}%` }} />
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">{assigned}/{table.seat_count} seats filled</span>
-                {isOverflow ? (
-                  <span className="text-destructive flex items-center gap-0.5"><AlertTriangle className="h-3 w-3" /> Overflow</span>
-                ) : (
-                  <span className="text-success">{remaining} remaining</span>
-                )}
-              </div>
-
-              {/* Assigned guests */}
-              {table.guests.length > 0 && (
-                <div className="mt-3 pt-3 border-t border-border space-y-1">
-                  {table.guests.map((g) => (
-                    <div key={g.id} className="flex items-center justify-between py-1">
-                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                        <span className="text-xs text-foreground">{g.guest_name}</span>
-                        <SideTag side={g.side} />
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-xs text-muted-foreground whitespace-nowrap">{g.attending_count} pax</span>
-                        <button onClick={() => handleUnassign(table.id, g.id)} className="p-0.5 rounded hover:bg-destructive/10"><X className="h-3 w-3 text-destructive" /></button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          );
-        })}
-      </div>
-
-      {/* Unassigned Guests */}
-      {unassignedGuests.length > 0 && (
-        <SectionCard title="Unassigned Guests" description={`${unassignedGuests.length} guests need table assignment`}>
-          <div className="grid md:grid-cols-2 gap-2">
-            {unassignedGuests.map((g) => (
-              <div key={g.id} className="flex items-center justify-between py-2 px-3 rounded-lg border border-border">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-foreground">{g.guest_name}</p>
-                    <SideTag side={g.side} />
-                  </div>
-                  <p className="text-xs text-muted-foreground">Max {g.max_attendees} attendees</p>
-                </div>
-                <StatusBadge status={g.rsvp_status} />
-              </div>
+        {/* The room */}
+        {plan.tables.length === 0 ? (
+          <div className="rounded-2xl border border-border bg-card shadow-card">
+            <EmptyState icon={<Armchair className="h-8 w-8" />} title="No tables yet" description="Add your first table to start the seating plan." />
+          </div>
+        ) : compact ? (
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {plan.tables.map((table) => (
+              <TableTile key={table.id} table={table} onOpen={() => setOpenTableId(table.id)} />
             ))}
           </div>
-        </SectionCard>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 min-[1360px]:grid-cols-4">
+            {plan.tables.map((table) => (
+              <RoundTable
+                key={table.id}
+                table={table}
+                active={active}
+                onPick={pick}
+                onDragStart={startDrag}
+                onDragEnd={endDrag}
+                dragged={dragged}
+                onPlace={(party) => seat(party, table.id)}
+                onEdit={() => openEdit(table)}
+                onDelete={() => setDeleteTable(table)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* What the picked guest can do next. Portalled: the page's entry animation would otherwise trap position: fixed. */}
+      {active && !compact && createPortal(
+        <div role="status" className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-primary/40 bg-card px-4 py-3 shadow-elevated">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-foreground">{active.guest_name} · {active.party_size}</p>
+            <p className="text-xs text-muted-foreground">Choose a table with enough free seats</p>
+          </div>
+          {activeTable && (
+            <button type="button" onClick={() => seat(active, null)} className="shrink-0 rounded-lg border border-destructive/40 px-3 py-2 text-xs font-medium text-destructive hover:bg-destructive/10">
+              Remove
+            </button>
+          )}
+          <button type="button" onClick={() => setActive(null)} aria-label="Cancel" className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted">
+            <X className="h-4 w-4" />
+          </button>
+        </div>,
+        document.body,
+      )}
+
+      {compact && (
+        <>
+          <Sheet open={!!openTable} onOpenChange={(open) => !open && setOpenTableId(null)}>
+            <SheetContent side="bottom" className="mx-auto max-h-[88dvh] max-w-xl overflow-y-auto rounded-t-3xl p-4 pt-10">
+              <SheetTitle className="sr-only">{openTable?.table_name}</SheetTitle>
+              <SheetDescription className="pb-3 text-center">Tap a guest to move or remove them.</SheetDescription>
+              {openTable && (
+                <RoundTable
+                  table={openTable}
+                  active={null}
+                  onPick={(party) => { setOpenTableId(null); setActive(party); }}
+                  onDragStart={(_, e) => e.preventDefault()}
+                  onDragEnd={endDrag}
+                  dragged={dragged}
+                  onPlace={(party) => seat(party, openTable.id)}
+                  onEdit={() => { setOpenTableId(null); openEdit(openTable); }}
+                  onDelete={() => { setOpenTableId(null); setDeleteTable(openTable); }}
+                />
+              )}
+            </SheetContent>
+          </Sheet>
+          <TablePickerSheet
+            party={active}
+            tables={plan.tables}
+            onChoose={seat}
+            onRemove={(party) => seat(party, null)}
+            onClose={() => setActive(null)}
+          />
+        </>
       )}
 
       {/* Add Table Dialog */}
@@ -247,7 +332,7 @@ export const TableManagementPage = ({ tables, guests }: TableManagementPageProps
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Edit/Assign/Delete modals */}
+      {/* Edit/Delete modals */}
       <AlertDialog open={!!editTable} onOpenChange={(v) => !v && setEditTable(null)}>
         <AlertDialogContent className="max-w-md">
           <AlertDialogHeader>
@@ -265,40 +350,12 @@ export const TableManagementPage = ({ tables, guests }: TableManagementPageProps
         </AlertDialogContent>
       </AlertDialog>
 
-      <AlertDialog open={!!assignTable} onOpenChange={(v) => { if (!v) { setAssignTable(null); setAssignSearch(""); } }}>
-        <AlertDialogContent className="max-w-lg">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Assign Guests to {assignTable?.table_name || ""}</AlertDialogTitle>
-            <AlertDialogDescription>Select unassigned guests to seat at this table.</AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="space-y-3 max-h-80 overflow-y-auto py-2">
-            <input value={assignSearch} onChange={(e) => setAssignSearch(e.target.value)} placeholder="Search guests..." className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm" />
-            {filteredAssignGuests.map((g) => (
-              <div key={g.id} className="flex items-center justify-between py-2 px-3 rounded-lg border border-border hover:bg-muted/30 transition-colors">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-foreground">{g.guest_name}</p>
-                    <SideTag side={g.side} />
-                  </div>
-                  <p className="text-xs text-muted-foreground">{g.attending_count} attendees · {g.rsvp_status}</p>
-                </div>
-                <button onClick={() => handleAssign(g.id)} className="px-3 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium hover:bg-primary/20 transition-colors">Assign</button>
-              </div>
-            ))}
-            {filteredAssignGuests.length === 0 && <p className="text-sm text-muted-foreground text-center py-6">All guests are assigned!</p>}
-          </div>
-          <AlertDialogFooter>
-            <AlertDialogCancel onClick={() => { setAssignTable(null); setAssignSearch(""); }}>Close</AlertDialogCancel>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
       <AlertDialog open={!!deleteTable} onOpenChange={(v) => !v && setDeleteTable(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Table</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete <strong>{deleteTable?.table_name}</strong>? This action cannot be undone.
+              Are you sure you want to delete <strong>{deleteTable?.table_name}</strong>? Its guests go back to the waiting list.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
