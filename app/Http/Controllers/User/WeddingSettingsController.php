@@ -11,6 +11,7 @@ use App\Models\SinhalaWedding;
 use App\Models\TamilWedding;
 use App\Models\Wedding;
 use App\Models\WeddingGalleryImage;
+use App\Support\ImageCompressor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -145,6 +146,7 @@ class WeddingSettingsController extends Controller
 
         $folderName = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $user->name ?? 'user_' . $user->id);
         $path = $request->file('main_image')->store('weddings/' . $folderName . '/main-image', 'public');
+        ImageCompressor::shrink($path);
         $wedding->update(['main_image' => $path]);
 
         return back()->with('success', 'Main image uploaded.');
@@ -256,6 +258,7 @@ class WeddingSettingsController extends Controller
 
         $folderName = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $user->name ?? 'user_' . $user->id);
         $path = $request->file('image')->store('weddings/' . $folderName . '/gallery-images', 'public');
+        ImageCompressor::shrink($path);
         $maxOrder = $wedding->galleryImages()->max('sort_order') ?? 0;
 
         WeddingGalleryImage::create([
@@ -373,7 +376,7 @@ class WeddingSettingsController extends Controller
                     'start_time'       => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
                     'poruwa_time'      => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
                     'end_time'         => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'google_maps_link' => ['nullable', 'url', 'max:2048'],
+                    'google_maps_link' => ['nullable', 'url:http,https', 'max:2048'],
                 ]);
                 SinhalaWedding::updateOrCreate(['wedding_id' => $wedding->id], $validated);
                 break;
@@ -384,13 +387,13 @@ class WeddingSettingsController extends Controller
                     'church_event_date'                => ['nullable', 'date'],
                     'church_venue'                     => ['nullable', 'string', 'max:255'],
                     'ceremony_time'                    => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'church_event_google_maps_link'    => ['nullable', 'url', 'max:2048'],
+                    'church_event_google_maps_link'    => ['nullable', 'url:http,https', 'max:2048'],
                     'is_reception'                     => ['boolean'],
                     'reception_event_date'             => ['nullable', 'date'],
                     'reception_venue'                  => ['nullable', 'string', 'max:255'],
                     'reception_start_time'             => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
                     'reception_end_time'               => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'reception_event_google_maps_link' => ['nullable', 'url', 'max:2048'],
+                    'reception_event_google_maps_link' => ['nullable', 'url:http,https', 'max:2048'],
                 ]);
                 ChristianWedding::updateOrCreate(['wedding_id' => $wedding->id], $validated);
                 break;
@@ -402,12 +405,12 @@ class WeddingSettingsController extends Controller
                     'muhurtham_event_venue'            => ['nullable', 'string', 'max:255'],
                     'muhurtham_start_time'             => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
                     'muhurtham_end_time'               => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'muhurtham_event_google_maps_link' => ['nullable', 'url', 'max:2048'],
+                    'muhurtham_event_google_maps_link' => ['nullable', 'url:http,https', 'max:2048'],
                     'is_reception'                     => ['boolean'],
                     'reception_event_date'             => ['nullable', 'date'],
                     'reception_venue'                  => ['nullable', 'string', 'max:255'],
                     'reception_start_time'             => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'reception_event_google_maps_link' => ['nullable', 'url', 'max:2048'],
+                    'reception_event_google_maps_link' => ['nullable', 'url:http,https', 'max:2048'],
                 ]);
                 TamilWedding::updateOrCreate(['wedding_id' => $wedding->id], $validated);
                 break;
@@ -418,12 +421,12 @@ class WeddingSettingsController extends Controller
                     'nikkah_event_date'                => ['nullable', 'date'],
                     'nikkah_event_venue'               => ['nullable', 'string', 'max:255'],
                     'nikkah_start_time'                => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'nikkah_event_google_maps_link'    => ['nullable', 'url', 'max:2048'],
+                    'nikkah_event_google_maps_link'    => ['nullable', 'url:http,https', 'max:2048'],
                     'is_reception'                     => ['boolean'],
                     'reception_event_date'             => ['nullable', 'date'],
                     'reception_venue'                  => ['nullable', 'string', 'max:255'],
                     'reception_start_time'             => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'reception_event_google_maps_link' => ['nullable', 'url', 'max:2048'],
+                    'reception_event_google_maps_link' => ['nullable', 'url:http,https', 'max:2048'],
                 ]);
                 MuslimWedding::updateOrCreate(['wedding_id' => $wedding->id], $validated);
                 break;
@@ -434,7 +437,7 @@ class WeddingSettingsController extends Controller
                     'venue'            => ['nullable', 'string', 'max:255'],
                     'start_time'       => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
                     'end_time'         => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-                    'google_maps_link' => ['nullable', 'url', 'max:2048'],
+                    'google_maps_link' => ['nullable', 'url:http,https', 'max:2048'],
                 ]);
                 HomecomingWedding::updateOrCreate(['wedding_id' => $wedding->id], $validated);
                 break;

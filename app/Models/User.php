@@ -57,6 +57,14 @@ class User extends Authenticatable
         ];
     }
 
+    /** Shown when a client whose account is not active tries to use it. */
+    public function blockedMessage(): string
+    {
+        return $this->status === 'expired'
+            ? 'Your account has expired. Please contact our support team.'
+            : 'Your account is not active. Please contact our support team.';
+    }
+
     public function wedding(): HasOne
     {
         return $this->hasOne(Wedding::class);

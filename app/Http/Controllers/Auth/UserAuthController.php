@@ -19,13 +19,14 @@ class UserAuthController extends Controller
             ])->onlyInput('email');
         }
 
-        if (Auth::user()->status === 'expired') {
+        if (Auth::user()->status !== 'active') {
+            $message = Auth::user()->blockedMessage();
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             return back()->withErrors([
-                'email' => 'Your account has expired. Please contact our support team.',
+                'email' => $message,
             ])->onlyInput('email');
         }
 

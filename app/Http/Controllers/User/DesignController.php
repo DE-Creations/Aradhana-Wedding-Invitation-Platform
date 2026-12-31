@@ -14,7 +14,7 @@ use Inertia\Response;
 
 class DesignController extends Controller
 {
-    public function preview(): Response
+    public function preview(): Response|RedirectResponse
     {
         $user = Auth::user();
 
@@ -110,8 +110,8 @@ class DesignController extends Controller
         }
 
         $validated = $request->validate([
-            'template_key'             => ['required', 'string', 'max:120'],
-            'typography_key'           => ['nullable', 'string', 'max:120'],
+            'template_key'             => ['required', 'string', 'max:120', 'regex:/^[a-z0-9-]+$/'],
+            'typography_key'           => ['nullable', 'string', 'max:120', 'regex:/^[a-z0-9-]+$/'],
         ]);
 
         $wedding->update($validated);

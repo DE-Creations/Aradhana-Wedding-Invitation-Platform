@@ -155,7 +155,7 @@ export const UserSidebar = ({
       <aside className="hidden md:flex w-64 flex-col border-r border-border bg-sidebar h-screen sticky top-0">
         <div className="p-6 border-b border-sidebar-border shrink-0">
           <div className="flex flex-col items-start gap-1.5">
-            <img src="/images/logo-text.png" alt="Aradhana" className="h-20 w-full object-contain object-left" />
+            <img src="/images/logo-text.webp" alt="Aradhana" className="h-20 w-full object-contain object-left" />
             <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-sans">User Panel</p>
           </div>
         </div>
@@ -173,7 +173,7 @@ export const UserSidebar = ({
       <Sheet open={mobileMenuOpen} onOpenChange={(open) => !open && onCloseMobileMenu?.()}>
         <SheetContent side="left" className="w-72 p-0 flex flex-col bg-sidebar border-sidebar-border [&>button]:hidden">
           <div className="p-5 border-b border-sidebar-border shrink-0 flex items-center justify-between">
-            <img src="/images/logo-text.png" alt="Aradhana" className="h-14 w-auto object-contain object-left" />
+            <img src="/images/logo-text.webp" alt="Aradhana" className="h-14 w-auto object-contain object-left" />
             <SheetClose asChild>
               <button
                 className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground"

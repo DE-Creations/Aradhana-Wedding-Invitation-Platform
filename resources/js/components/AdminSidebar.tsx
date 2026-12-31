@@ -18,7 +18,7 @@ export const AdminSidebar = ({ currentPage, onNavigate, onLogout }: AdminSidebar
         {/* Brand */}
         <div className="p-6 border-b border-sidebar-border shrink-0">
           <div className="flex flex-col items-start gap-1.5">
-            <img src="/images/logo-text.png" alt="Aradhana" className="h-20 w-full object-contain object-left" />
+            <img src="/images/logo-text.webp" alt="Aradhana" className="h-20 w-full object-contain object-left" />
             <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-sans">Admin Panel</p>
           </div>
         </div>

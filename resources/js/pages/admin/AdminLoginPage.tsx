@@ -23,7 +23,7 @@ export const AdminLoginPage = () => {
         <div className="rounded-2xl border border-border bg-card shadow-elevated p-8">
           {/* Brand */}
           <div className="text-center mb-8">
-            <img src="/images/logo-text.png" alt="Aradhana" className="h-36 sm:h-44 md:h-48 w-auto mx-auto mb-4 object-contain" />
+            <img src="/images/logo-text.webp" alt="Aradhana" className="h-36 sm:h-44 md:h-48 w-auto mx-auto mb-4 object-contain" />
             <p className="text-sm text-muted-foreground font-body mt-1">Admin Login</p>
           </div>
 
